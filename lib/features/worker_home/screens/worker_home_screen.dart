@@ -14,11 +14,8 @@ import '../../../utils/responsive_helper.dart';
 
 class WorkerHomeScreen extends StatefulWidget {
   final String userId;
-  
-  const WorkerHomeScreen({
-    super.key,
-    required this.userId,
-  });
+
+  const WorkerHomeScreen({super.key, required this.userId});
 
   @override
   State<WorkerHomeScreen> createState() => _WorkerHomeScreenState();
@@ -30,7 +27,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   @override
   void initState() {
     super.initState();
-    
+
     // Initialize controller with mock repositories and userId
     // TODO: Replace with dependency injection in production
     _controller = WorkerHomeController(
@@ -69,7 +66,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             }
 
             final state = snapshot.data!;
-            
+
             return Column(
               children: [
                 // Main content area with RefreshIndicator
@@ -79,19 +76,47 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                     child: SingleChildScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 12.h,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 30)),
+                            SizedBox(
+                              height: ResponsiveHelper.getResponsiveSpacing(
+                                context,
+                                phoneSpacing: 30,
+                              ),
+                            ),
                             _buildHeader(state),
-                            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16)),
+                            SizedBox(
+                              height: ResponsiveHelper.getResponsiveSpacing(
+                                context,
+                                phoneSpacing: 16,
+                              ),
+                            ),
                             _buildOverviewTitle(state),
-                            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 12)),
+                            SizedBox(
+                              height: ResponsiveHelper.getResponsiveSpacing(
+                                context,
+                                phoneSpacing: 12,
+                              ),
+                            ),
                             _buildRecentBookingsSection(state),
-                            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16)),
+                            SizedBox(
+                              height: ResponsiveHelper.getResponsiveSpacing(
+                                context,
+                                phoneSpacing: 16,
+                              ),
+                            ),
                             _buildActionsSection(),
-                            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 20)), // Add some bottom padding
+                            SizedBox(
+                              height: ResponsiveHelper.getResponsiveSpacing(
+                                context,
+                                phoneSpacing: 20,
+                              ),
+                            ), // Add some bottom padding
                           ],
                         ),
                       ),
@@ -99,8 +124,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   ),
                 ),
                 // Footer at the bottom with margin
-               _buildFooterInfo(),
-                
+                _buildFooterInfo(),
               ],
             );
           },
@@ -124,16 +148,27 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
               Text(
                 'Hi, $shopName',
                 style: TextStyle(
-                  fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 24),
+                  fontSize: ResponsiveHelper.getResponsiveFontSize(
+                    context,
+                    phoneSize: 24,
+                  ),
                   fontWeight: FontWeight.w600,
                   color: Color(0xFF1B1B1B),
                 ),
               ),
-              SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 4)),
+              SizedBox(
+                height: ResponsiveHelper.getResponsiveSpacing(
+                  context,
+                  phoneSpacing: 4,
+                ),
+              ),
               Text(
                 'Ready for your next job?',
                 style: TextStyle(
-                  fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 12),
+                  fontSize: ResponsiveHelper.getResponsiveFontSize(
+                    context,
+                    phoneSize: 12,
+                  ),
                   color: Color(0xFF5F5F5F),
                 ),
               ),
@@ -143,42 +178,63 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         Row(
           children: [
             // New Job pill
-            SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 8)),
+            SizedBox(
+              width: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 8,
+              ),
+            ),
             // Wallet icon
             GestureDetector(
               onTap: () {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => WalletScreen(
-                      userId: widget.userId,
-                      isWorker: true,
-                    ),
+                    builder:
+                        (_) =>
+                            WalletScreen(userId: widget.userId, isWorker: true),
                   ),
                 );
               },
               child: SizedBox(
-                width: ResponsiveHelper.getResponsiveWidth(context, phoneWidth: 54),
-                height: ResponsiveHelper.getResponsiveHeight(context, phoneHeight: 53),
-                child: Image.asset(
-                  'assets/icons/wallet.png',
+                width: ResponsiveHelper.getResponsiveWidth(
+                  context,
+                  phoneWidth: 54,
                 ),
+                height: ResponsiveHelper.getResponsiveHeight(
+                  context,
+                  phoneHeight: 53,
+                ),
+                child: Image.asset('assets/icons/wallet.png'),
               ),
             ),
-            SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 8)),
+            SizedBox(
+              width: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 8,
+              ),
+            ),
             // Profile initial circle
             GestureDetector(
               onTap: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => const ProfileScreen(),
-                  ),
+                  MaterialPageRoute(builder: (_) => const ProfileScreen()),
                 );
               },
               child: Container(
-                width: ResponsiveHelper.getResponsiveWidth(context, phoneWidth: 54, mediumTabletWidth: 64, largeTabletWidth: 74),
-                height: ResponsiveHelper.getResponsiveHeight(context, phoneHeight: 54, mediumTabletHeight: 64, largeTabletHeight: 74),
+                width: ResponsiveHelper.getResponsiveWidth(
+                  context,
+                  phoneWidth: 54,
+                  mediumTabletWidth: 64,
+                  largeTabletWidth: 74,
+                ),
+                height: ResponsiveHelper.getResponsiveHeight(
+                  context,
+                  phoneHeight: 54,
+                  mediumTabletHeight: 64,
+                  largeTabletHeight: 74,
+                ),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: const Color(0xFFF7DF52),
@@ -189,19 +245,21 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                   style: TextStyle(
                     fontWeight: FontWeight.w600,
                     color: Color(0xFF33816C),
-                    fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 24, mediumTabletSize: 26, largeTabletSize: 28),
+                    fontSize: ResponsiveHelper.getResponsiveFontSize(
+                      context,
+                      phoneSize: 24,
+                      mediumTabletSize: 26,
+                      largeTabletSize: 28,
+                    ),
                   ),
                 ),
               ),
             ),
           ],
-        )
+        ),
       ],
     );
   }
-
-
-
 
   /// Title: Upcoming Services - X Jobs
   Widget _buildOverviewTitle(WorkerHomeState state) {
@@ -209,7 +267,10 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     return Text(
       "Upcoming Services - $jobs Jobs",
       style: TextStyle(
-        fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 14),
+        fontSize: ResponsiveHelper.getResponsiveFontSize(
+          context,
+          phoneSize: 14,
+        ),
         fontWeight: FontWeight.w600,
         color: Colors.black87,
       ),
@@ -221,8 +282,13 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 8)),
-        
+        SizedBox(
+          height: ResponsiveHelper.getResponsiveSpacing(
+            context,
+            phoneSpacing: 8,
+          ),
+        ),
+
         if (state.isLoadingBookings) ...[
           _buildBookingsLoading(),
         ] else if (state.bookingsError != null) ...[
@@ -248,7 +314,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
                 ),
               ),
             ),
-          ]
+          ],
         ],
       ],
     );
@@ -260,7 +326,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       padding: ResponsiveHelper.getResponsivePadding(context),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12)),
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withOpacity(0.1),
@@ -274,14 +342,25 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         children: [
           SizedBox(
             width: ResponsiveHelper.getResponsiveWidth(context, phoneWidth: 20),
-            height: ResponsiveHelper.getResponsiveHeight(context, phoneHeight: 20),
+            height: ResponsiveHelper.getResponsiveHeight(
+              context,
+              phoneHeight: 20,
+            ),
             child: CircularProgressIndicator(strokeWidth: 2),
           ),
-          SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 12)),
+          SizedBox(
+            width: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 12,
+            ),
+          ),
           Text(
             'Loading bookings...',
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 16),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 16,
+              ),
               color: Colors.grey[600],
             ),
           ),
@@ -296,7 +375,9 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       padding: ResponsiveHelper.getResponsivePadding(context),
       decoration: BoxDecoration(
         color: Colors.red[50],
-        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12)),
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12),
+        ),
         border: Border.all(color: Colors.red[200]!),
       ),
       child: Column(
@@ -304,27 +385,51 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           Icon(
             Icons.error_outline,
             color: Colors.red[600],
-            size: ResponsiveHelper.getResponsiveImageSize(context, phoneSize: 32),
+            size: ResponsiveHelper.getResponsiveImageSize(
+              context,
+              phoneSize: 32,
+            ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 12)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 12,
+            ),
+          ),
           Text(
             'Failed to load bookings',
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 16),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 16,
+              ),
               fontWeight: FontWeight.w600,
               color: Colors.red[800],
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 4)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 4,
+            ),
+          ),
           Text(
             error,
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 14),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 14,
+              ),
               color: Colors.red[600],
             ),
             textAlign: TextAlign.center,
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 16,
+            ),
+          ),
           ElevatedButton(
             onPressed: () => _controller.refreshBookings(),
             style: ElevatedButton.styleFrom(
@@ -341,10 +446,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   /// Empty state for bookings
   Widget _buildNoBookings() {
     return Container(
-      padding: ResponsiveHelper.getResponsivePadding(context, ),
+      padding: ResponsiveHelper.getResponsivePadding(context),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12)),
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withOpacity(0.1),
@@ -357,23 +464,42 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         children: [
           Icon(
             Icons.calendar_today_outlined,
-            size: ResponsiveHelper.getResponsiveImageSize(context, phoneSize: 48),
+            size: ResponsiveHelper.getResponsiveImageSize(
+              context,
+              phoneSize: 48,
+            ),
             color: Colors.grey[400],
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 16,
+            ),
+          ),
           Text(
             'No Upcoming Bookings',
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 18),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 18,
+              ),
               fontWeight: FontWeight.w600,
               color: Colors.grey[700],
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 8)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 8,
+            ),
+          ),
           Text(
             'Your upcoming bookings will appear here',
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 14),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 14,
+              ),
               color: Colors.grey[500],
             ),
             textAlign: TextAlign.center,
@@ -386,14 +512,23 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   /// List of bookings
   Widget _buildBookingsList(List<WorkerBookingData> bookings) {
     return Column(
-      children: bookings.asMap().entries.map((entry) {
-        final index = entry.key;
-        final booking = entry.value;
-        return Padding(
-          padding: EdgeInsets.only(bottom: index < bookings.length - 1 ? ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 12) : 0),
-          child: _buildBookingCard(booking, isFirst: index == 0),
-        );
-      }).toList(),
+      children:
+          bookings.asMap().entries.map((entry) {
+            final index = entry.key;
+            final booking = entry.value;
+            return Padding(
+              padding: EdgeInsets.only(
+                bottom:
+                    index < bookings.length - 1
+                        ? ResponsiveHelper.getResponsiveSpacing(
+                          context,
+                          phoneSpacing: 12,
+                        )
+                        : 0,
+              ),
+              child: _buildBookingCard(booking, isFirst: index == 0),
+            );
+          }).toList(),
     );
   }
 
@@ -407,16 +542,18 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
 
     return Container(
       width: double.infinity, // Make it cover full screen width
-      padding: ResponsiveHelper.getResponsivePadding(context,),
+      padding: ResponsiveHelper.getResponsivePadding(context),
       decoration: BoxDecoration(
         color: cardGreen,
-        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 14)),
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 14),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
             blurRadius: 6,
             offset: const Offset(0, 3),
-          ), 
+          ),
         ],
       ),
       child: Column(
@@ -425,33 +562,60 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
           Text(
             title,
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 14),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 14,
+              ),
               fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 6)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 6,
+            ),
+          ),
           Text(
             timeRange,
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 12),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 12,
+              ),
               fontWeight: FontWeight.w500,
               color: Colors.white.withOpacity(0.95),
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 2)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 2,
+            ),
+          ),
           Text(
             address,
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 12),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 12,
+              ),
               color: Colors.white.withOpacity(0.9),
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 2)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 2,
+            ),
+          ),
           Text(
             phone,
             style: TextStyle(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 12),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 12,
+              ),
               color: Colors.white.withOpacity(0.9),
             ),
           ),
@@ -471,7 +635,12 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
             onTap: () => _navigateToAllBookings(),
           ),
         ),
-        SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 12)),
+        SizedBox(
+          width: ResponsiveHelper.getResponsiveSpacing(
+            context,
+            phoneSpacing: 12,
+          ),
+        ),
         Expanded(
           child: _outlinedActionButton(
             icon: Icons.edit,
@@ -490,23 +659,45 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12)),
+      borderRadius: BorderRadius.circular(
+        ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12),
+      ),
       child: Container(
         padding: ResponsiveHelper.getResponsiveButtonPadding(context),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12)),
+          borderRadius: BorderRadius.circular(
+            ResponsiveHelper.getResponsiveBorderRadius(
+              context,
+              phoneRadius: 12,
+            ),
+          ),
           border: Border.all(color: Colors.grey.shade300),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.teal[700], size: ResponsiveHelper.getResponsiveImageSize(context, phoneSize: 20)),
-            SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 8)),
+            Icon(
+              icon,
+              color: Colors.teal[700],
+              size: ResponsiveHelper.getResponsiveImageSize(
+                context,
+                phoneSize: 20,
+              ),
+            ),
+            SizedBox(
+              width: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 8,
+              ),
+            ),
             Text(
               label,
               style: TextStyle(
-                fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 14),
+                fontSize: ResponsiveHelper.getResponsiveFontSize(
+                  context,
+                  phoneSize: 14,
+                ),
                 fontWeight: FontWeight.w600,
                 color: Colors.black87,
               ),
@@ -517,55 +708,112 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
     );
   }
 
-  
-
   /// Footer info banner
   Widget _buildFooterInfo() {
     return Container(
-        width: double.infinity,
-        padding: ResponsiveHelper.getResponsiveButtonPadding(context),
+      width: double.infinity,
+      padding: ResponsiveHelper.getResponsiveButtonPadding(context),
       decoration: BoxDecoration(
-        color: const Color(0xFF33816C), // A shade of teal/green based on the image
-        borderRadius: BorderRadius.circular(ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12)),
+        color: const Color(
+          0xFF33816C,
+        ), // A shade of teal/green based on the image
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveBorderRadius(context, phoneRadius: 12),
+        ),
       ),
       child: Column(
         children: [
           Text(
             'Simplifying Your Everyday!',
             style: GoogleFonts.inter(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 25),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 25,
+              ),
               fontWeight: FontWeight.w300,
               color: Colors.white,
               fontStyle: FontStyle.italic,
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 10)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 10,
+            ),
+          ),
           Text(
             'www.prowork.com',
             style: GoogleFonts.inter(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 16),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 16,
+              ),
               fontWeight: FontWeight.w500,
               color: Colors.white,
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 5)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 5,
+            ),
+          ),
           Text(
             '91+ 9987654589',
             style: GoogleFonts.inter(
-              fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 16),
+              fontSize: ResponsiveHelper.getResponsiveFontSize(
+                context,
+                phoneSize: 16,
+              ),
               fontWeight: FontWeight.w500,
               color: Colors.white,
             ),
           ),
-          SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 15)),
+          SizedBox(
+            height: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 15,
+            ),
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.camera_alt, color: Colors.white, size: ResponsiveHelper.getResponsiveImageSize(context, phoneSize: 28)), // Instagram placeholder
-              SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 15)),
-              Icon(Icons.face, color: Colors.white, size: ResponsiveHelper.getResponsiveImageSize(context, phoneSize: 28)), // Twitter placeholder (using face as a generic social icon for now)
-              SizedBox(width: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 15)),
-              Icon(Icons.facebook, color: Colors.white, size: ResponsiveHelper.getResponsiveImageSize(context, phoneSize: 28)), // Facebook placeholder
+              Icon(
+                Icons.camera_alt,
+                color: Colors.white,
+                size: ResponsiveHelper.getResponsiveImageSize(
+                  context,
+                  phoneSize: 28,
+                ),
+              ), // Instagram placeholder
+              SizedBox(
+                width: ResponsiveHelper.getResponsiveSpacing(
+                  context,
+                  phoneSpacing: 15,
+                ),
+              ),
+              Icon(
+                Icons.face,
+                color: Colors.white,
+                size: ResponsiveHelper.getResponsiveImageSize(
+                  context,
+                  phoneSize: 28,
+                ),
+              ), // Twitter placeholder (using face as a generic social icon for now)
+              SizedBox(
+                width: ResponsiveHelper.getResponsiveSpacing(
+                  context,
+                  phoneSpacing: 15,
+                ),
+              ),
+              Icon(
+                Icons.facebook,
+                color: Colors.white,
+                size: ResponsiveHelper.getResponsiveImageSize(
+                  context,
+                  phoneSize: 28,
+                ),
+              ), // Facebook placeholder
             ],
           ),
         ],
@@ -582,10 +830,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       Navigator.pushNamed(
         context,
         AppRoutes.allBookings,
-        arguments: {
-          'userId': widget.userId,
-          'workerId': workerId,
-        },
+        arguments: {'userId': widget.userId, 'workerId': workerId},
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -601,7 +846,51 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
   void _navigateToEditServices() {
     final state = _controller.currentState;
     final workerId = state.workerId;
-    
+    final workerData = state.workerData;
+    final shopCategory = state.shopCategory;
+    print('🔍 Debug: Worker Data: $workerData');
+    print('🔍 Debug: Shop Category: $shopCategory');
+    print('🔍 Debug: Worker Data Shop Category: ${workerData?.shopCategory}');
+
+    if (workerId != null) {
+      // Try to get category from state first, then from workerData, then force fetch if needed
+      String? category = shopCategory ?? workerData?.shopCategory;
+
+      if (category == null || category.isEmpty) {
+        print('⚠️ No category available, fetching worker data first...');
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Loading worker details...'),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        // Refresh worker data and try again
+        _controller.refreshWorkerData().then((_) {
+          // Try navigation again after refresh
+          final newState = _controller.currentState;
+          final newCategory =
+              newState.shopCategory ?? newState.workerData?.shopCategory;
+          _navigateToEditServicesWithCategory(newCategory);
+        });
+        return;
+      }
+
+      _navigateToEditServicesWithCategory(category);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Worker data not loaded yet'),
+          backgroundColor: Colors.orange,
+        ),
+      );
+    }
+  }
+
+  void _navigateToEditServicesWithCategory(String? category) {
+    final state = _controller.currentState;
+    final workerId = state.workerId;
+    final workerData = state.workerData;
+
     if (workerId != null) {
       // Prepare registration data for edit mode
       final registrationData = {
@@ -610,19 +899,23 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
         'userId': widget.userId,
         'shopName': state.shopName ?? '',
         'userObjectId': widget.userId,
+        'workerData': workerData,
+        'category': category,
       };
-      
+
+      print('🔍 Debug: Final Category for navigation: $category');
+
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => WorkerServiceScreen(
-            registrationData: registrationData,
-          ),
+          builder:
+              (context) =>
+                  WorkerServiceScreen(registrationData: registrationData),
         ),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Worker data not loaded yet'),
           backgroundColor: Colors.orange,
         ),
@@ -639,6 +932,7 @@ class _WorkerHomeScreenState extends State<WorkerHomeScreen> {
       final am = d.hour >= 12 ? 'PM' : 'AM';
       return '$h:$m $am';
     }
+
     return '${fmt(start)} - ${fmt(end)}';
   }
 }

@@ -12,7 +12,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -32,20 +31,29 @@ class _SplashScreenState extends State<SplashScreen> {
         String? userId = await CheckSharedPreference.getUserId();
         if (userId != null) {
           Navigator.pushReplacement(
-            context, 
+            context,
             MaterialPageRoute(
-              builder: (context) => WorkerHomeScreen(userId: userId)
-            )
+              builder: (context) => WorkerHomeScreen(userId: userId),
+            ),
           );
         } else {
           // If user ID is not found, redirect to sign in
-          Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const SignInScreen()));
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(builder: (context) => const SignInScreen()),
+          );
         }
       } else {
-        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const HomeScreen()));
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (context) => const HomeScreen()),
+        );
       }
     } else {
-      Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const SignInScreen()));
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const SignInScreen()),
+      );
     }
   }
 
@@ -58,10 +66,9 @@ class _SplashScreenState extends State<SplashScreen> {
           tween: Tween<double>(begin: 0.9, end: 1.0),
           duration: const Duration(milliseconds: 900),
           curve: Curves.easeOut,
-          builder: (context, scale, child) => Transform.scale(
-            scale: scale,
-            child: child,
-          ),
+          builder:
+              (context, scale, child) =>
+                  Transform.scale(scale: scale, child: child),
           child: const Image(
             image: AssetImage('assets/images/logo_bg.png'),
             width: 280,

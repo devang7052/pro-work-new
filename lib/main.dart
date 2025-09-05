@@ -30,7 +30,7 @@ class MyApp extends StatelessWidget {
             // Add responsive text theme
             textTheme: Theme.of(context).textTheme.apply(
               bodyColor: Colors.black,
-              displayColor: Colors.black,
+             displayColor: Colors.black,
             ),
           ),
           onGenerateRoute: RouteGenerator.generateRoute,

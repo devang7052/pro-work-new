@@ -3,28 +3,28 @@ import '../../../models/worker_model/worker_model.dart';
 import '../../../models/worker_booking/worker_booking_response_model.dart';
 
 /// State class for Worker Home feature
-/// 
+///
 /// Manages the state of worker home screen including:
 /// - Worker data (shop name, worker ID)
 /// - Recent bookings data
 /// - Loading states and errors
-
 
 class WorkerHomeState extends Equatable {
   final bool isLoading;
   final bool isLoadingBookings;
   final String? error;
   final String? bookingsError;
-  
+
   // Worker data
   final String? shopName;
   final String? workerId;
+  final String? shopCategory;
   final WorkerModel? workerData;
-  
+
   // Bookings data
   final List<WorkerBookingData> recentBookings;
   final bool hasMoreBookings;
-  
+
   // Data fetching status
   final bool isWorkerDataLoaded;
   final bool isBookingsLoaded;
@@ -36,6 +36,7 @@ class WorkerHomeState extends Equatable {
     this.bookingsError,
     this.shopName,
     this.workerId,
+    this.shopCategory,
     this.workerData,
     this.recentBookings = const [],
     this.hasMoreBookings = false,
@@ -57,24 +58,19 @@ class WorkerHomeState extends Equatable {
 
   /// Creates loading state when fetching worker data
   WorkerHomeState copyWithWorkerLoading() {
-    return copyWith(
-      isLoading: true,
-      error: null,
-    );
+    return copyWith(isLoading: true, error: null);
   }
 
   /// Creates loading state when fetching bookings
   WorkerHomeState copyWithBookingsLoading() {
-    return copyWith(
-      isLoadingBookings: true,
-      bookingsError: null,
-    );
+    return copyWith(isLoadingBookings: true, bookingsError: null);
   }
 
   /// Creates success state when worker data is loaded
   WorkerHomeState copyWithWorkerSuccess({
     required String shopName,
     required String workerId,
+    String? shopCategory,
     WorkerModel? workerData,
   }) {
     return copyWith(
@@ -82,6 +78,7 @@ class WorkerHomeState extends Equatable {
       error: null,
       shopName: shopName,
       workerId: workerId,
+      shopCategory: shopCategory,
       workerData: workerData,
       isWorkerDataLoaded: true,
     );
@@ -103,18 +100,12 @@ class WorkerHomeState extends Equatable {
 
   /// Creates error state when worker data fetch fails
   WorkerHomeState copyWithWorkerError(String error) {
-    return copyWith(
-      isLoading: false,
-      error: error,
-    );
+    return copyWith(isLoading: false, error: error);
   }
 
   /// Creates error state when bookings fetch fails
   WorkerHomeState copyWithBookingsError(String error) {
-    return copyWith(
-      isLoadingBookings: false,
-      bookingsError: error,
-    );
+    return copyWith(isLoadingBookings: false, bookingsError: error);
   }
 
   /// Generic copyWith method for creating new state instances
@@ -125,6 +116,7 @@ class WorkerHomeState extends Equatable {
     String? bookingsError,
     String? shopName,
     String? workerId,
+    String? shopCategory,
     WorkerModel? workerData,
     List<WorkerBookingData>? recentBookings,
     bool? hasMoreBookings,
@@ -138,6 +130,7 @@ class WorkerHomeState extends Equatable {
       bookingsError: bookingsError ?? this.bookingsError,
       shopName: shopName ?? this.shopName,
       workerId: workerId ?? this.workerId,
+      shopCategory: shopCategory ?? this.shopCategory,
       workerData: workerData ?? this.workerData,
       recentBookings: recentBookings ?? this.recentBookings,
       hasMoreBookings: hasMoreBookings ?? this.hasMoreBookings,
@@ -148,18 +141,19 @@ class WorkerHomeState extends Equatable {
 
   @override
   List<Object?> get props => [
-        isLoading,
-        isLoadingBookings,
-        error,
-        bookingsError,
-        shopName,
-        workerId,
-        workerData,
-        recentBookings,
-        hasMoreBookings,
-        isWorkerDataLoaded,
-        isBookingsLoaded,
-      ];
+    isLoading,
+    isLoadingBookings,
+    error,
+    bookingsError,
+    shopName,
+    workerId,
+    shopCategory,
+    workerData,
+    recentBookings,
+    hasMoreBookings,
+    isWorkerDataLoaded,
+    isBookingsLoaded,
+  ];
 
   @override
   String toString() {
@@ -170,6 +164,7 @@ class WorkerHomeState extends Equatable {
         'bookingsError: $bookingsError, '
         'shopName: $shopName, '
         'workerId: $workerId, '
+        'shopCategory: $shopCategory, '
         'recentBookings: ${recentBookings.length}, '
         'hasMoreBookings: $hasMoreBookings, '
         'isWorkerDataLoaded: $isWorkerDataLoaded, '

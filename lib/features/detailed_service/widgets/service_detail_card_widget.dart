@@ -21,34 +21,34 @@ class ServiceDetailCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.only(left: 8.w, right: 8.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Service Name
-          Text(
-            serviceItem.displayName,
-            style: GoogleFonts.inter(
-              fontSize: 24.sp,
-              fontWeight: FontWeight.w600,
-              color: const Color(0xFFF7DE1A),
-            ),
-          ),
-          
-          SizedBox(height: 12.h),
-          
+          // // Service Name
+          // Text(
+          //   serviceItem.displayName,
+          //   style: GoogleFonts.inter(
+          //     fontSize: 24.sp,
+          //     fontWeight: FontWeight.w600,
+          //     color: const Color(0xFFF7DE1A),
+          //   ),
+          // ),
+
+          // SizedBox(height: 12.h),
+
           // Sub Services Tabs (if multiple sub services)
           if (serviceItem.subServices.length > 1) ...[
             _buildSubServiceTabs(),
             SizedBox(height: 12.h),
           ],
-          
+
           // Details Selection (if current sub service has multiple details)
           if (serviceItem.availableDetails.length > 1) ...[
             _buildDetailsSelection(),
             SizedBox(height: 12.h),
           ],
-          
+
           // Current Detail Content
           if (serviceItem.currentDetail != null) ...[
             _buildCurrentDetailContent(),
@@ -69,19 +69,17 @@ class ServiceDetailCardWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           final subService = serviceItem.subServices[index];
           final isSelected = index == serviceItem.selectedSubServiceIndex;
-          
+
           return GestureDetector(
             onTap: () => onSubServiceSelected?.call(index),
             child: Container(
               margin: EdgeInsets.only(right: 8.w),
               padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFF33816C) : Colors.transparent,
+                color:
+                    isSelected ? const Color(0xFF33816C) : Colors.transparent,
                 borderRadius: BorderRadius.circular(18.r),
-                border: Border.all(
-                  color: const Color(0xFF33816C),
-                  width: 1,
-                ),
+                border: Border.all(color: const Color(0xFF33816C), width: 1),
               ),
               child: Text(
                 subService.service,
@@ -103,34 +101,44 @@ class ServiceDetailCardWidget extends StatelessWidget {
       child: Wrap(
         spacing: 8.w,
         runSpacing: 8.h,
-        children: serviceItem.availableDetails.asMap().entries.map((entry) {
-          final index = entry.key;
-          final detail = entry.value;
-          final isSelected = index == serviceItem.selectedDetailIndex;
-          
-          return GestureDetector(
-            onTap: () => onDetailSelected?.call(index),
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-              decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFF7DE1A) : Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(8.r),
-                border: Border.all(
-                  color: isSelected ? const Color(0xFFF7DE1A) : Colors.grey.shade300,
-                  width: 1,
+        children:
+            serviceItem.availableDetails.asMap().entries.map((entry) {
+              final index = entry.key;
+              final detail = entry.value;
+              final isSelected = index == serviceItem.selectedDetailIndex;
+
+              return GestureDetector(
+                onTap: () => onDetailSelected?.call(index),
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                  decoration: BoxDecoration(
+                    color:
+                        isSelected
+                            ? const Color(0xFFF7DE1A)
+                            : Colors.grey.shade100,
+                    borderRadius: BorderRadius.circular(8.r),
+                    border: Border.all(
+                      color:
+                          isSelected
+                              ? const Color(0xFFF7DE1A)
+                              : Colors.grey.shade300,
+                      width: 1,
+                    ),
+                  ),
+                  child: Text(
+                    detail.detailsName,
+                    style: GoogleFonts.inter(
+                      fontSize: 10.sp,
+                      fontWeight: FontWeight.w500,
+                      color:
+                          isSelected
+                              ? const Color(0xFF33816C)
+                              : Colors.grey.shade600,
+                    ),
+                  ),
                 ),
-              ),
-              child: Text(
-                detail.detailsName,
-                style: GoogleFonts.inter(
-                  fontSize: 10.sp,
-                  fontWeight: FontWeight.w500,
-                  color: isSelected ? const Color(0xFF33816C) : Colors.grey.shade600,
-                ),
-              ),
-            ),
-          );
-        }).toList(),
+              );
+            }).toList(),
       ),
     );
   }
@@ -154,9 +162,9 @@ class ServiceDetailCardWidget extends StatelessWidget {
                   color: const Color(0xFF33816C),
                 ),
               ),
-              
+
               SizedBox(height: 8.h),
-              
+
               // Service Description
               Text(
                 serviceItem.description,
@@ -169,9 +177,9 @@ class ServiceDetailCardWidget extends StatelessWidget {
                 maxLines: 4,
                 overflow: TextOverflow.ellipsis,
               ),
-              
+
               SizedBox(height: 12.h),
-              
+
               // Book Now Button
               SizedBox(
                 height: 36.h,
@@ -200,9 +208,9 @@ class ServiceDetailCardWidget extends StatelessWidget {
             ],
           ),
         ),
-        
+
         SizedBox(width: 16.w),
-        
+
         // Right Image and Price
         Column(
           children: [
@@ -262,9 +270,9 @@ class ServiceDetailCardWidget extends StatelessWidget {
                   height: 1.4,
                 ),
               ),
-              
+
               SizedBox(height: 12.h),
-              
+
               // Book Now Button (disabled)
               SizedBox(
                 height: 36.h,
@@ -292,9 +300,9 @@ class ServiceDetailCardWidget extends StatelessWidget {
             ],
           ),
         ),
-        
+
         SizedBox(width: 16.w),
-        
+
         // Right Image
         Column(
           children: [
@@ -333,33 +341,42 @@ class ServiceDetailCardWidget extends StatelessWidget {
 
   IconData _getServiceIcon() {
     // Use the current detail name if available, otherwise use service name
-    final serviceName = (serviceItem.currentDetail?.detailsName ?? serviceItem.displayName).toLowerCase();
-    
+    final serviceName =
+        (serviceItem.currentDetail?.detailsName ?? serviceItem.displayName)
+            .toLowerCase();
+
     if (serviceName.contains('facial') || serviceName.contains('face')) {
       return Icons.face_retouching_natural;
     } else if (serviceName.contains('hair') || serviceName.contains('cut')) {
       return Icons.content_cut;
-    } else if (serviceName.contains('makeup') || serviceName.contains('beauty')) {
+    } else if (serviceName.contains('makeup') ||
+        serviceName.contains('beauty')) {
       return Icons.brush;
-    } else if (serviceName.contains('manicure') || serviceName.contains('nail')) {
+    } else if (serviceName.contains('manicure') ||
+        serviceName.contains('nail')) {
       return Icons.pan_tool;
-    } else if (serviceName.contains('massage') || serviceName.contains('therapy')) {
+    } else if (serviceName.contains('massage') ||
+        serviceName.contains('therapy')) {
       return Icons.spa;
-    } else if (serviceName.contains('wax') || serviceName.contains('threading')) {
+    } else if (serviceName.contains('wax') ||
+        serviceName.contains('threading')) {
       return Icons.face;
-    } else if (serviceName.contains('pedicure') || serviceName.contains('foot')) {
+    } else if (serviceName.contains('pedicure') ||
+        serviceName.contains('foot')) {
       return Icons.accessibility_new;
     } else if (serviceName.contains('ac') || serviceName.contains('air')) {
       return Icons.ac_unit;
     } else if (serviceName.contains('fan')) {
       return Icons.air;
-    } else if (serviceName.contains('electric') || serviceName.contains('wiring')) {
+    } else if (serviceName.contains('electric') ||
+        serviceName.contains('wiring')) {
       return Icons.electrical_services;
     } else if (serviceName.contains('plumb') || serviceName.contains('pipe')) {
       return Icons.plumbing;
     } else if (serviceName.contains('paint')) {
       return Icons.format_paint;
-    } else if (serviceName.contains('carpenter') || serviceName.contains('wood')) {
+    } else if (serviceName.contains('carpenter') ||
+        serviceName.contains('wood')) {
       return Icons.carpenter;
     } else if (serviceName.contains('clean')) {
       return Icons.cleaning_services;
@@ -367,10 +384,11 @@ class ServiceDetailCardWidget extends StatelessWidget {
       return Icons.restaurant;
     } else if (serviceName.contains('tutor') || serviceName.contains('class')) {
       return Icons.school;
-    } else if (serviceName.contains('pooja') || serviceName.contains('priest')) {
+    } else if (serviceName.contains('pooja') ||
+        serviceName.contains('priest')) {
       return Icons.temple_hindu;
     } else {
       return Icons.star;
     }
   }
-} 
+}

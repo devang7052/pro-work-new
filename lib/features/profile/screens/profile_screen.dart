@@ -13,9 +13,7 @@ import '../../worker_register/screen/worker_service_screen.dart';
 import '../../worker_register/screen/worker_information_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({
-    super.key,
-  });
+  const ProfileScreen({super.key});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -47,19 +45,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
         initialData: _controller.currentState,
         builder: (context, snapshot) {
           final state = snapshot.data!;
-          
+
           // Show full screen loading for initial data load
           if (state.isLoadingUserData) {
             return _buildFullScreenLoading();
           }
-          
+
           return SingleChildScrollView(
             child: Column(
               children: [
                 // Yellow header with back button and profile image
                 ProfileHeader(state: state, controller: _controller),
                 // Add spacing after the header
-                SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 40, mediumTabletSpacing: 96, largeTabletSpacing: 94)),
+                SizedBox(
+                  height: ResponsiveHelper.getResponsiveSpacing(
+                    context,
+                    phoneSpacing: 40,
+                    mediumTabletSpacing: 96,
+                    largeTabletSpacing: 94,
+                  ),
+                ),
                 // Profile options
                 _buildProfileOptions(context, state),
               ],
@@ -92,11 +97,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
               color: Color(0xFF33816C),
               strokeWidth: ResponsiveHelper.isTablet(context) ? 4.w : 3.w,
             ),
-            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 20, mediumTabletSpacing: 22, largeTabletSpacing: 24)),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 20,
+                mediumTabletSpacing: 22,
+                largeTabletSpacing: 24,
+              ),
+            ),
             Text(
               'Loading Profile...',
               style: GoogleFonts.inter(
-                                      fontSize: ResponsiveHelper.getResponsiveFontSize(context, phoneSize: 16, mediumTabletSize: 17, largeTabletSize: 18),
+                fontSize: ResponsiveHelper.getResponsiveFontSize(
+                  context,
+                  phoneSize: 16,
+                  mediumTabletSize: 17,
+                  largeTabletSize: 18,
+                ),
                 fontWeight: FontWeight.w500,
                 color: Color(0xFF33816C),
               ),
@@ -109,7 +126,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildProfileOptions(BuildContext context, ProfileState state) {
     return Padding(
-                    padding: EdgeInsets.symmetric(vertical: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16, mediumTabletSpacing: 14, largeTabletSpacing: 20)),
+      padding: EdgeInsets.symmetric(
+        vertical: ResponsiveHelper.getResponsiveSpacing(
+          context,
+          phoneSpacing: 16,
+          mediumTabletSpacing: 14,
+          largeTabletSpacing: 20,
+        ),
+      ),
       child: Column(
         children: [
           if ((_isWorker ?? false) == false) ...[
@@ -120,41 +144,72 @@ class _ProfileScreenState extends State<ProfileScreen> {
               onTap: () => _controller.navigateToPreviousBookings(context),
             ),
 
-            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 15, mediumTabletSpacing: 16, largeTabletSpacing: 18)),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 15,
+                mediumTabletSpacing: 16,
+                largeTabletSpacing: 18,
+              ),
+            ),
             // Offers and referrals
             ProfileOptionTile(
               icon: Icons.local_offer_outlined,
               title: 'Offers and refferals',
               onTap: () => _controller.navigateToOffersAndReferrals(context),
             ),
-            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16, mediumTabletSpacing: 18, largeTabletSpacing: 20)),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 16,
+                mediumTabletSpacing: 18,
+                largeTabletSpacing: 20,
+              ),
+            ),
             // Worker Registration
             ProfileOptionTile(
               icon: Icons.person_add_alt_1_outlined,
               title: 'Register as Worker',
               onTap: () => _navigateToWorkerRegistration(context),
             ),
-            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16, mediumTabletSpacing: 18, largeTabletSpacing: 20)),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 16,
+                mediumTabletSpacing: 18,
+                largeTabletSpacing: 20,
+              ),
+            ),
           ] else ...[
             // Edit services (worker only)
-            ProfileOptionTile(
-              icon: Icons.design_services_outlined,
-              title: 'Edit services',
-              onTap: () => _navigateToEditServices(),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 15,
+                mediumTabletSpacing: 16,
+                largeTabletSpacing: 18,
+              ),
             ),
-            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 15, mediumTabletSpacing: 16, largeTabletSpacing: 18)),
             // Edit registration details (worker only)
             ProfileOptionTile(
               icon: Icons.edit_outlined,
               title: 'Edit registration details',
               onTap: () => _navigateToEditRegistration(),
             ),
-            SizedBox(height: ResponsiveHelper.getResponsiveSpacing(context, phoneSpacing: 16, mediumTabletSpacing: 18, largeTabletSpacing: 20)),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 16,
+                mediumTabletSpacing: 18,
+                largeTabletSpacing: 20,
+              ),
+            ),
           ],
           // Log out button
           ProfileLogoutButton(
             onLogout: () => _controller.handleLogout(context),
-            isLoading: state.isLoading, // Pass the loading state from controller
+            isLoading:
+                state.isLoading, // Pass the loading state from controller
           ),
         ],
       ),
@@ -179,9 +234,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => WorkerServiceScreen(
-          registrationData: registrationData,
-        ),
+        builder:
+            (context) =>
+                WorkerServiceScreen(registrationData: registrationData),
       ),
     );
   }
@@ -197,6 +252,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _navigateToWorkerRegistration(BuildContext context) {
-    Navigator.push(context, MaterialPageRoute(builder: (context) => const WorkerInformationScreen()));
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const WorkerInformationScreen()),
+    );
   }
-} 
+}

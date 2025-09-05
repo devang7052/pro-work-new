@@ -19,14 +19,21 @@ class DetailedServiceItem extends Equatable {
   });
 
   @override
-  List<Object?> get props => [serviceInfo, workerService, workerId, selectedSubServiceIndex, selectedDetailIndex];
+  List<Object?> get props => [
+    serviceInfo,
+    workerService,
+    workerId,
+    selectedSubServiceIndex,
+    selectedDetailIndex,
+  ];
 
   /// Get service display name
   String get displayName => serviceInfo.serviceName;
 
   /// Get currently selected sub service
   SubServiceInfo? get currentSubService {
-    if (serviceInfo.subServices.isEmpty || selectedSubServiceIndex >= serviceInfo.subServices.length) {
+    if (serviceInfo.subServices.isEmpty ||
+        selectedSubServiceIndex >= serviceInfo.subServices.length) {
       return null;
     }
     return serviceInfo.subServices[selectedSubServiceIndex];
@@ -35,7 +42,9 @@ class DetailedServiceItem extends Equatable {
   /// Get currently selected detail
   ServiceDetailInfo? get currentDetail {
     final subService = currentSubService;
-    if (subService == null || subService.details.isEmpty || selectedDetailIndex >= subService.details.length) {
+    if (subService == null ||
+        subService.details.isEmpty ||
+        selectedDetailIndex >= subService.details.length) {
       return null;
     }
     return subService.details[selectedDetailIndex];
@@ -50,20 +59,20 @@ class DetailedServiceItem extends Equatable {
   /// Get base price from worker service (0 if no pricing info)
   double get basePrice {
     if (workerService == null) return 0.0;
-    
+
     final details = workerService!.getAllDetails();
     if (details.isEmpty || selectedDetailIndex >= details.length) return 0.0;
-    
+
     return details[selectedDetailIndex].charge;
   }
 
   /// Get overtime charge from worker service (0 if no pricing info)
   double get overtimeCharge {
     if (workerService == null) return 0.0;
-    
+
     final details = workerService!.getAllDetails();
     if (details.isEmpty || selectedDetailIndex >= details.length) return 0.0;
-    
+
     return details[selectedDetailIndex].overCharge ?? 0.0;
   }
 
@@ -71,8 +80,8 @@ class DetailedServiceItem extends Equatable {
   double get totalPrice => basePrice + overtimeCharge;
 
   /// Get formatted pricing information
-  String get formattedPrice => 
-    '₹${basePrice.toStringAsFixed(0)} + ₹${overtimeCharge.toStringAsFixed(0)} (overtime)';
+  String get formattedPrice =>
+      '₹${basePrice.toStringAsFixed(0)} + ₹${overtimeCharge.toStringAsFixed(0)} (overtime)';
 
   /// Get total price formatted
   String get formattedTotalPrice => '₹${totalPrice.toStringAsFixed(0)}';
@@ -84,7 +93,8 @@ class DetailedServiceItem extends Equatable {
   List<SubServiceInfo> get subServices => serviceInfo.subServices;
 
   /// Get all available details for current sub service
-  List<ServiceDetailInfo> get availableDetails => currentSubService?.details ?? [];
+  List<ServiceDetailInfo> get availableDetails =>
+      currentSubService?.details ?? [];
 
   DetailedServiceItem copyWith({
     ServiceInfo? serviceInfo,
@@ -97,7 +107,8 @@ class DetailedServiceItem extends Equatable {
       serviceInfo: serviceInfo ?? this.serviceInfo,
       workerService: workerService ?? this.workerService,
       workerId: workerId ?? this.workerId,
-      selectedSubServiceIndex: selectedSubServiceIndex ?? this.selectedSubServiceIndex,
+      selectedSubServiceIndex:
+          selectedSubServiceIndex ?? this.selectedSubServiceIndex,
       selectedDetailIndex: selectedDetailIndex ?? this.selectedDetailIndex,
     );
   }
@@ -141,10 +152,12 @@ class DetailedServiceState extends Equatable {
   ];
 
   // Helper getters
-  bool get hasData => categoryInfo != null && workerServiceData != null;
+  bool get hasData =>
+      categoryInfo != null && workerServiceData != null && hasServices;
   bool get hasServices => services.isNotEmpty;
-  double get totalEstimatedCost => services.fold(0.0, (sum, service) => sum + service.totalPrice);
-  
+  double get totalEstimatedCost =>
+      services.fold(0.0, (sum, service) => sum + service.totalPrice);
+
   // Category information
   String get categoryDisplayName => categoryInfo?.displayName ?? categoryName;
   String get categoryDescription {
@@ -224,4 +237,4 @@ class DetailedServiceState extends Equatable {
       workerName: workerName,
     );
   }
-} 
+}

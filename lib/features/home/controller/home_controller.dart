@@ -37,7 +37,7 @@ class HomeState {
   final bool isLoadingOffers;
   final bool isLocationAvailable;
   final String? userPincode;
-  
+
   HomeState({
     required this.isSignedIn,
     required this.userAddress,
@@ -106,7 +106,8 @@ class HomeState {
 }
 
 class HomeController {
-  final StreamController<HomeState> _stateController = StreamController<HomeState>.broadcast();
+  final StreamController<HomeState> _stateController =
+      StreamController<HomeState>.broadcast();
   HomeState _currentState = HomeState.initial();
   late PopularServiceRepository _popularServiceRepository;
   late UserPersonalRepository _userPersonalRepository;
@@ -125,7 +126,15 @@ class HomeController {
     '411001', '411002', '411003', '411004', '411005', // Pune
     '380001', '380002', '380003', '380004', '380005', // Ahmedabad
     '302001', '302002', '302003', '302004', '302005', // Jaipur
-    '695001', '695002', '695003', '695004', '695005','382006','500009','382419' // Thiruvananthapuram
+    '695001',
+    '695002',
+    '695003',
+    '695004',
+    '695005',
+    '382006',
+    '500009',
+    '382419',
+    '94043', // Thiruvananthapuram
     // Add more pincodes as needed
   ];
 
@@ -145,7 +154,9 @@ class HomeController {
 
   void _updateState(HomeState newState) {
     _currentState = newState;
-    _stateController.add(newState);
+    if (!_stateController.isClosed) {
+      _stateController.add(newState);
+    }
   }
 
   Future<void> _loadInitialData() async {
@@ -154,32 +165,32 @@ class HomeController {
     await _checkLocationAvailability();
     await _loadPopularServices();
     await _loadOffers();
-    
+
     // Set initial loading to false after all data is loaded
     _updateState(_currentState.copyWith(isInitialLoading: false));
   }
 
   bool _isPincodeAvailable(String pincode) {
     return _availablePincodes.contains(pincode);
-
   }
 
   Future<void> _checkLocationAvailability() async {
     final addressData = await CheckSharedPreference.getUserAddress();
     final pincode = addressData['pincode'];
-    
+
     if (pincode != null && pincode.isNotEmpty) {
       final isAvailable = _isPincodeAvailable(pincode);
-      _updateState(_currentState.copyWith(
-        isLocationAvailable: isAvailable,
-        userPincode: pincode,
-      ));
+      _updateState(
+        _currentState.copyWith(
+          isLocationAvailable: isAvailable,
+          userPincode: pincode,
+        ),
+      );
     } else {
       // If no pincode is saved, assume location is available
-      _updateState(_currentState.copyWith(
-        isLocationAvailable: true,
-        userPincode: null,
-      ));
+      _updateState(
+        _currentState.copyWith(isLocationAvailable: true, userPincode: null),
+      );
     }
   }
 
@@ -191,75 +202,80 @@ class HomeController {
   Future<void> _loadUserAddress() async {
     final addressData = await CheckSharedPreference.getUserAddress();
     if (addressData['address'] != null && addressData['address']!.isNotEmpty) {
-      _updateState(_currentState.copyWith(userAddress: addressData['address']!));
+      _updateState(
+        _currentState.copyWith(userAddress: addressData['address']!),
+      );
     } else {
       _updateState(_currentState.copyWith(userAddress: 'No address saved'));
     }
   }
 
-
-
   Future<void> _loadPopularServices() async {
     _updateState(_currentState.copyWith(isLoadingServices: true));
-    
+
     try {
       final request = PopularServiceRequestModel(limit: 10);
-      final result = await _popularServiceRepository.getPopularServices(request: request);
-      
+      final result = await _popularServiceRepository.getPopularServices(
+        request: request,
+      );
+
       result.fold(
         (error) {
           print('Error loading popular services: ${error.message}');
-          _updateState(_currentState.copyWith(
-            isLoadingServices: false,
-            popularServices: [],
-          ));
+          _updateState(
+            _currentState.copyWith(
+              isLoadingServices: false,
+              popularServices: [],
+            ),
+          );
         },
         (response) {
           _allServices = response.data ?? [];
-          _updateState(_currentState.copyWith(
-            isLoadingServices: false,
-            popularServices: _filterServicesByCategory(_currentState.selectedCategory),
-          ));
+          _updateState(
+            _currentState.copyWith(
+              isLoadingServices: false,
+              popularServices: _filterServicesByCategory(
+                _currentState.selectedCategory,
+              ),
+            ),
+          );
         },
       );
     } catch (e) {
       print('Exception loading popular services: $e');
-      _updateState(_currentState.copyWith(
-        isLoadingServices: false,
-        popularServices: [],
-      ));
+      _updateState(
+        _currentState.copyWith(isLoadingServices: false, popularServices: []),
+      );
     }
   }
 
   Future<void> _loadOffers() async {
     _updateState(_currentState.copyWith(isLoadingOffers: true));
-    
+
     try {
       final request = OffersRequestModel();
       final result = await _offersRepository.getAllOffers(request: request);
-      
+
       result.fold(
         (error) {
           print('Error loading offers: ${error.message}');
-          _updateState(_currentState.copyWith(
-            isLoadingOffers: false,
-            offers: [],
-          ));
+          _updateState(
+            _currentState.copyWith(isLoadingOffers: false, offers: []),
+          );
         },
         (response) {
           print('Offers loaded successfully: ${response.data?.length} offers');
-          _updateState(_currentState.copyWith(
-            isLoadingOffers: false,
-            offers: response.data ?? [],
-          ));
+          _updateState(
+            _currentState.copyWith(
+              isLoadingOffers: false,
+              offers: response.data ?? [],
+            ),
+          );
         },
       );
     } catch (e) {
       print('Exception loading offers: $e');
-      _updateState(_currentState.copyWith(
-        isLoadingOffers: false,
-        offers: [],
-      ));
+      _updateState(_currentState.copyWith(isLoadingOffers: false, offers: []));
     }
   }
 
@@ -267,16 +283,21 @@ class HomeController {
     if (category == 'all') {
       return _allServices;
     }
-    return _allServices.where((service) => 
-      service.shopCategory.toLowerCase() == category.toLowerCase()
-    ).toList();
+    return _allServices
+        .where(
+          (service) =>
+              service.shopCategory.toLowerCase() == category.toLowerCase(),
+        )
+        .toList();
   }
 
   void onCategoryChange(String category) {
-    _updateState(_currentState.copyWith(
-      selectedCategory: category,
-      popularServices: _filterServicesByCategory(category),
-    ));
+    _updateState(
+      _currentState.copyWith(
+        selectedCategory: category,
+        popularServices: _filterServicesByCategory(category),
+      ),
+    );
   }
 
   void onFooterTabChange(String tab) {
@@ -289,10 +310,11 @@ class HomeController {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => MapSelectionScreen(
-          initialLatitude: null,
-          initialLongitude: null,
-        ),
+        builder:
+            (context) => MapSelectionScreen(
+              initialLatitude: null,
+              initialLongitude: null,
+            ),
       ),
     ).then((_) {
       // Reload address and check location availability after returning from map selection
@@ -314,11 +336,17 @@ class HomeController {
     await CheckSharedPreference.setIsSignedIn(false);
     await CheckSharedPreference.clearUserAddress();
     _updateState(HomeState.initial()); // Reset state after logout
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const SignInScreen()));
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const SignInScreen()),
+    );
   }
 
   void handleSignIn(BuildContext context) {
-    Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const SignInScreen()));
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const SignInScreen()),
+    );
   }
 
   void navigateToSearch(BuildContext context) {
@@ -328,9 +356,7 @@ class HomeController {
   void navigateToSearchScreen(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const SearchScreen(),
-      ),
+      MaterialPageRoute(builder: (context) => const SearchScreen()),
     );
   }
 
@@ -383,81 +409,70 @@ class HomeController {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => Scaffold(
-          appBar: AppBar(
-            title: Text(screenName),
-            backgroundColor: Theme.of(context).primaryColor,
-            foregroundColor: Colors.white,
-          ),
-          body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  Icons.construction,
-                  size: 64,
-                  color: Colors.grey,
+        builder:
+            (context) => Scaffold(
+              appBar: AppBar(
+                title: Text(screenName),
+                backgroundColor: Theme.of(context).primaryColor,
+                foregroundColor: Colors.white,
+              ),
+              body: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.construction, size: 64, color: Colors.grey),
+                    const SizedBox(height: 16),
+                    Text(
+                      screenName,
+                      style: const TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Coming Soon...',
+                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  screenName,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Coming Soon...',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey,
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
-        ),
       ),
     );
   }
 
   void showSnackBar(BuildContext context, String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        duration: const Duration(seconds: 3),
-      ),
+      SnackBar(content: Text(message), duration: const Duration(seconds: 3)),
     );
   }
-  
+
   void handleBookNowWithContext(BuildContext context, ServiceData serviceData) {
     // Navigate to detailed service screen using the service data
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => DetailedServiceScreen(
-          workerId: serviceData.workerId,
-          categoryName: serviceData.shopCategory,
-          workerName: serviceData.fullName,
-          description: serviceData.description,
-          contactNumber: serviceData.contactNumber,
-          email: serviceData.email,
-          address: serviceData.address,
-        ),
+        builder:
+            (context) => DetailedServiceScreen(
+              workerId: serviceData.workerId,
+              categoryName: serviceData.shopCategory,
+              workerName: serviceData.fullName,
+              description: serviceData.description,
+              contactNumber: serviceData.contactNumber,
+              email: serviceData.email,
+              address: serviceData.address,
+            ),
       ),
     );
   }
-
 
   void navigateToWallet(BuildContext context) {
     // Get user ID from current state or shared preferences
     final userId = _currentState.userPersonalData?.id ?? 'default_user_id';
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => WalletScreen(userId: userId),
-      ),
+      MaterialPageRoute(builder: (context) => WalletScreen(userId: userId)),
     );
   }
 }

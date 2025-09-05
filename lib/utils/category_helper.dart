@@ -32,7 +32,14 @@ class ServiceDetailInfo extends Equatable {
   });
 
   @override
-  List<Object?> get props => [detailsName, detailsImage1, detailsImage2, detailsDescription, charge, overCharge];
+  List<Object?> get props => [
+    detailsName,
+    detailsImage1,
+    detailsImage2,
+    detailsDescription,
+    charge,
+    overCharge,
+  ];
 
   ServiceDetailInfo copyWith({
     String? detailsName,
@@ -58,18 +65,12 @@ class SubServiceInfo extends Equatable {
   final String service;
   final List<ServiceDetailInfo> details;
 
-  const SubServiceInfo({
-    required this.service,
-    required this.details,
-  });
+  const SubServiceInfo({required this.service, required this.details});
 
   @override
   List<Object?> get props => [service, details];
 
-  SubServiceInfo copyWith({
-    String? service,
-    List<ServiceDetailInfo>? details,
-  }) {
+  SubServiceInfo copyWith({String? service, List<ServiceDetailInfo>? details}) {
     return SubServiceInfo(
       service: service ?? this.service,
       details: details ?? this.details,
@@ -80,7 +81,8 @@ class SubServiceInfo extends Equatable {
   ServiceDetailInfo? getDetailByName(String detailName) {
     try {
       return details.firstWhere(
-        (detail) => detail.detailsName.toLowerCase() == detailName.toLowerCase(),
+        (detail) =>
+            detail.detailsName.toLowerCase() == detailName.toLowerCase(),
       );
     } catch (e) {
       return null;
@@ -93,10 +95,7 @@ class ServiceInfo extends Equatable {
   final String serviceName;
   final List<SubServiceInfo> subServices;
 
-  const ServiceInfo({
-    required this.serviceName,
-    required this.subServices,
-  });
+  const ServiceInfo({required this.serviceName, required this.subServices});
 
   @override
   List<Object?> get props => [serviceName, subServices];
@@ -115,7 +114,8 @@ class ServiceInfo extends Equatable {
   SubServiceInfo? getSubServiceByName(String subServiceName) {
     try {
       return subServices.firstWhere(
-        (subService) => subService.service.toLowerCase() == subServiceName.toLowerCase(),
+        (subService) =>
+            subService.service.toLowerCase() == subServiceName.toLowerCase(),
       );
     } catch (e) {
       return null;
@@ -165,7 +165,8 @@ class CategoryInfo extends Equatable {
   ServiceInfo? getServiceByName(String serviceName) {
     try {
       return services.firstWhere(
-        (service) => service.serviceName.toLowerCase() == serviceName.toLowerCase(),
+        (service) =>
+            service.serviceName.toLowerCase() == serviceName.toLowerCase(),
       );
     } catch (e) {
       return null;
@@ -198,31 +199,36 @@ class CategoryHelper {
                   'detailsName': 'Haircut',
                   'detailsImage1': 'assets/images/services/haircut.png',
                   'detailsImage2': 'assets/images/beautician.jpg',
-                  'detailsDescription': 'A good haircut enhances a persons features, complementing their face shape and personality. For girls, it can add style, volume, and elegance, while for boys, it creates a sharp, confident look.',
+                  'detailsDescription':
+                      'A good haircut enhances a persons features, complementing their face shape and personality. For girls, it can add style, volume, and elegance, while for boys, it creates a sharp, confident look.',
                 },
                 {
                   'detailsName': 'Facial',
                   'detailsImage1': 'assets/images/services/facial.png',
                   'detailsImage2': 'assets/images/beautician.jpg',
-                  'detailsDescription': 'A good facial enhances natural beauty, promoting clear, glowing skin. For girls, it creates a youthful, radiant appearance, while for boys, it helps maintain healthy, refreshed skin with a smooth finish.',
+                  'detailsDescription':
+                      'A good facial enhances natural beauty, promoting clear, glowing skin. For girls, it creates a youthful, radiant appearance, while for boys, it helps maintain healthy, refreshed skin with a smooth finish.',
                 },
                 {
                   'detailsName': 'Waxing',
                   'detailsImage1': 'assets/images/services/waxing.png',
                   'detailsImage2': 'assets/images/beautician.jpg',
-                  'detailsDescription': 'Waxing removes hair from the root, providing smoother skin, longer-lasting results, and less regrowth, while exfoliating dead skin cells.',
+                  'detailsDescription':
+                      'Waxing removes hair from the root, providing smoother skin, longer-lasting results, and less regrowth, while exfoliating dead skin cells.',
                 },
                 {
                   'detailsName': 'Face Makeup',
                   'detailsImage1': 'assets/images/services/makeup.png',
                   'detailsImage2': 'assets/images/beautician.jpg',
-                  'detailsDescription': 'Good makeup enhances natural features, boosts confidence, and creates a polished look. It helps even out skin tone, hides imperfections, and allows self-expression, making you feel more put-together and radiant.',
+                  'detailsDescription':
+                      'Good makeup enhances natural features, boosts confidence, and creates a polished look. It helps even out skin tone, hides imperfections, and allows self-expression, making you feel more put-together and radiant.',
                 },
                 {
                   'detailsName': 'Manicure and Pedicure',
                   'detailsImage1': 'assets/images/services/manicure.png',
                   'detailsImage2': 'assets/images/beautician.jpg',
-                  'detailsDescription': 'Manicure and pedicure are beauty treatments for hands and feet, involving nail care, skin exfoliation, and moisturizing, promoting relaxation, hygiene, and a polished appearance.',
+                  'detailsDescription':
+                      'Manicure and pedicure are beauty treatments for hands and feet, involving nail care, skin exfoliation, and moisturizing, promoting relaxation, hygiene, and a polished appearance.',
                 },
               ],
             },
@@ -234,29 +240,49 @@ class CategoryHelper {
       'displayName': 'Carpenter',
       'services': [
         {
-          'name': 'Sofa',
-          'description': 'Homemade sofas offer personalized design, cost-effectiveness, and unique comfort. They allow customization in size, fabric, and style, creating a cozy, tailored addition to any home.',
-          'imageUrl': 'assets/images/services/sofa.png',
-        },
-        {
-          'name': 'Doors',
-          'description': 'Homemade doors offer custom design, durability, and cost savings. They provide a unique, personalized touch to your home, allowing flexibility in materials, style, and size.',
-          'imageUrl': 'assets/images/services/doors.png',
-        },
-        {
-          'name': 'Windows',
-          'description': 'Homemade windows provide better insulation, energy efficiency, and customization. They offer unique designs, ensuring improved natural light, ventilation, and a personalized aesthetic for your home',
-          'imageUrl': 'assets/images/services/window.png',
-        },
-        {
-          'name': 'Wardrobes',
-          'description': 'Homemade wardrobes offer custom storage solutions, maximizing space and organization. They allow personalized designs, fit perfectly in any room, and are often more affordable and durable than store-bought options.',
-          'imageUrl': 'assets/images/services/wardrobe.png',
-        },
-        {
-          'name': 'Table and Chairs',
-          'description': 'Homemade dining tables offer personalized design, ensuring a perfect fit for your space. They are cost-effective, customizable in size and material, and provide a unique, durable, and stylish addition to your home.',
-          'imageUrl': 'assets/images/services/chair.png',
+          'serviceName': 'Furniture Services',
+          'subServices': [
+            {
+              'service': 'Furniture Services',
+              'details': [
+                {
+                  'detailsName': 'Sofa',
+                  'detailsImage1': 'assets/images/services/sofa.png',
+                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsDescription':
+                      'Homemade sofas offer personalized design, cost-effectiveness, and unique comfort. They allow customization in size, fabric, and style, creating a cozy, tailored addition to any home.',
+                },
+                {
+                  'detailsName': 'Doors',
+                  'detailsImage1': 'assets/images/services/doors.png',
+                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsDescription':
+                      'Homemade doors offer custom design, durability, and cost savings. They provide a unique, personalized touch to your home, allowing flexibility in materials, style, and size.',
+                },
+                {
+                  'detailsName': 'Windows',
+                  'detailsImage1': 'assets/images/services/window.png',
+                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsDescription':
+                      'Homemade windows provide better insulation, energy efficiency, and customization. They offer unique designs, ensuring improved natural light, ventilation, and a personalized aesthetic for your home',
+                },
+                {
+                  'detailsName': 'Wardrobes',
+                  'detailsImage1': 'assets/images/services/wardrobe.png',
+                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsDescription':
+                      'Homemade wardrobes offer custom storage solutions, maximizing space and organization. They allow personalized designs, fit perfectly in any room, and are often more affordable and durable than store-bought options.',
+                },
+                {
+                  'detailsName': 'Table and Chairs',
+                  'detailsImage1': 'assets/images/services/chair.png',
+                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsDescription':
+                      'Homemade dining tables offer personalized design, ensuring a perfect fit for your space. They are cost-effective, customizable in size and material, and provide a unique, durable, and stylish addition to your home.',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -264,54 +290,84 @@ class CategoryHelper {
       'displayName': 'Electrician',
       'services': [
         {
-          'name': 'AC Repairing/Installation',
-          'description': 'AC repairing involves diagnosing and fixing issues such as low cooling, leaks, or electrical problems. It ensures efficient performance, improves energy efficiency, and extends the lifespan of the unit',
-          'imageUrl': 'assets/images/services/ac.png',
-        },
-        {
-          'name': 'Fans Repairing/Installation',
-          'description': 'Fans repairing involves diagnosing and fixing issues like motor failure, wiring problems, or blade damage. Technicians clean, lubricate, and replace parts to restore functionality.',
-          'imageUrl': 'assets/images/services/fan.png',
-        },
-        {
-          'name': 'Switch Board Repairing/Installation',
-          'description': 'Switchboard installation involves setting up electrical panels that distribute power to various circuits in a building. Technicians wire, secure, and test the system to ensure safe and efficient operation.',
-          'imageUrl': 'assets/images/services/switch_board.png',
-        },
-        {
-          'name': 'House Wiring',
-          'description': 'Calling a professional for house wiring ensures safety, compliance with regulations, and expert troubleshooting. Professionals deliver quality work, preventing electrical hazards, reducing risks, and ensuring long-term reliability of your electrical system.',
-          'imageUrl': 'assets/images/services/house_wire.png',
-        },
-        {
-          'name': 'Washing Machine Repairing',
-          'description': 'Washing machine repairing involves diagnosing and fixing issues like motor failure, drain problems, or malfunctioning controls. Technicians clean, replace faulty parts, and ensure the appliance runs efficiently and safely.',
-          'imageUrl': 'assets/images/services/washing_machine.png',
-        },
-        {
-          'name': 'Cooler Repairing',
-          'description': 'Cooler repairing involves diagnosing and fixing issues like low cooling, water leaks, or motor problems. Technicians clean, replace parts, and ensure the cooler operates efficiently, providing effective cooling.',
-          'imageUrl': 'assets/images/services/cooler.png',
-        },
-        {
-          'name': 'Table Fan Repairing',
-          'description': 'Table fan repairing involves diagnosing and fixing issues like motor failure, blade imbalance, or electrical problems. Technicians clean, lubricate, and replace parts to restore functionality and ensure safe operation.',
-          'imageUrl': 'assets/images/services/table_fan.png',
-        },
-        {
-          'name': 'Inverter Repairing',
-          'description': 'Inverter repairing involves diagnosing and fixing issues like battery failure, circuit problems, or inverter faults. Technicians clean, replace components, and ensure the system operates efficiently, providing reliable backup power.',
-          'imageUrl': 'assets/images/services/invertor.png',
-        },
-        {
-          'name': 'Fridge Repairing',
-          'description': 'Fridge repairing involves diagnosing and fixing issues like cooling problems, leaks, or electrical faults. Technicians clean, replace parts, and ensure the refrigerator operates efficiently, preserving food quality.',
-          'imageUrl': 'assets/images/services/fridge.png',
-        },
-        {
-          'name': 'TV Repairing/Installation',
-          'description': 'TV repairing involves diagnosing and fixing issues like screen damage, sound problems, or connectivity issues. Technicians clean, replace parts, and ensure the TV operates efficiently, restoring viewing quality.',
-          'imageUrl': 'assets/images/services/tv.png',
+          'serviceName': 'Electrical Services',
+          'subServices': [
+            {
+              'service': 'Electrical Services',
+              'details': [
+                {
+                  'detailsName': 'AC Repairing/Installation',
+                  'detailsImage1': 'assets/images/services/ac.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'AC repairing involves diagnosing and fixing issues such as low cooling, leaks, or electrical problems. It ensures efficient performance, improves energy efficiency, and extends the lifespan of the unit',
+                },
+                {
+                  'detailsName': 'Fans Repairing/Installation',
+                  'detailsImage1': 'assets/images/services/fan.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Fans repairing involves diagnosing and fixing issues like motor failure, wiring problems, or blade damage. Technicians clean, lubricate, and replace parts to restore functionality.',
+                },
+                {
+                  'detailsName': 'Switch Board Repairing/Installation',
+                  'detailsImage1': 'assets/images/services/switch_board.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Switchboard installation involves setting up electrical panels that distribute power to various circuits in a building. Technicians wire, secure, and test the system to ensure safe and efficient operation.',
+                },
+                {
+                  'detailsName': 'House Wiring',
+                  'detailsImage1': 'assets/images/services/house_wire.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Calling a professional for house wiring ensures safety, compliance with regulations, and expert troubleshooting. Professionals deliver quality work, preventing electrical hazards, reducing risks, and ensuring long-term reliability of your electrical system.',
+                },
+                {
+                  'detailsName': 'Washing Machine Repairing',
+                  'detailsImage1': 'assets/images/services/washing_machine.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Washing machine repairing involves diagnosing and fixing issues like motor failure, drain problems, or malfunctioning controls. Technicians clean, replace faulty parts, and ensure the appliance runs efficiently and safely.',
+                },
+                {
+                  'detailsName': 'Cooler Repairing',
+                  'detailsImage1': 'assets/images/services/cooler.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Cooler repairing involves diagnosing and fixing issues like low cooling, water leaks, or motor problems. Technicians clean, replace parts, and ensure the cooler operates efficiently, providing effective cooling.',
+                },
+                {
+                  'detailsName': 'Table Fan Repairing',
+                  'detailsImage1': 'assets/images/services/table_fan.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Table fan repairing involves diagnosing and fixing issues like motor failure, blade imbalance, or electrical problems. Technicians clean, lubricate, and replace parts to restore functionality and ensure safe operation.',
+                },
+                {
+                  'detailsName': 'Inverter Repairing',
+                  'detailsImage1': 'assets/images/services/invertor.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Inverter repairing involves diagnosing and fixing issues like battery failure, circuit problems, or inverter faults. Technicians clean, replace components, and ensure the system operates efficiently, providing reliable backup power.',
+                },
+                {
+                  'detailsName': 'Fridge Repairing',
+                  'detailsImage1': 'assets/images/services/fridge.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'Fridge repairing involves diagnosing and fixing issues like cooling problems, leaks, or electrical faults. Technicians clean, replace parts, and ensure the refrigerator operates efficiently, preserving food quality.',
+                },
+                {
+                  'detailsName': 'TV Repairing/Installation',
+                  'detailsImage1': 'assets/images/services/tv.png',
+                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsDescription':
+                      'TV repairing involves diagnosing and fixing issues like screen damage, sound problems, or connectivity issues. Technicians clean, replace parts, and ensure the TV operates efficiently, restoring viewing quality.',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -319,29 +375,49 @@ class CategoryHelper {
       'displayName': 'House Help',
       'services': [
         {
-          'name': 'HouseCleaning',
-          'description': 'A good maid ensures thorough cleaning, maintaining a tidy and hygienic home environment, reducing allergens, and creating a comfortable, organized living space.',
-          'imageUrl': 'assets/images/services/house_cleaning.png',
-        },
-        {
-          'name': 'Dish Washing',
-          'description': 'A good maid efficiently handles dishwashing, ensuring dishes are thoroughly cleaned and sanitized. This helps maintain kitchen hygiene, prevents the buildup of bacteria, and contributes to a neat, organized home environment.',
-          'imageUrl': 'assets/images/services/dish_washing.png',
-        },
-        {
-          'name': 'Cooking',
-          'description': 'A good maid ensures hygienic food preparation, proper cooking techniques, and timely meals, contributing to healthy, delicious dishes and a well-maintained kitchen.',
-          'imageUrl': 'assets/images/services/cooking.png',
-        },
-        {
-          'name': 'Bathroom Cleaning',
-          'description': 'A good maid ensures bathroom cleaning is thorough, preventing mold and bacteria buildup. This promotes hygiene, freshens the space, and maintains a pleasant, safe environment for daily use.',
-          'imageUrl': 'assets/images/services/bathroom.png',
-        },
-        {
-          'name': 'Laundry',
-          'description': 'A good maid ensures laundry is handled with care, sorting clothes, using appropriate detergents, and maintaining fabric quality. This extends garment life, prevents damage, and keeps clothes fresh and neatly organized.',
-          'imageUrl': 'assets/images/services/laundry.png',
+          'serviceName': 'House Help Services',
+          'subServices': [
+            {
+              'service': 'House Help Services',
+              'details': [
+                {
+                  'detailsName': 'House Cleaning',
+                  'detailsImage1': 'assets/images/services/house_cleaning.png',
+                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsDescription':
+                      'A good maid ensures thorough cleaning, maintaining a tidy and hygienic home environment, reducing allergens, and creating a comfortable, organized living space.',
+                },
+                {
+                  'detailsName': 'Dish Washing',
+                  'detailsImage1': 'assets/images/services/dish_washing.png',
+                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsDescription':
+                      'A good maid efficiently handles dishwashing, ensuring dishes are thoroughly cleaned and sanitized. This helps maintain kitchen hygiene, prevents the buildup of bacteria, and contributes to a neat, organized home environment.',
+                },
+                {
+                  'detailsName': 'Cooking',
+                  'detailsImage1': 'assets/images/services/cooking.png',
+                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsDescription':
+                      'A good maid ensures hygienic food preparation, proper cooking techniques, and timely meals, contributing to healthy, delicious dishes and a well-maintained kitchen.',
+                },
+                {
+                  'detailsName': 'Bathroom Cleaning',
+                  'detailsImage1': 'assets/images/services/bathroom.png',
+                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsDescription':
+                      'A good maid ensures bathroom cleaning is thorough, preventing mold and bacteria buildup. This promotes hygiene, freshens the space, and maintains a pleasant, safe environment for daily use.',
+                },
+                {
+                  'detailsName': 'Laundry',
+                  'detailsImage1': 'assets/images/services/laundry.png',
+                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsDescription':
+                      'A good maid ensures laundry is handled with care, sorting clothes, using appropriate detergents, and maintaining fabric quality. This extends garment life, prevents damage, and keeps clothes fresh and neatly organized.',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -349,29 +425,49 @@ class CategoryHelper {
       'displayName': 'Painter',
       'services': [
         {
-          'name': 'Painting House',
-          'description': 'A skilled house painter ensures a smooth, even finish, uses high-quality paints, and provides long-lasting results, enhancing your homes appearance and protecting surfaces from wear and weather damage.',
-          'imageUrl': 'assets/images/services/house_painting.png',
-        },
-        {
-          'name': 'Painting Small Rooms',
-          'description': 'Painting a small room involves prepping surfaces, applying primer, and using precise strokes to ensure smooth, even coverage for a refreshed, vibrant look.',
-          'imageUrl': 'assets/images/services/room_painting.png',
-        },
-        {
-          'name': 'Painting Windows/Gates Rooms',
-          'description': 'Painting a metal gate or window involves cleaning, priming, and applying rust-resistant paint to ensure durability, smooth finish, and protection from weather damage.',
-          'imageUrl': 'assets/images/services/gate_painting.png',
-        },
-        {
-          'name': 'Labourer',
-          'description': 'Hiring skilled labor for your house construction ensures precise workmanship, reduces the risk of errors, and contributes to the overall structural integrity and longevity of your home.',
-          'imageUrl': 'assets/images/services/labour.png',
-        },
-        {
-          'name': 'Mistri',
-          'description': 'Booking a skilled mistri for house construction ensures quality craftsmanship, timely completion, and adherence to safety standards, preventing costly mistakes and ensuring a durable, well-built home.',
-          'imageUrl': 'assets/images/services/mistri.png',
+          'serviceName': 'Painting Services',
+          'subServices': [
+            {
+              'service': 'Painting Services',
+              'details': [
+                {
+                  'detailsName': 'Painting House',
+                  'detailsImage1': 'assets/images/services/house_painting.png',
+                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsDescription':
+                      'A skilled house painter ensures a smooth, even finish, uses high-quality paints, and provides long-lasting results, enhancing your homes appearance and protecting surfaces from wear and weather damage.',
+                },
+                {
+                  'detailsName': 'Painting Small Rooms',
+                  'detailsImage1': 'assets/images/services/room_painting.png',
+                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsDescription':
+                      'Painting a small room involves prepping surfaces, applying primer, and using precise strokes to ensure smooth, even coverage for a refreshed, vibrant look.',
+                },
+                {
+                  'detailsName': 'Painting Windows/Gates',
+                  'detailsImage1': 'assets/images/services/gate_painting.png',
+                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsDescription':
+                      'Painting a metal gate or window involves cleaning, priming, and applying rust-resistant paint to ensure durability, smooth finish, and protection from weather damage.',
+                },
+                {
+                  'detailsName': 'Labourer',
+                  'detailsImage1': 'assets/images/services/labour.png',
+                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsDescription':
+                      'Hiring skilled labor for your house construction ensures precise workmanship, reduces the risk of errors, and contributes to the overall structural integrity and longevity of your home.',
+                },
+                {
+                  'detailsName': 'Mistri',
+                  'detailsImage1': 'assets/images/services/mistri.png',
+                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsDescription':
+                      'Booking a skilled mistri for house construction ensures quality craftsmanship, timely completion, and adherence to safety standards, preventing costly mistakes and ensuring a durable, well-built home.',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -379,29 +475,50 @@ class CategoryHelper {
       'displayName': 'Plumber',
       'services': [
         {
-          'name': 'Tape Repairing/Installation',
-          'description': 'Tape repairing involves fixing damaged tape by applying adhesive or replacing sections. It restores functionality, ensuring secure bonding for various tasks like packaging or sealing.',
-          'imageUrl': 'assets/images/services/tap_fitting.png',
-        },
-        {
-          'name': 'Pipe leakage Repairing',
-          'description': 'Pipe leakage repairing involves locating and fixing leaks by sealing, replacing damaged sections, or using specialized compounds to prevent further water damage.',
-          'imageUrl': 'assets/images/services/pipe_fitting.png',
-        },
-        {
-          'name': 'Water tank fitting',
-          'description': 'Booking a professional to install your house water tank ensures proper setup, safety, and efficiency. Experts guarantee leak-proof fittings, correct placement, and adherence to local regulations, preventing future issues and damage.',
-          'imageUrl': 'assets/images/services/water_tank.png',
-        },
-        {
-          'name': 'House Plumbing',
-          'description': 'Professional house plumbing ensures proper installation, leak prevention, and efficient water flow. Experts guarantee safe, durable systems, complying with regulations and avoiding costly repairs or water damage in the future.',
-          'imageUrl': 'assets/images/services/house_plumbing.png',
-        },
-        {
-          'name': 'Bathroom Fitting',
-          'description': 'Bathroom plumbing involves installing and maintaining pipes, faucets, and fixtures, ensuring proper water flow, drainage, and preventing leaks or blockages for efficient functionality.',
-          'imageUrl': 'assets/images/services/bathroom_fitting.png',
+          'serviceName': 'Plumbing Services',
+          'subServices': [
+            {
+              'service': 'Plumbing Services',
+              'details': [
+                {
+                  'detailsName': 'Tap Repairing/Installation',
+                  'detailsImage1': 'assets/images/services/tap_fitting.png',
+                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsDescription':
+                      'Tap repairing involves fixing damaged taps by applying new fittings or replacing sections. It restores functionality, ensuring secure water flow for various household tasks.',
+                },
+                {
+                  'detailsName': 'Pipe Leakage Repairing',
+                  'detailsImage1': 'assets/images/services/pipe_fitting.png',
+                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsDescription':
+                      'Pipe leakage repairing involves locating and fixing leaks by sealing, replacing damaged sections, or using specialized compounds to prevent further water damage.',
+                },
+                {
+                  'detailsName': 'Water Tank Fitting',
+                  'detailsImage1': 'assets/images/services/water_tank.png',
+                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsDescription':
+                      'Booking a professional to install your house water tank ensures proper setup, safety, and efficiency. Experts guarantee leak-proof fittings, correct placement, and adherence to local regulations, preventing future issues and damage.',
+                },
+                {
+                  'detailsName': 'House Plumbing',
+                  'detailsImage1': 'assets/images/services/house_plumbing.png',
+                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsDescription':
+                      'Professional house plumbing ensures proper installation, leak prevention, and efficient water flow. Experts guarantee safe, durable systems, complying with regulations and avoiding costly repairs or water damage in the future.',
+                },
+                {
+                  'detailsName': 'Bathroom Fitting',
+                  'detailsImage1':
+                      'assets/images/services/bathroom_fitting.png',
+                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsDescription':
+                      'Bathroom plumbing involves installing and maintaining pipes, faucets, and fixtures, ensuring proper water flow, drainage, and preventing leaks or blockages for efficient functionality.',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -409,29 +526,50 @@ class CategoryHelper {
       'displayName': 'Priest',
       'services': [
         {
-          'name': 'Katha Pooja',
-          'description': 'Katha Pooja is a devotional ritual where sacred stories from scriptures are narrated, accompanied by prayers and offerings, to invoke divine blessings, peace, and spiritual growth.',
-          'imageUrl': 'assets/images/services/katha_pooja.png',
-        },
-        {
-          'name': 'Rudrabhishek Pooja',
-          'description': 'Rudra Abhishek Pooja is a powerful Vedic ritual dedicated to Lord Shiva, involving sacred offerings, chants, and mantras to invoke divine blessings, protection, and prosperity.',
-          'imageUrl': 'assets/images/services/rudra_pooja.png',
-        },
-        {
-          'name': 'Shanti Paath',
-          'description': 'Shanti Paath Puja is a Hindu ritual that involves chanting the Shanti Paath mantra, a Sanskrit prayer for peace. The Shanti Paath mantra is said to calm the mind, overcome ego, and bring about spiritual energies and positive vibes.',
-          'imageUrl': 'assets/images/services/shanti_paath.png',
-        },
-        {
-          'name': 'Festive Pooja',
-          'description': 'Diwali Puja is a Hindu religious ritual to honor Goddess Lakshmi, symbolizing prosperity, happiness, and the triumph of light over darkness.',
-          'imageUrl': 'assets/images/services/festive_pooja.png',
-        },
-        {
-          'name': 'Grihpravesh Pooja',
-          'description': 'Grihpravesh Puja is a traditional Hindu ceremony performed when entering a new home, seeking blessings for prosperity, health, and happiness in the new abode.',
-          'imageUrl': 'assets/images/services/grihpravesh_pooja.png',
+          'serviceName': 'Religious Services',
+          'subServices': [
+            {
+              'service': 'Religious Services',
+              'details': [
+                {
+                  'detailsName': 'Katha Pooja',
+                  'detailsImage1': 'assets/images/services/katha_pooja.png',
+                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsDescription':
+                      'Katha Pooja is a devotional ritual where sacred stories from scriptures are narrated, accompanied by prayers and offerings, to invoke divine blessings, peace, and spiritual growth.',
+                },
+                {
+                  'detailsName': 'Rudrabhishek Pooja',
+                  'detailsImage1': 'assets/images/services/rudra_pooja.png',
+                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsDescription':
+                      'Rudra Abhishek Pooja is a powerful Vedic ritual dedicated to Lord Shiva, involving sacred offerings, chants, and mantras to invoke divine blessings, protection, and prosperity.',
+                },
+                {
+                  'detailsName': 'Shanti Paath',
+                  'detailsImage1': 'assets/images/services/shanti_paath.png',
+                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsDescription':
+                      'Shanti Paath Puja is a Hindu ritual that involves chanting the Shanti Paath mantra, a Sanskrit prayer for peace. The Shanti Paath mantra is said to calm the mind, overcome ego, and bring about spiritual energies and positive vibes.',
+                },
+                {
+                  'detailsName': 'Festive Pooja',
+                  'detailsImage1': 'assets/images/services/festive_pooja.png',
+                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsDescription':
+                      'Diwali Puja is a Hindu religious ritual to honor Goddess Lakshmi, symbolizing prosperity, happiness, and the triumph of light over darkness.',
+                },
+                {
+                  'detailsName': 'Grihpravesh Pooja',
+                  'detailsImage1':
+                      'assets/images/services/grihpravesh_pooja.png',
+                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsDescription':
+                      'Grihpravesh Puja is a traditional Hindu ceremony performed when entering a new home, seeking blessings for prosperity, health, and happiness in the new abode.',
+                },
+              ],
+            },
+          ],
         },
       ],
     },
@@ -448,25 +586,29 @@ class CategoryHelper {
                   'detailsName': 'Class 1',
                   'detailsImage1': 'assets/images/services/class1.png',
                   'detailsImage2': 'assets/images/services/first_class.png',
-                  'detailsDescription': 'Education in classes 1 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
+                  'detailsDescription':
+                      'Education in classes 1 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
                 {
                   'detailsName': 'Class 2',
                   'detailsImage1': 'assets/images/services/class2.png',
                   'detailsImage2': 'assets/images/services/first_class.png',
-                  'detailsDescription': 'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
+                  'detailsDescription':
+                      'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
                 {
                   'detailsName': 'Class 3',
                   'detailsImage1': 'assets/images/services/class3.png',
                   'detailsImage2': 'assets/images/services/first_class.png',
-                  'detailsDescription': 'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
+                  'detailsDescription':
+                      'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
                 {
                   'detailsName': 'Class 4',
                   'detailsImage1': 'assets/images/services/class4.png',
                   'detailsImage2': 'assets/images/services/first_class.png',
-                  'detailsDescription': 'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
+                  'detailsDescription':
+                      'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
               ],
             },
@@ -482,25 +624,29 @@ class CategoryHelper {
                   'detailsName': 'Class 5',
                   'detailsImage1': 'assets/images/services/class5.png',
                   'detailsImage2': 'assets/images/services/third_class.png',
-                  'detailsDescription': 'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
+                  'detailsDescription':
+                      'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
                 {
                   'detailsName': 'Class 6',
                   'detailsImage1': 'assets/images/services/class6.png',
                   'detailsImage2': 'assets/images/services/third_class.png',
-                  'detailsDescription': 'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
+                  'detailsDescription':
+                      'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
                 {
                   'detailsName': 'Class 7',
                   'detailsImage1': 'assets/images/services/class7.png',
                   'detailsImage2': 'assets/images/services/third_class.png',
-                  'detailsDescription': 'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
+                  'detailsDescription':
+                      'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
                 {
                   'detailsName': 'Class 8',
                   'detailsImage1': 'assets/images/services/class8.png',
                   'detailsImage2': 'assets/images/services/third_class.png',
-                  'detailsDescription': 'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
+                  'detailsDescription':
+                      'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
               ],
             },
@@ -516,25 +662,29 @@ class CategoryHelper {
                   'detailsName': 'Class 9 (Science)',
                   'detailsImage1': 'assets/images/services/class9s.png',
                   'detailsImage2': 'assets/images/services/tenth_class_s.png',
-                  'detailsDescription': 'Focuses on physics, chemistry, biology, and environmental science. Builds strong conceptual clarity, supports exam preparation, and lays the groundwork for higher studies in science.',
+                  'detailsDescription':
+                      'Focuses on physics, chemistry, biology, and environmental science. Builds strong conceptual clarity, supports exam preparation, and lays the groundwork for higher studies in science.',
                 },
                 {
                   'detailsName': 'Class 9 (Maths)',
                   'detailsImage1': 'assets/images/services/class9m.png',
                   'detailsImage2': 'assets/images/services/tenth_class_m.png',
-                  'detailsDescription': 'Focuses on algebra, geometry, and basic calculus. Builds strong mathematical foundation, enhances problem-solving skills, and prepares for advanced mathematics.',
+                  'detailsDescription':
+                      'Focuses on algebra, geometry, and basic calculus. Builds strong mathematical foundation, enhances problem-solving skills, and prepares for advanced mathematics.',
                 },
                 {
                   'detailsName': 'Class 10 (Science)',
                   'detailsImage1': 'assets/images/services/class10s.png',
                   'detailsImage2': 'assets/images/services/tenth_class_s.png',
-                  'detailsDescription': 'Focuses on physics, chemistry, biology, and environmental science. Builds strong conceptual clarity, supports exam preparation, and lays the groundwork for higher studies in science.',
+                  'detailsDescription':
+                      'Focuses on physics, chemistry, biology, and environmental science. Builds strong conceptual clarity, supports exam preparation, and lays the groundwork for higher studies in science.',
                 },
                 {
                   'detailsName': 'Class 10 (Maths)',
                   'detailsImage1': 'assets/images/services/class10m.png',
                   'detailsImage2': 'assets/images/services/tenth_class_m.png',
-                  'detailsDescription': 'Class 10 math is crucial for building foundational skills in algebra, geometry, and statistics. It strengthens problem-solving abilities, supports future studies in science and engineering, and helps in everyday life applications.',
+                  'detailsDescription':
+                      'Class 10 math is crucial for building foundational skills in algebra, geometry, and statistics. It strengthens problem-solving abilities, supports future studies in science and engineering, and helps in everyday life applications.',
                 },
               ],
             },
@@ -547,34 +697,40 @@ class CategoryHelper {
   /// Get category information by WorkerCategory enum
   static CategoryInfo getCategoryInfo(WorkerCategory category) {
     final data = _categoryData[category]!;
-    final List<ServiceInfo> services = (data['services'] as List<Map<String, dynamic>>)
-        .map((serviceData) {
-          final List<SubServiceInfo> subServices = (serviceData['subServices'] as List<Map<String, dynamic>>)
-              .map((subServiceData) {
-                final List<ServiceDetailInfo> details = (subServiceData['details'] as List<Map<String, dynamic>>)
-                    .map((detailData) => ServiceDetailInfo(
-                          detailsName: detailData['detailsName']! as String,
-                          detailsImage1: detailData['detailsImage1']! as String,
-                          detailsImage2: detailData['detailsImage2']! as String,
-                          detailsDescription: detailData['detailsDescription']! as String,
-                          charge: detailData['charge'] as double?,
-                          overCharge: detailData['overCharge'] as double?,
-                        ))
-                    .toList();
-                
+    final List<ServiceInfo> services =
+        (data['services'] as List<Map<String, dynamic>>).map((serviceData) {
+          final List<SubServiceInfo> subServices =
+              (serviceData['subServices'] as List<Map<String, dynamic>>).map((
+                subServiceData,
+              ) {
+                final List<ServiceDetailInfo> details =
+                    (subServiceData['details'] as List<Map<String, dynamic>>)
+                        .map(
+                          (detailData) => ServiceDetailInfo(
+                            detailsName: detailData['detailsName']! as String,
+                            detailsImage1:
+                                detailData['detailsImage1']! as String,
+                            detailsImage2:
+                                detailData['detailsImage2']! as String,
+                            detailsDescription:
+                                detailData['detailsDescription']! as String,
+                            charge: detailData['charge'] as double?,
+                            overCharge: detailData['overCharge'] as double?,
+                          ),
+                        )
+                        .toList();
+
                 return SubServiceInfo(
                   service: subServiceData['service']! as String,
                   details: details,
                 );
-              })
-              .toList();
-          
+              }).toList();
+
           return ServiceInfo(
             serviceName: serviceData['serviceName']! as String,
             subServices: subServices,
           );
-        })
-        .toList();
+        }).toList();
 
     return CategoryInfo(
       name: category.name,
@@ -649,7 +805,9 @@ class CategoryHelper {
         (cat) => cat.name.toLowerCase() == categoryName.toLowerCase(),
       );
       final categoryInfo = getCategoryInfo(category);
-      return categoryInfo.services.map((service) => service.serviceName).toList();
+      return categoryInfo.services
+          .map((service) => service.serviceName)
+          .toList();
     } catch (e) {
       return []; // Return empty list if category not found
     }
@@ -662,7 +820,8 @@ class CategoryHelper {
         (cat) => cat.name.toLowerCase() == categoryName.toLowerCase(),
       );
       final categoryInfo = getCategoryInfo(category);
-      final services = categoryInfo.services.map((service) => service.serviceName).toList();
+      final services =
+          categoryInfo.services.map((service) => service.serviceName).toList();
       // Return first 6 services or all if less than 6
       return services.take(6).toList();
     } catch (e) {
@@ -678,7 +837,7 @@ class CategoryHelper {
       );
       final categoryInfo = getCategoryInfo(category);
       final List<String> allDetails = [];
-      
+
       for (final service in categoryInfo.services) {
         for (final subService in service.subServices) {
           for (final detail in subService.details) {
@@ -686,7 +845,7 @@ class CategoryHelper {
           }
         }
       }
-      
+
       return allDetails;
     } catch (e) {
       return []; // Return empty list if category not found
@@ -694,17 +853,20 @@ class CategoryHelper {
   }
 
   /// Get service details by service name within a category
-  static List<ServiceDetailInfo> getServiceDetailsByName(String categoryName, String serviceName) {
+  static List<ServiceDetailInfo> getServiceDetailsByName(
+    String categoryName,
+    String serviceName,
+  ) {
     try {
       final categoryInfo = getCategoryInfoByString(categoryName);
       if (categoryInfo == null) return [];
-      
+
       final service = categoryInfo.getServiceByName(serviceName);
       if (service == null) return [];
-      
+
       return service.getAllDetails();
     } catch (e) {
       return [];
     }
   }
-} 
+}

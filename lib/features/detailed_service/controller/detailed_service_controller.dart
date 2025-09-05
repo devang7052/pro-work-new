@@ -41,110 +41,201 @@ class DetailedServiceController {
 
     try {
       // Step 1: Get category information from CategoryHelper
-      final categoryInfo = CategoryHelper.getCategoryInfoByString(_currentState.categoryName);
+      final categoryInfo = CategoryHelper.getCategoryInfoByString(
+        _currentState.categoryName,
+      );
       if (categoryInfo == null) {
-        _updateState(_currentState.copyWith(
-          isLoading: false,
-          hasError: true,
-          errorMessage: 'Invalid category: ${_currentState.categoryName}',
-        ));
+        _updateState(
+          _currentState.copyWith(
+            isLoading: false,
+            hasError: true,
+            errorMessage: 'Invalid category: ${_currentState.categoryName}',
+          ),
+        );
         return;
       }
 
       // Step 2: Get pricing information from WorkerServiceRepository
-      final pricingResult = await _workerServiceRepository.getWorkerServicesByWorkerId(
-        workerId: _currentState.workerId,
-      );
+      final pricingResult = await _workerServiceRepository
+          .getWorkerServicesByWorkerId(workerId: _currentState.workerId);
 
       pricingResult.fold(
         (error) {
-          _updateState(_currentState.copyWith(
-            isLoading: false,
-            hasError: true,
-            errorMessage: error.message,
-          ));
-        },
-        (workerServiceResponse) {
-          if (!workerServiceResponse.success || workerServiceResponse.data == null) {
-            _updateState(_currentState.copyWith(
+          _updateState(
+            _currentState.copyWith(
               isLoading: false,
               hasError: true,
-              errorMessage: 'Worker services not found',
-            ));
+              errorMessage: error.message,
+            ),
+          );
+        },
+        (workerServiceResponse) {
+          if (!workerServiceResponse.success ||
+              workerServiceResponse.data == null) {
+            _updateState(
+              _currentState.copyWith(
+                isLoading: false,
+                hasError: true,
+                errorMessage: 'Worker services not found',
+              ),
+            );
             return;
           }
 
-          // Step 3: Combine category info with pricing data
-          final combinedServices = _combineServiceData(
-            categoryInfo, 
-            workerServiceResponse.data!
+          // Step 3: Filter worker services to only include those from the worker's category
+          final filteredWorkerServices = _filterWorkerServicesByCategory(
+            workerServiceResponse.data!,
+            _currentState.categoryName,
           );
 
-          _updateState(_currentState.copyWith(
-            isLoading: false,
-            hasError: false,
-            categoryInfo: categoryInfo,
-            workerServiceData: workerServiceResponse.data,
-            services: combinedServices,
-          ));
+          // Step 4: Combine category info with filtered pricing data
+          final combinedServices = _combineServiceData(
+            categoryInfo,
+            filteredWorkerServices,
+          );
+
+          _updateState(
+            _currentState.copyWith(
+              isLoading: false,
+              hasError: false,
+              categoryInfo: categoryInfo,
+              workerServiceData: filteredWorkerServices,
+              services: combinedServices,
+            ),
+          );
         },
       );
     } catch (e) {
-      _updateState(_currentState.copyWith(
-        isLoading: false,
-        hasError: true,
-        errorMessage: 'Failed to load service data: ${e.toString()}',
-      ));
+      _updateState(
+        _currentState.copyWith(
+          isLoading: false,
+          hasError: true,
+          errorMessage: 'Failed to load service data: ${e.toString()}',
+        ),
+      );
     }
   }
 
   /// Combine category service information with pricing data
+  /// Only include services and subservices that have pricing data from repository
   List<DetailedServiceItem> _combineServiceData(
-    CategoryInfo categoryInfo, 
-    WorkerServiceData workerServiceData
+    CategoryInfo categoryInfo,
+    WorkerServiceData workerServiceData,
   ) {
     final List<DetailedServiceItem> combinedServices = [];
 
     // Map each category service with its corresponding worker service
     for (int i = 0; i < categoryInfo.services.length; i++) {
       final categoryService = categoryInfo.services[i];
-      
+
       // Try to find matching worker service by name
-      final workerService = workerServiceData.getServiceByName(categoryService.serviceName);
-      
-      // Include all services from category, even if no pricing is available
-      combinedServices.add(DetailedServiceItem(
-        serviceInfo: categoryService,
-        workerService: workerService,
-        workerId: _currentState.workerId,
-      ));
+      final workerService = workerServiceData.getServiceByName(
+        categoryService.serviceName,
+      );
+
+      // Only include services that have pricing data (workerService is not null)
+      if (workerService != null) {
+        // Filter subservices to only include those with pricing details
+        final filteredSubServices = _filterSubServicesWithPricing(
+          categoryService,
+          workerService,
+        );
+
+        // Only include the service if it has at least one subservice with pricing
+        if (filteredSubServices.isNotEmpty) {
+          // Create a new ServiceInfo with only the filtered subservices
+          final filteredServiceInfo = categoryService.copyWith(
+            subServices: filteredSubServices,
+          );
+
+          combinedServices.add(
+            DetailedServiceItem(
+              serviceInfo: filteredServiceInfo,
+              workerService: workerService,
+              workerId: _currentState.workerId,
+            ),
+          );
+        }
+      }
     }
 
     return combinedServices;
   }
 
+  /// Filter worker services to only include those from the specified category
+  WorkerServiceData _filterWorkerServicesByCategory(
+    WorkerServiceData workerServiceData,
+    String categoryName,
+  ) {
+    // If the worker service data already matches the category, return as is
+    if (workerServiceData.category.toLowerCase() ==
+        categoryName.toLowerCase()) {
+      return workerServiceData;
+    }
+
+    // If categories don't match, return empty data (no services to show)
+    return WorkerServiceData(
+      category: categoryName,
+      services: [],
+      isService: false,
+      userObjectId: workerServiceData.userObjectId,
+      workerObjectId: workerServiceData.workerObjectId,
+    );
+  }
+
+  /// Filter subservices to only include those that have pricing details
+  List<SubServiceInfo> _filterSubServicesWithPricing(
+    ServiceInfo categoryService,
+    WorkerService workerService,
+  ) {
+    final List<SubServiceInfo> filteredSubServices = [];
+
+    for (final categorySubService in categoryService.subServices) {
+      // Check if this subservice exists in worker pricing data
+      final workerSubService = workerService.subServices.firstWhere(
+        (ws) =>
+            ws.service.toLowerCase() ==
+            categorySubService.service.toLowerCase(),
+        orElse: () => SubService(service: '', details: []),
+      );
+
+      // Only include subservice if it has pricing details
+      if (workerSubService.details.isNotEmpty) {
+        filteredSubServices.add(categorySubService);
+      }
+    }
+
+    return filteredSubServices;
+  }
+
   /// Update selected sub service for a given service
   void updateSelectedSubService(int serviceIndex, int subServiceIndex) {
-    if (serviceIndex < 0 || serviceIndex >= _currentState.services.length) return;
-    
-    final updatedServices = List<DetailedServiceItem>.from(_currentState.services);
+    if (serviceIndex < 0 || serviceIndex >= _currentState.services.length)
+      return;
+
+    final updatedServices = List<DetailedServiceItem>.from(
+      _currentState.services,
+    );
     updatedServices[serviceIndex] = updatedServices[serviceIndex].copyWith(
       selectedSubServiceIndex: subServiceIndex,
       selectedDetailIndex: 0, // Reset detail index when changing sub service
     );
-    
+
     _updateState(_currentState.copyWith(services: updatedServices));
   }
 
   /// Update selected detail for a given service
   void updateSelectedDetail(int serviceIndex, int detailIndex) {
-    if (serviceIndex < 0 || serviceIndex >= _currentState.services.length) return;
-    
-    final updatedServices = List<DetailedServiceItem>.from(_currentState.services);
+    if (serviceIndex < 0 || serviceIndex >= _currentState.services.length)
+      return;
+
+    final updatedServices = List<DetailedServiceItem>.from(
+      _currentState.services,
+    );
     updatedServices[serviceIndex] = updatedServices[serviceIndex].copyWith(
       selectedDetailIndex: detailIndex,
     );
-    
+
     _updateState(_currentState.copyWith(services: updatedServices));
   }
 
@@ -185,4 +276,4 @@ class DetailedServiceController {
   void dispose() {
     _stateController.close();
   }
-} 
+}

@@ -13,10 +13,7 @@ import 'dart:math'; // Import dart:math for random number generation
 class WorkerServiceScreen extends StatelessWidget {
   final Map<String, dynamic> registrationData;
 
-  const WorkerServiceScreen({
-    super.key,
-    required this.registrationData,
-  });
+  const WorkerServiceScreen({super.key, required this.registrationData});
 
   @override
   Widget build(BuildContext context) {
@@ -27,10 +24,7 @@ class WorkerServiceScreen extends StatelessWidget {
 class WorkerServiceView extends StatefulWidget {
   final Map<String, dynamic> registrationData;
 
-  const WorkerServiceView({
-    super.key,
-    required this.registrationData,
-  });
+  const WorkerServiceView({super.key, required this.registrationData});
 
   @override
   State<WorkerServiceView> createState() => _WorkerServiceViewState();
@@ -59,10 +53,7 @@ class WorkerSubServiceData {
   final String subServiceName;
   final List<WorkerServiceDetailData> details;
 
-  WorkerSubServiceData({
-    required this.subServiceName,
-    required this.details,
-  });
+  WorkerSubServiceData({required this.subServiceName, required this.details});
 
   void dispose() {
     for (final detail in details) {
@@ -76,11 +67,13 @@ class WorkerServiceSelectionData {
   final String serviceName;
   final List<WorkerSubServiceData> subServices;
   bool isSelected;
+  bool isExpanded;
 
   WorkerServiceSelectionData({
     required this.serviceName,
     required this.subServices,
     this.isSelected = false,
+    this.isExpanded = false,
   });
 
   void dispose() {
@@ -116,46 +109,78 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
 
   void _checkEditMode() {
     _isEditMode = widget.registrationData['isEditMode'] as bool? ?? false;
+    // _isEditMode = false;
   }
 
   void _loadServicesFromCategory() {
     final category = widget.registrationData['category'] as String?;
-    
-    if (category != null) {
+    print('🔍 Debug: Category: $category');
+    print('🔍 Debug: Is Edit Mode: $_isEditMode');
+
+    if (category != null && category.isNotEmpty) {
       // Load services for specific category
       final categoryInfo = CategoryHelper.getCategoryInfoByString(category);
       if (categoryInfo != null) {
         _availableServiceData = _createServiceDataFromCategory(categoryInfo);
+        print(
+          '🔍 Debug: Loaded ${_availableServiceData.length} services for category: $category',
+        );
+      } else {
+        print('❌ Debug: CategoryInfo not found for category: $category');
+        // Fallback to all categories if specific category not found
+        _loadAllCategories();
       }
     } else if (_isEditMode) {
-      // In edit mode, load all available services from all categories
-      _availableServiceData = [];
-      for (final categoryInfo in CategoryHelper.getAllCategories()) {
-        _availableServiceData.addAll(_createServiceDataFromCategory(categoryInfo));
+      // In edit mode without category, load all available services from all categories
+      print('🔍 Debug: Loading all categories in edit mode');
+      _loadAllCategories();
+    } else {
+      print('❌ Debug: No category provided and not in edit mode');
+      // Fallback: Load all categories but show warning
+      if (!_isEditMode) {
+        print('⚠️ Debug: Loading all categories as fallback in non-edit mode');
+        _loadAllCategories();
       }
     }
   }
 
-  List<WorkerServiceSelectionData> _createServiceDataFromCategory(CategoryInfo categoryInfo) {
+  void _loadAllCategories() {
+    _availableServiceData = [];
+    for (final categoryInfo in CategoryHelper.getAllCategories()) {
+      _availableServiceData.addAll(
+        _createServiceDataFromCategory(categoryInfo),
+      );
+    }
+    print(
+      '🔍 Debug: Loaded ${_availableServiceData.length} services from all categories',
+    );
+  }
+
+  List<WorkerServiceSelectionData> _createServiceDataFromCategory(
+    CategoryInfo categoryInfo,
+  ) {
     return categoryInfo.services.map((serviceInfo) {
-      final subServices = serviceInfo.subServices.map((subServiceInfo) {
-        final details = subServiceInfo.details.map((detailInfo) {
-          return WorkerServiceDetailData(
-            detailName: detailInfo.detailsName,
-            chargeController: TextEditingController(),
-            overChargeController: TextEditingController(),
-          );
-        }).toList();
-        
-        return WorkerSubServiceData(
-          subServiceName: subServiceInfo.service,
-          details: details,
-        );
-      }).toList();
-      
+      final subServices =
+          serviceInfo.subServices.map((subServiceInfo) {
+            final details =
+                subServiceInfo.details.map((detailInfo) {
+                  return WorkerServiceDetailData(
+                    detailName: detailInfo.detailsName,
+                    chargeController: TextEditingController(),
+                    overChargeController: TextEditingController(),
+                  );
+                }).toList();
+
+            return WorkerSubServiceData(
+              subServiceName: subServiceInfo.service,
+              details: details,
+            );
+          }).toList();
+
       return WorkerServiceSelectionData(
         serviceName: serviceInfo.serviceName,
         subServices: subServices,
+        isExpanded: false,
       );
     }).toList();
   }
@@ -172,8 +197,10 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
 
     try {
       final workerServiceRepository = WorkerServiceRepositoryMock();
-      final result = await workerServiceRepository.getWorkerServices(workerId: workerId);
-      
+      final result = await workerServiceRepository.getWorkerServices(
+        workerId: workerId,
+      );
+
       result.fold(
         (error) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -208,35 +235,49 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
     if (_existingServiceData == null) return;
 
     final data = _existingServiceData!;
-    
+
     // Match existing worker services with our available service data
     for (final workerService in data.services) {
       // Find matching service in available data
       final serviceIndex = _availableServiceData.indexWhere(
-        (serviceData) => serviceData.serviceName == workerService.serviceName
+        (serviceData) => serviceData.serviceName == workerService.serviceName,
       );
-      
+
       if (serviceIndex != -1) {
-        // Mark service as selected
+        // Mark service as selected and expanded
         setState(() {
           _availableServiceData[serviceIndex].isSelected = true;
+          _availableServiceData[serviceIndex].isExpanded = true;
         });
-        
+
         // Populate sub service details with pricing
-        for (int subIndex = 0; subIndex < workerService.subServices.length; subIndex++) {
+        for (
+          int subIndex = 0;
+          subIndex < workerService.subServices.length;
+          subIndex++
+        ) {
           final workerSubService = workerService.subServices[subIndex];
-          
-          if (subIndex < _availableServiceData[serviceIndex].subServices.length) {
-            final availableSubService = _availableServiceData[serviceIndex].subServices[subIndex];
-            
+
+          if (subIndex <
+              _availableServiceData[serviceIndex].subServices.length) {
+            final availableSubService =
+                _availableServiceData[serviceIndex].subServices[subIndex];
+
             // Match details and populate pricing
-            for (int detailIndex = 0; detailIndex < workerSubService.details.length; detailIndex++) {
+            for (
+              int detailIndex = 0;
+              detailIndex < workerSubService.details.length;
+              detailIndex++
+            ) {
               final workerDetail = workerSubService.details[detailIndex];
-              
+
               if (detailIndex < availableSubService.details.length) {
-                final availableDetail = availableSubService.details[detailIndex];
-                availableDetail.chargeController.text = workerDetail.charge.toString();
-                availableDetail.overChargeController.text = (workerDetail.overCharge ?? 0.0).toString();
+                final availableDetail =
+                    availableSubService.details[detailIndex];
+                availableDetail.chargeController.text =
+                    workerDetail.charge.toString();
+                availableDetail.overChargeController.text =
+                    (workerDetail.overCharge ?? 0.0).toString();
               }
             }
           }
@@ -313,7 +354,7 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                       child: Row(
                         children: [
                           Transform.rotate(
-                            angle: 3.1416/2, // 180 degrees in radians (π)
+                            angle: 3.1416 / 2, // 180 degrees in radians (π)
                             child: Image.asset(
                               'assets/icons/downArrow.png',
                               width: 24.w,
@@ -336,7 +377,9 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                     SizedBox(height: 18.h),
                     // Title
                     Text(
-                      _isEditMode ? 'Edit Services & Prices' : 'Add Services & Prices',
+                      _isEditMode
+                          ? 'Edit Services & Prices'
+                          : 'Add Services & Prices',
                       style: GoogleFonts.inter(
                         fontSize: 24.sp,
                         fontWeight: FontWeight.w600,
@@ -349,49 +392,52 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
             ),
           ),
           SizedBox(height: 15.h),
-          
+
           // Form Content
           Expanded(
-            child: _isLoadingExistingData
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircularProgressIndicator(color: Color(0xFF33816C)),
-                        SizedBox(height: 16.h),
-                        Text(
-                          'Loading existing service data...',
-                          style: GoogleFonts.inter(
-                            fontSize: 16.sp,
-                            color: Colors.grey[600],
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : SingleChildScrollView(
-                    padding: EdgeInsets.all(15.w),
-                    child: Form(
-                      key: _formKey,
+            child:
+                _isLoadingExistingData
+                    ? Center(
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Services List
-                          ..._availableServiceData.asMap().entries.map((entry) {
-                            final index = entry.key;
-                            final serviceData = entry.value;
-                            return _buildServiceCard(index, serviceData);
-                          }).toList(),
-                    
-                    SizedBox(height: 40.h),
-                    
-                    // Submit Button
-                    _buildSubmitButton(),
-                    
-                          SizedBox(height: 20.h),
+                          CircularProgressIndicator(color: Color(0xFF33816C)),
+                          SizedBox(height: 16.h),
+                          Text(
+                            'Loading existing service data...',
+                            style: GoogleFonts.inter(
+                              fontSize: 16.sp,
+                              color: Colors.grey[600],
+                            ),
+                          ),
                         ],
                       ),
+                    )
+                    : SingleChildScrollView(
+                      padding: EdgeInsets.all(15.w),
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            // Services List
+                            ..._availableServiceData.asMap().entries.map((
+                              entry,
+                            ) {
+                              final index = entry.key;
+                              final serviceData = entry.value;
+                              return _buildServiceCard(index, serviceData);
+                            }).toList(),
+
+                            SizedBox(height: 40.h),
+
+                            // Submit Button
+                            _buildSubmitButton(),
+
+                            SizedBox(height: 20.h),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
           ),
         ],
       ),
@@ -403,43 +449,73 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
       margin: EdgeInsets.only(bottom: 20.h),
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: serviceData.isSelected ? const Color(0xFF33816C).withOpacity(0.05) : Colors.white,
+        color:
+            serviceData.isSelected
+                ? const Color(0xFF33816C).withOpacity(0.05)
+                : Colors.white,
         borderRadius: BorderRadius.circular(12.r),
         border: Border.all(
-          color: serviceData.isSelected ? const Color(0xFF33816C) : Colors.grey.shade300,
+          color:
+              serviceData.isSelected
+                  ? const Color(0xFF33816C)
+                  : Colors.grey.shade300,
           width: serviceData.isSelected ? 2.w : 1.w,
         ),
       ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Service Header with Toggle
+          // Service Header with Dropdown Arrow
           Row(
             children: [
-              Expanded(
-                child: Text(
-                  serviceData.serviceName,
-                style: GoogleFonts.inter(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w600,
-                    color: serviceData.isSelected ? const Color(0xFF33816C) : Colors.black87,
-                  ),
-                ),
-              ),
-              Switch(
+              // Selection Checkbox
+              Checkbox(
                 value: serviceData.isSelected,
                 onChanged: (value) {
                   setState(() {
-                    serviceData.isSelected = value;
+                    serviceData.isSelected = value ?? false;
                   });
                 },
                 activeColor: const Color(0xFF33816C),
               ),
+              Expanded(
+                child: Text(
+                  serviceData.serviceName,
+                  style: GoogleFonts.inter(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.w600,
+                    color:
+                        serviceData.isSelected
+                            ? const Color(0xFF33816C)
+                            : Colors.black87,
+                  ),
+                ),
+              ),
+              // Dropdown Arrow
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    serviceData.isExpanded = !serviceData.isExpanded;
+                  });
+                },
+                icon: AnimatedRotation(
+                  turns: serviceData.isExpanded ? 0.5 : 0.0,
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(
+                    Icons.keyboard_arrow_down,
+                    color:
+                        serviceData.isSelected
+                            ? const Color(0xFF33816C)
+                            : Colors.grey.shade600,
+                    size: 24.sp,
+                  ),
+                ),
+              ),
             ],
           ),
-          
-          // Sub Services and Details (only show if service is selected)
-          if (serviceData.isSelected) ...[
+
+          // Sub Services and Details (only show if service is expanded)
+          if (serviceData.isExpanded) ...[
             SizedBox(height: 16.h),
             ...serviceData.subServices.asMap().entries.map((subEntry) {
               final subIndex = subEntry.key;
@@ -452,36 +528,38 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
     );
   }
 
-  Widget _buildSubServiceSection(WorkerSubServiceData subServiceData, int serviceIndex, int subServiceIndex) {
+  Widget _buildSubServiceSection(
+    WorkerSubServiceData subServiceData,
+    int serviceIndex,
+    int subServiceIndex,
+  ) {
     return Container(
       margin: EdgeInsets.only(bottom: 16.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Sub Service Title
-          Text(
-            subServiceData.subServiceName,
-            style: GoogleFonts.inter(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w500,
-              color: const Color(0xFF33816C),
-            ),
-          ),
-          
-          SizedBox(height: 12.h),
-          
-          // Details List
+          // Details List (without subservice name)
           ...subServiceData.details.asMap().entries.map((detailEntry) {
             final detailIndex = detailEntry.key;
             final detailData = detailEntry.value;
-            return _buildDetailRow(detailData, serviceIndex, subServiceIndex, detailIndex);
+            return _buildDetailRow(
+              detailData,
+              serviceIndex,
+              subServiceIndex,
+              detailIndex,
+            );
           }).toList(),
         ],
       ),
     );
   }
 
-  Widget _buildDetailRow(WorkerServiceDetailData detailData, int serviceIndex, int subServiceIndex, int detailIndex) {
+  Widget _buildDetailRow(
+    WorkerServiceDetailData detailData,
+    int serviceIndex,
+    int subServiceIndex,
+    int detailIndex,
+  ) {
     return Container(
       margin: EdgeInsets.only(bottom: 12.h),
       padding: EdgeInsets.all(12.w),
@@ -496,15 +574,15 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
           // Detail Name
           Text(
             detailData.detailName,
-                  style: GoogleFonts.inter(
-                    fontSize: 14.sp,
+            style: GoogleFonts.inter(
+              fontSize: 14.sp,
               fontWeight: FontWeight.w500,
               color: Colors.black87,
             ),
           ),
-          
+
           SizedBox(height: 8.h),
-          
+
           // Charge and Over Charge Fields
           Row(
             children: [
@@ -539,17 +617,17 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                   ],
                 ),
               ),
-              
+
               SizedBox(width: 12.w),
-              
+
               // Over Charge
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
                       'Over Charge (₹)',
-                style: GoogleFonts.inter(
+                      style: GoogleFonts.inter(
                         fontSize: 12.sp,
                         color: Colors.grey.shade600,
                       ),
@@ -559,7 +637,9 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                       controller: detailData.overChargeController,
                       keyboardType: TextInputType.number,
                       style: GoogleFonts.inter(fontSize: 14.sp),
-                      decoration: _buildInputDecoration('Enter amount (optional)'),
+                      decoration: _buildInputDecoration(
+                        'Enter amount (optional)',
+                      ),
                     ),
                   ],
                 ),
@@ -609,19 +689,23 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: _isLoading ? null : _handleSubmit, // Disable button when loading
+          onTap:
+              _isLoading ? null : _handleSubmit, // Disable button when loading
           borderRadius: BorderRadius.circular(12.r),
           child: Center(
-            child: _isLoading
-                ? const CircularProgressIndicator(color: Colors.white) // Show loading indicator
-                : Text(
-                    _isEditMode ? 'Update Services' : 'Submit',
-                    style: GoogleFonts.inter(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
+            child:
+                _isLoading
+                    ? const CircularProgressIndicator(
                       color: Colors.white,
+                    ) // Show loading indicator
+                    : Text(
+                      _isEditMode ? 'Update Services' : 'Submit',
+                      style: GoogleFonts.inter(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
                     ),
-                  ),
           ),
         ),
       ),
@@ -631,7 +715,8 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
   void _handleSubmit() async {
     if (_formKey.currentState!.validate()) {
       // Check if at least one service is selected
-      final selectedServices = _availableServiceData.where((service) => service.isSelected).toList();
+      final selectedServices =
+          _availableServiceData.where((service) => service.isSelected).toList();
       if (selectedServices.isEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
@@ -648,7 +733,7 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
 
       try {
         final workerData = widget.registrationData;
-        
+
         // Generate a 6-digit random worker ID if not already present
         String? workerId = workerData['workerId']?.toString();
         if (workerId == null || workerId.isEmpty) {
@@ -660,7 +745,7 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
         // Create WorkerServiceData with new structure
         final category = workerData['category']?.toString() ?? '';
         final workerServices = _buildWorkerServices(selectedServices);
-        
+
         final workerServiceData = WorkerServiceData(
           category: category,
           services: workerServices,
@@ -678,7 +763,8 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
         // Construct WorkerModel
         final workerModel = WorkerModel(
           id: workerId,
-          ownerAadharCardFront: workerData['aadharFrontImage']?.toString() ?? '',
+          ownerAadharCardFront:
+              workerData['aadharFrontImage']?.toString() ?? '',
           ownerAadharCardBack: workerData['aadharBackImage']?.toString() ?? '',
           shopPhoto1: workerData['shopPhoto1']?.toString() ?? '',
           shopPhoto2: workerData['shopPhoto2']?.toString() ?? '',
@@ -694,7 +780,9 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
           shopPhoneNumber: workerData['ownerPhone']?.toString() ?? '',
           isWorker: true,
           isService: true,
-          createdAt: DateTime.tryParse(workerData['createdAt']?.toString() ?? '') ?? DateTime.now(),
+          createdAt:
+              DateTime.tryParse(workerData['createdAt']?.toString() ?? '') ??
+              DateTime.now(),
           userObjectId: workerData['userObjectId']?.toString() ?? '',
         );
 
@@ -703,8 +791,12 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
         final workerServiceRepository = WorkerServiceRepositoryMock();
 
         // Call update functions
-        final workerResult = await workerRepository.updateWorker(worker: workerModel);
-        final serviceResult = await workerServiceRepository.updateWorkerService(workerService: workerServiceData);
+        final workerResult = await workerRepository.updateWorker(
+          worker: workerModel,
+        );
+        final serviceResult = await workerServiceRepository.updateWorkerService(
+          workerService: workerServiceData,
+        );
 
         // Handle results
         bool success = true;
@@ -713,7 +805,8 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
         workerResult.fold(
           (error) {
             success = false;
-            errorMessage += 'Worker update failed: ${error.message} (${error.error?.details})\n';
+            errorMessage +=
+                'Worker update failed: ${error.message} (${error.error?.details})\n';
           },
           (worker) {
             print('Worker updated successfully: ${worker.fullName}');
@@ -723,7 +816,8 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
         serviceResult.fold(
           (error) {
             success = false;
-            errorMessage += 'Worker service update failed: ${error.message} (${error.error?.details})\n';
+            errorMessage +=
+                'Worker service update failed: ${error.message} (${error.error?.details})\n';
           },
           (service) {
             print('Worker service updated successfully');
@@ -749,7 +843,11 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
           // Navigate to WorkerHomeScreen
           Navigator.pushAndRemoveUntil(
             context,
-            MaterialPageRoute(builder: (context) => WorkerHomeScreen(userId: workerModel.userObjectId)),
+            MaterialPageRoute(
+              builder:
+                  (context) =>
+                      WorkerHomeScreen(userId: workerModel.userObjectId),
+            ),
             (Route<dynamic> route) => false,
           );
         } else {
@@ -768,37 +866,60 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
     }
   }
 
-  List<WorkerService> _buildWorkerServices(List<WorkerServiceSelectionData> selectedServices) {
-    return selectedServices.map((serviceData) {
-      final subServices = serviceData.subServices.map((subServiceData) {
-        final details = subServiceData.details.where((detail) {
-          return detail.chargeController.text.isNotEmpty;
-        }).map((detail) {
-          return ServiceDetail(
-            detail: detail.detailName,
-            charge: double.tryParse(detail.chargeController.text) ?? 0.0,
-            overCharge: double.tryParse(detail.overChargeController.text),
+  List<WorkerService> _buildWorkerServices(
+    List<WorkerServiceSelectionData> selectedServices,
+  ) {
+    return selectedServices
+        .map((serviceData) {
+          final subServices =
+              serviceData.subServices
+                  .map((subServiceData) {
+                    final details =
+                        subServiceData.details
+                            .where((detail) {
+                              return detail.chargeController.text.isNotEmpty;
+                            })
+                            .map((detail) {
+                              return ServiceDetail(
+                                detail: detail.detailName,
+                                charge:
+                                    double.tryParse(
+                                      detail.chargeController.text,
+                                    ) ??
+                                    0.0,
+                                overCharge: double.tryParse(
+                                  detail.overChargeController.text,
+                                ),
+                              );
+                            })
+                            .toList();
+
+                    return SubService(
+                      service: subServiceData.subServiceName,
+                      details: details,
+                    );
+                  })
+                  .where((subService) => subService.details.isNotEmpty)
+                  .toList();
+
+          return WorkerService(
+            serviceName: serviceData.serviceName,
+            subServices: subServices,
           );
-        }).toList();
-        
-        return SubService(
-          service: subServiceData.subServiceName,
-          details: details,
-        );
-      }).where((subService) => subService.details.isNotEmpty).toList();
-      
-      return WorkerService(
-        serviceName: serviceData.serviceName,
-        subServices: subServices,
-      );
-    }).where((service) => service.subServices.isNotEmpty).toList();
+        })
+        .where((service) => service.subServices.isNotEmpty)
+        .toList();
   }
 
-  Future<void> _handleEditModeSubmit(WorkerServiceData workerServiceData) async {
+  Future<void> _handleEditModeSubmit(
+    WorkerServiceData workerServiceData,
+  ) async {
     try {
       // Initialize repository and update
       final workerServiceRepository = WorkerServiceRepositoryMock();
-      final serviceResult = await workerServiceRepository.updateWorkerService(workerService: workerServiceData);
+      final serviceResult = await workerServiceRepository.updateWorkerService(
+        workerService: workerServiceData,
+      );
 
       serviceResult.fold(
         (error) {
@@ -816,7 +937,7 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
               backgroundColor: Color(0xFF33816C),
             ),
           );
-          
+
           // Navigate back to worker home screen
           Navigator.pop(context);
         },

@@ -32,7 +32,7 @@ class WorkerRegistrationView extends StatefulWidget {
 
 class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
   final _formKey = GlobalKey<FormState>();
-  
+
   // Controllers for text fields
   final _shopNameController = TextEditingController();
   final _shopDescriptionController = TextEditingController();
@@ -46,14 +46,14 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
   // Selected category
   String? _selectedCategory;
   String? _workerId; // for edit mode
-  
+
   // Image picker instance
   final ImagePicker _imagePicker = ImagePicker();
 
   // Categories list
   final List<String> _categories = [
     'Plumber',
-    'Electrician', 
+    'Electrician',
     'Carpenter',
     'Painter',
     'Beautician',
@@ -98,50 +98,52 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
                 child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Back button
-            GestureDetector(
-              onTap: () => Navigator.pop(context),
-              child: Row(
-                children: [
-                  Transform.rotate(
-                    angle: 3.1416/2, // 180 degrees in radians (π)
-                    child: Image.asset(
-                      'assets/icons/downArrow.png',
-                      width: 24.w,
-                      height: 24.w,
-                      color: const Color(0xFF33816C),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Back button
+                    GestureDetector(
+                      onTap: () => Navigator.pop(context),
+                      child: Row(
+                        children: [
+                          Transform.rotate(
+                            angle: 3.1416 / 2, // 180 degrees in radians (π)
+                            child: Image.asset(
+                              'assets/icons/downArrow.png',
+                              width: 24.w,
+                              height: 24.w,
+                              color: const Color(0xFF33816C),
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          Text(
+                            'Back',
+                            style: GoogleFonts.inter(
+                              fontSize: 16.sp,
+                              color: const Color(0xFF33816C),
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(width: 8.w),
-                  Text(
-                    'Back',
-                    style: GoogleFonts.inter(
-                      fontSize: 16.sp,
-                      color: const Color(0xFF33816C),
-                      fontWeight: FontWeight.w500,
+                    SizedBox(height: 18.h),
+                    // Title
+                    Text(
+                      widget.isEditMode
+                          ? 'Edit Registration'
+                          : 'Shop Registration ',
+                      style: GoogleFonts.inter(
+                        fontSize: 24.sp,
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF33816C),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 18.h),
-            // Title
-            Text(
-              widget.isEditMode ? 'Edit Registration' : 'Shop Registration ',
-              style: GoogleFonts.inter(
-                fontSize: 24.sp,
-                fontWeight: FontWeight.w600,
-                color: const Color(0xFF33816C),
-              ),
-            ),
-          ],
-        ),
+                  ],
+                ),
               ),
             ),
           ),
-          
+
           // Form Content
           Expanded(
             child: SingleChildScrollView(
@@ -154,14 +156,14 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                     // Shop Name
                     Text(
                       'Shop Photos',
-                    style: GoogleFonts.inter(
-                      fontSize: 24.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                      style: GoogleFonts.inter(
+                        fontSize: 24.sp,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black87,
+                      ),
                     ),
-                  ),
                     SizedBox(height: 20.h),
-                    
+
                     // Shop Description
                     _buildTextField(
                       label: 'Shop Name',
@@ -189,9 +191,9 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         return null;
                       },
                     ),
-                    
+
                     SizedBox(height: 20.h),
-                    
+
                     // Shop Address with Google Maps button
                     _buildAddressField(
                       validator: (value) {
@@ -201,9 +203,9 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         return null;
                       },
                     ),
-                    
+
                     SizedBox(height: 20.h),
-                    
+
                     // Shop/Worker Category
                     _buildDropdownField(
                       validator: (value) {
@@ -213,9 +215,9 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         return null;
                       },
                     ),
-                    
+
                     SizedBox(height: 20.h),
-                    
+
                     // City and State Row
                     Row(
                       children: [
@@ -248,13 +250,13 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         ),
                       ],
                     ),
-                    
+
                     SizedBox(height: 30.h),
-                    
+
                     // Owner Details Section
                     _buildSectionHeader('Owner Details'),
                     SizedBox(height: 16.h),
-                    
+
                     _buildTextField(
                       label: 'Full Name',
                       controller: _fullNameController,
@@ -266,9 +268,9 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         return null;
                       },
                     ),
-                    
+
                     SizedBox(height: 20.h),
-                    
+
                     _buildTextField(
                       label: 'Email',
                       controller: _emailController,
@@ -278,15 +280,17 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         if (value == null || value.isEmpty) {
                           return 'Please enter email address';
                         }
-                        if (!RegExp(r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+").hasMatch(value)) {
+                        if (!RegExp(
+                          r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                        ).hasMatch(value)) {
                           return 'Please enter a valid email address';
                         }
                         return null;
                       },
                     ),
-                    
+
                     SizedBox(height: 20.h),
-                    
+
                     _buildTextField(
                       label: 'Phone Number',
                       controller: _phoneController,
@@ -302,38 +306,38 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                         return null;
                       },
                     ),
-                    
+
                     SizedBox(height: 30.h),
-                    
+
                     // Owner's Aadhar Card Section
-                    _buildSectionHeader('Owner\'s Aadhar Card'),
-                    SizedBox(height: 16.h),
-                    _buildImageUpload(
-                      label: 'Upload front side of Aadhar',
-                      onTap: () => _pickAadharFrontImage(),
-                      image: _aadharFrontImage,
-                    ),
-                    
-                    SizedBox(height: 20.h),
-                    
-                    _buildImageUpload(
-                      label: 'Upload back side of Aadhar',
-                      onTap: () => _pickAadharBackImage(),
-                      image: _aadharBackImage,
-                    ),
-                    
-                    SizedBox(height: 20.h),
-                    
-                    // Shop photos Section
-                    _buildSectionHeader('Shop photos'),
-                    SizedBox(height: 16.h),
-                    _buildMultipleImageUpload(),
-                    
-                    SizedBox(height: 40.h),
-                    
+                    // _buildSectionHeader('Owner\'s Aadhar Card'),
+                    // SizedBox(height: 16.h),
+                    // _buildImageUpload(
+                    //   label: 'Upload front side of Aadhar',
+                    //   onTap: () => _pickAadharFrontImage(),
+                    //   image: _aadharFrontImage,
+                    // ),
+
+                    // SizedBox(height: 20.h),
+
+                    // _buildImageUpload(
+                    //   label: 'Upload back side of Aadhar',
+                    //   onTap: () => _pickAadharBackImage(),
+                    //   image: _aadharBackImage,
+                    // ),
+
+                    // SizedBox(height: 20.h),
+
+                    // // Shop photos Section
+                    // _buildSectionHeader('Shop photos'),
+                    // SizedBox(height: 16.h),
+                    // _buildMultipleImageUpload(),
+
+                    // SizedBox(height: 40.h),
+
                     // Next / Update Button
                     _buildPrimaryButton(),
-                    
+
                     SizedBox(height: 20.h),
                   ],
                 ),
@@ -362,23 +366,29 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       if (userId == null || userId.isEmpty) return;
       final repo = WorkerRepositoryMock();
       final result = await repo.getWorkerByUserId(userId: userId);
-      result.fold((error) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to load worker data: ${error.message}'), backgroundColor: Colors.red),
-        );
-      }, (worker) {
-        _workerId = worker.id;
-        _shopNameController.text = worker.shopName;
-        _shopDescriptionController.text = worker.shopDescription;
-        _shopAddressController.text = worker.shopAddress;
-        _areaController.text = _areaToString(worker.area);
-        _cityController.text = _cityToString(worker.city);
-        _fullNameController.text = worker.fullName;
-        _emailController.text = worker.shopEmail;
-        _phoneController.text = worker.shopPhoneNumber.replaceAll('+91 ', '');
-        _selectedCategory = worker.shopCategory;
-        setState(() {});
-      });
+      result.fold(
+        (error) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Failed to load worker data: ${error.message}'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        },
+        (worker) {
+          _workerId = worker.id;
+          _shopNameController.text = worker.shopName;
+          _shopDescriptionController.text = worker.shopDescription;
+          _shopAddressController.text = worker.shopAddress;
+          _areaController.text = _areaToString(worker.area);
+          _cityController.text = _cityToString(worker.city);
+          _fullNameController.text = worker.fullName;
+          _emailController.text = worker.shopEmail;
+          _phoneController.text = worker.shopPhoneNumber.replaceAll('+91 ', '');
+          _selectedCategory = worker.shopCategory;
+          setState(() {});
+        },
+      );
     } finally {
       if (mounted) {
         setState(() {
@@ -416,29 +426,23 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
           Text(
             sublabel,
             style: GoogleFonts.inter(
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w400,
-            color: const Color(0xFF323232),
+              fontSize: 12.sp,
+              fontWeight: FontWeight.w400,
+              color: const Color(0xFF323232),
+            ),
           ),
-        ),
         ],
         SizedBox(height: 8.h),
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(
-              color: const Color(0xFF33816C),
-              width: 1.w,
-            ),
+            border: Border.all(color: const Color(0xFF33816C), width: 1.w),
           ),
           child: TextFormField(
             controller: controller,
             maxLines: maxLines,
             keyboardType: keyboardType,
-            style: GoogleFonts.inter(
-              fontSize: 14.sp,
-              color: Colors.black87,
-            ),
+            style: GoogleFonts.inter(fontSize: 14.sp, color: Colors.black87),
             decoration: InputDecoration(
               hintText: hintText,
               hintStyle: GoogleFonts.inter(
@@ -458,9 +462,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
     );
   }
 
-  Widget _buildDropdownField({
-    FormFieldValidator<String>? validator,
-  }) {
+  Widget _buildDropdownField({FormFieldValidator<String>? validator}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -477,10 +479,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
           width: double.infinity,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(
-              color: Colors.grey[300]!,
-              width: 1.w,
-            ),
+            border: Border.all(color: Colors.grey[300]!, width: 1.w),
           ),
           child: DropdownButtonFormField<String>(
             value: _selectedCategory,
@@ -492,18 +491,19 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                 color: Colors.grey[500],
               ),
             ),
-            items: _categories.map((String category) {
-              return DropdownMenuItem<String>(
-                value: category,
-                child: Text(
-                  category,
-                  style: GoogleFonts.inter(
-                    fontSize: 14.sp,
-                    color: Colors.black87,
-                  ),
-                ),
-              );
-            }).toList(),
+            items:
+                _categories.map((String category) {
+                  return DropdownMenuItem<String>(
+                    value: category,
+                    child: Text(
+                      category,
+                      style: GoogleFonts.inter(
+                        fontSize: 14.sp,
+                        color: Colors.black87,
+                      ),
+                    ),
+                  );
+                }).toList(),
             onChanged: (String? newValue) {
               setState(() {
                 _selectedCategory = newValue;
@@ -517,10 +517,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
               ),
             ),
             dropdownColor: Colors.white,
-            icon: Icon(
-              Icons.keyboard_arrow_down,
-              color: Colors.grey[600],
-            ),
+            icon: Icon(Icons.keyboard_arrow_down, color: Colors.grey[600]),
             validator: validator,
           ),
         ),
@@ -533,14 +530,14 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-      title,
-      style: GoogleFonts.inter(
-        fontSize: 24.sp,
-        fontWeight: FontWeight.w600,
-        color: Colors.black87,
-      ),
-    ),
-    ],
+          title,
+          style: GoogleFonts.inter(
+            fontSize: 24.sp,
+            fontWeight: FontWeight.w600,
+            color: Colors.black87,
+          ),
+        ),
+      ],
     );
   }
 
@@ -556,45 +553,40 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(
-            color: const Color(0xFF33816C),
-            width: 1.w,
-          ),
+          border: Border.all(color: const Color(0xFF33816C), width: 1.w),
           color: Colors.grey[50],
         ),
-        child: image != null
-            ? ClipRRect(
-                borderRadius: BorderRadius.circular(8.r),
-                child: Image.file(
-                  image,
-                  fit: BoxFit.cover,
+        child:
+            image != null
+                ? ClipRRect(
+                  borderRadius: BorderRadius.circular(8.r),
+                  child: Image.file(image, fit: BoxFit.cover),
+                )
+                : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.all(12.w),
+                      decoration: BoxDecoration(
+                        color: Colors.teal[50],
+                        borderRadius: BorderRadius.circular(8.r),
+                      ),
+                      child: Icon(
+                        Icons.add_photo_alternate_outlined,
+                        size: 32.sp,
+                        color: Colors.teal[600],
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+                    Text(
+                      label,
+                      style: GoogleFonts.inter(
+                        fontSize: 12.sp,
+                        color: Colors.grey[600],
+                      ),
+                    ),
+                  ],
                 ),
-              )
-            : Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: EdgeInsets.all(12.w),
-                    decoration: BoxDecoration(
-                      color: Colors.teal[50],
-                      borderRadius: BorderRadius.circular(8.r),
-                    ),
-                    child: Icon(
-                      Icons.add_photo_alternate_outlined,
-                      size: 32.sp,
-                      color: Colors.teal[600],
-                    ),
-                  ),
-                  SizedBox(height: 8.h),
-                  Text(
-                    label,
-                    style: GoogleFonts.inter(
-                      fontSize: 12.sp,
-                      color: Colors.grey[600],
-                    ),
-                  ),
-                ],
-              ),
       ),
     );
   }
@@ -658,23 +650,17 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
               );
             },
           ),
-        
+
         if (_shopPhotos.isNotEmpty) SizedBox(height: 12.h),
-        
+
         // Add photo buttons
         Row(
           children: [
-            Expanded(
-              child: _buildAddPhotoButton(1),
-            ),
+            Expanded(child: _buildAddPhotoButton(1)),
             SizedBox(width: 8.w),
-            Expanded(
-              child: _buildAddPhotoButton(2),
-            ),
+            Expanded(child: _buildAddPhotoButton(2)),
             SizedBox(width: 8.w),
-            Expanded(
-              child: _buildAddPhotoButton(3),
-            ),
+            Expanded(child: _buildAddPhotoButton(3)),
           ],
         ),
       ],
@@ -688,10 +674,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         height: 90.h,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8.r),
-          border: Border.all(
-            color: Colors.grey[300]!,
-            width: 1.w,
-          ),
+          border: Border.all(color: Colors.grey[300]!, width: 1.w),
           color: Colors.grey[50],
         ),
         child: Column(
@@ -734,19 +717,23 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          onTap: _isLoading ? null : (widget.isEditMode ? _handleUpdate : _handleNext),
+          onTap:
+              _isLoading
+                  ? null
+                  : (widget.isEditMode ? _handleUpdate : _handleNext),
           borderRadius: BorderRadius.circular(8.r),
           child: Center(
-            child: _isLoading
-                ? const CircularProgressIndicator(color: Colors.white)
-                : Text(
-                    widget.isEditMode ? 'Update' : 'Next',
-                    style: GoogleFonts.inter(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
+            child:
+                _isLoading
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : Text(
+                      widget.isEditMode ? 'Update' : 'Next',
+                      style: GoogleFonts.inter(
+                        fontSize: 16.sp,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
+                      ),
                     ),
-                  ),
           ),
         ),
       ),
@@ -754,9 +741,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
   }
 
   // Address field with Google Maps button
-  Widget _buildAddressField({
-    FormFieldValidator<String>? validator,
-  }) {
+  Widget _buildAddressField({FormFieldValidator<String>? validator}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -772,10 +757,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8.r),
-            border: Border.all(
-              color: const Color(0xFF33816C),
-              width: 1.w,
-            ),
+            border: Border.all(color: const Color(0xFF33816C), width: 1.w),
           ),
           child: Row(
             children: [
@@ -838,36 +820,37 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => MapSelectionScreen(
-          initialLatitude: null,
-          initialLongitude: null,
-          onLocationConfirmed: () {
-            // Just pop the map screen and return to registration screen
-            Navigator.pop(context);
-            // Update the address fields after returning
-            _updateAddressFromSelection();
-          },
-        ),
+        builder:
+            (context) => MapSelectionScreen(
+              initialLatitude: null,
+              initialLongitude: null,
+              onLocationConfirmed: () {
+                // Just pop the map screen and return to registration screen
+                Navigator.pop(context);
+                // Update the address fields after returning
+                _updateAddressFromSelection();
+              },
+            ),
       ),
     );
   }
-  
+
   // Update address fields from location selection
   Future<void> _updateAddressFromSelection() async {
     final addressData = await CheckSharedPreference.getUserAddress();
     if (addressData['address'] != null && addressData['address']!.isNotEmpty) {
       setState(() {
         _shopAddressController.text = addressData['address']!;
-        
+
         // Extract area and city from the address
         String fullAddress = addressData['address']!;
         List<String> addressParts = fullAddress.split(', ');
-        
+
         if (addressParts.length >= 2) {
           // Set area (second to last part)
           String area = addressParts[addressParts.length - 2].trim();
           _areaController.text = area;
-          
+
           // Set city (last part)
           String city = addressParts[addressParts.length - 1].trim();
           _cityController.text = city;
@@ -882,7 +865,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       source: ImageSource.gallery,
       imageQuality: 80,
     );
-    
+
     if (image != null) {
       setState(() {
         _aadharFrontImage = File(image.path);
@@ -895,7 +878,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       source: ImageSource.gallery,
       imageQuality: 80,
     );
-    
+
     if (image != null) {
       setState(() {
         _aadharBackImage = File(image.path);
@@ -908,7 +891,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       source: ImageSource.gallery,
       imageQuality: 80,
     );
-    
+
     if (image != null) {
       setState(() {
         _shopPhotos.add(File(image.path));
@@ -921,36 +904,36 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       // Check for category selection - this is now handled by DropdownButtonFormField validator
 
       // Check for Aadhar images
-      if (_aadharFrontImage == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Please upload front side of Aadhar card'),
-            backgroundColor: Colors.red,
-          ),
-        );
-        return;
-      }
+      // if (_aadharFrontImage == null) {
+      //   ScaffoldMessenger.of(context).showSnackBar(
+      //     const SnackBar(
+      //       content: Text('Please upload front side of Aadhar card'),
+      //       backgroundColor: Colors.red,
+      //     ),
+      //   );
+      //   return;
+      // }
 
-      if (_aadharBackImage == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Please upload back side of Aadhar card'),
-            backgroundColor: Colors.red,
-          ),
-        );
-        return;
-      }
+      // if (_aadharBackImage == null) {
+      //   ScaffoldMessenger.of(context).showSnackBar(
+      //     const SnackBar(
+      //       content: Text('Please upload back side of Aadhar card'),
+      //       backgroundColor: Colors.red,
+      //     ),
+      //   );
+      //   return;
+      // }
 
-      // Check for shop photos
-      if (_shopPhotos.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Please upload at least one shop photo'),
-            backgroundColor: Colors.red,
-          ),
-        );
-        return;
-      }
+      // // Check for shop photos
+      // if (_shopPhotos.isEmpty) {
+      //   ScaffoldMessenger.of(context).showSnackBar(
+      //     const SnackBar(
+      //       content: Text('Please upload at least one shop photo'),
+      //       backgroundColor: Colors.red,
+      //     ),
+      //   );
+      //   return;
+      // }
 
       // All validations passed, proceed to next screen
       // Collect all registration data
@@ -975,9 +958,9 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       Navigator.push(
         context,
         MaterialPageRoute(
-          builder: (context) => WorkerServiceScreen(
-            registrationData: registrationData,
-          ),
+          builder:
+              (context) =>
+                  WorkerServiceScreen(registrationData: registrationData),
         ),
       );
     }
@@ -1018,37 +1001,52 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       final result = await repo.updateWorker(worker: workerModel);
       bool success = true;
       String errorMessage = '';
-      result.fold((error) {
-        success = false;
-        errorMessage = error.message;
-      }, (updated) async {
-        await CheckSharedPreference.setIsSignedIn(true);
-        await CheckSharedPreference.storeUserData(
-          userId: updated.userObjectId,
-          phoneNumber: int.tryParse(updated.shopPhoneNumber.replaceAll('+91 ', '')) ?? 0,
-          isWorker: true,
-        );
-        await CheckSharedPreference.storeWorkerData(
-          userId: updated.userObjectId,
-          shopName: updated.shopName,
-          workerId: updated.id,
-        );
-      });
+      result.fold(
+        (error) {
+          success = false;
+          errorMessage = error.message;
+        },
+        (updated) async {
+          await CheckSharedPreference.setIsSignedIn(true);
+          await CheckSharedPreference.storeUserData(
+            userId: updated.userObjectId,
+            phoneNumber:
+                int.tryParse(updated.shopPhoneNumber.replaceAll('+91 ', '')) ??
+                0,
+            isWorker: true,
+          );
+          await CheckSharedPreference.storeWorkerData(
+            userId: updated.userObjectId,
+            shopName: updated.shopName,
+            workerId: updated.id,
+            shopCategory: updated.shopCategory,
+          );
+        },
+      );
 
       if (success) {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Registration updated successfully!'), backgroundColor: Color(0xFF33816C)),
+          const SnackBar(
+            content: Text('Registration updated successfully!'),
+            backgroundColor: Color(0xFF33816C),
+          ),
         );
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => WorkerHomeScreen(userId: workerModel.userObjectId)),
+          MaterialPageRoute(
+            builder:
+                (context) => WorkerHomeScreen(userId: workerModel.userObjectId),
+          ),
           (route) => false,
         );
       } else {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Update failed: $errorMessage'), backgroundColor: Colors.red),
+          SnackBar(
+            content: Text('Update failed: $errorMessage'),
+            backgroundColor: Colors.red,
+          ),
         );
       }
     } finally {
@@ -1091,4 +1089,3 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
     return city.toString().split('.').last;
   }
 }
-

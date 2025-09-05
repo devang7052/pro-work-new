@@ -112,11 +112,7 @@ class CheckSharedPreference {
         'landmark': prefs.getString('user_landmark'),
       };
     } catch (e) {
-      return {
-        'address': null,
-        'pincode': null,
-        'landmark': null,
-      };
+      return {'address': null, 'pincode': null, 'landmark': null};
     }
   }
 
@@ -147,25 +143,25 @@ class CheckSharedPreference {
   // Clear authentication data
   static Future<void> clearAuthData() async {
     final prefs = await SharedPreferences.getInstance();
-    
+
     // Clear authentication tokens and user identifiers
     await prefs.remove('authToken');
     await prefs.remove('user_id');
     await prefs.remove('is_worker');
     await prefs.remove('user_phone_number');
-    
+
     // Clear sign-in status - CRITICAL for logout to work properly
     await prefs.remove('isSignedIn');
-    
+
     // Clear user address data
     await prefs.remove('user_address');
     await prefs.remove('user_pincode');
     await prefs.remove('user_landmark');
     await prefs.remove('address_saved');
-    
+
     // Clear user location data
     await prefs.remove('user_location');
-    
+
     // Clear profile data cache
     await prefs.remove('profile_name');
     await prefs.remove('profile_email');
@@ -173,13 +169,15 @@ class CheckSharedPreference {
     await prefs.remove('profile_user_object_id');
     await prefs.remove('profile_id');
     await prefs.remove('profile_data_loaded');
-    
+
     // Clear any OTP data (though this should already be cleared)
     await prefs.remove('stored_otp');
     await prefs.remove('otp_phone_number');
     await prefs.remove('otp_timestamp');
-    
-    print('✅ CheckSharedPreference: All user data cleared from SharedPreferences');
+
+    print(
+      '✅ CheckSharedPreference: All user data cleared from SharedPreferences',
+    );
   }
 
   // Save user location
@@ -198,7 +196,7 @@ class CheckSharedPreference {
     try {
       final prefs = await SharedPreferences.getInstance();
       final locationJson = prefs.getString('user_location');
-      
+
       if (locationJson != null) {
         final locationMap = json.decode(locationJson) as Map<String, dynamic>;
         return LocationModel.fromJson(locationMap);
@@ -229,41 +227,41 @@ class CheckSharedPreference {
   }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      
+
       // Store individual fields - handle null values
       if (name != null) {
         await prefs.setString('profile_name', name);
       } else {
         await prefs.remove('profile_name');
       }
-      
+
       if (email != null) {
         await prefs.setString('profile_email', email);
       } else {
         await prefs.remove('profile_email');
       }
-      
+
       if (isPersonal != null) {
         await prefs.setBool('profile_is_personal', isPersonal);
       } else {
         await prefs.remove('profile_is_personal');
       }
-      
+
       if (userObjectId != null) {
         await prefs.setString('profile_user_object_id', userObjectId);
       } else {
         await prefs.remove('profile_user_object_id');
       }
-      
+
       if (profileId != null) {
         await prefs.setString('profile_id', profileId);
       } else {
         await prefs.remove('profile_id');
       }
-      
+
       // Mark profile as loaded (even if data is null)
       await prefs.setBool('profile_data_loaded', true);
-      
+
       return true;
     } catch (e) {
       print('Error storing profile data: $e');
@@ -323,16 +321,20 @@ class CheckSharedPreference {
     }
   }
 
-  // Store worker data (shop name and worker ID) for specific user
+  // Store worker data (shop name, worker ID, and shop category) for specific user
   static Future<bool> storeWorkerData({
     required String userId,
     required String shopName,
     required String workerId,
+    String? shopCategory,
   }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('worker_shop_name_$userId', shopName);
       await prefs.setString('worker_id_$userId', workerId);
+      if (shopCategory != null) {
+        await prefs.setString('worker_shop_category_$userId', shopCategory);
+      }
       await prefs.setBool('worker_data_loaded_$userId', true);
       return true;
     } catch (e) {
@@ -348,13 +350,11 @@ class CheckSharedPreference {
       return {
         'shopName': prefs.getString('worker_shop_name_$userId'),
         'workerId': prefs.getString('worker_id_$userId'),
+        'shopCategory': prefs.getString('worker_shop_category_$userId'),
       };
     } catch (e) {
       print('Error getting worker data: $e');
-      return {
-        'shopName': null,
-        'workerId': null,
-      };
+      return {'shopName': null, 'workerId': null, 'shopCategory': null};
     }
   }
 
@@ -374,6 +374,7 @@ class CheckSharedPreference {
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove('worker_shop_name_$userId');
       await prefs.remove('worker_id_$userId');
+      await prefs.remove('worker_shop_category_$userId');
       await prefs.remove('worker_data_loaded_$userId');
       return true;
     } catch (e) {
@@ -381,4 +382,4 @@ class CheckSharedPreference {
       return false;
     }
   }
-} 
+}
