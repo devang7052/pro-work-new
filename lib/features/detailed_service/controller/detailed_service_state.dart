@@ -66,22 +66,15 @@ class DetailedServiceItem extends Equatable {
     return details[selectedDetailIndex].charge;
   }
 
-  /// Get overtime charge from worker service (0 if no pricing info)
-  double get overtimeCharge {
-    if (workerService == null) return 0.0;
-
-    final details = workerService!.getAllDetails();
-    if (details.isEmpty || selectedDetailIndex >= details.length) return 0.0;
-
-    return details[selectedDetailIndex].overCharge ?? 0.0;
-  }
+  /// Get platform fee (hardcoded as 50rs)
+  double get platformFee => 50.0;
 
   /// Get total price
-  double get totalPrice => basePrice + overtimeCharge;
+  double get totalPrice => basePrice + platformFee;
 
   /// Get formatted pricing information
   String get formattedPrice =>
-      '₹${basePrice.toStringAsFixed(0)} + ₹${overtimeCharge.toStringAsFixed(0)} (overtime)';
+      '₹${basePrice.toStringAsFixed(0)} + ₹${platformFee.toStringAsFixed(0)} (platform fee)';
 
   /// Get total price formatted
   String get formattedTotalPrice => '₹${totalPrice.toStringAsFixed(0)}';

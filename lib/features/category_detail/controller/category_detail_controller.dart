@@ -114,7 +114,7 @@ class CategoryDetailController {
       return worker.shopName.toLowerCase().contains(searchQuery) ||
              worker.fullName.toLowerCase().contains(searchQuery) ||
              worker.shopDescription.toLowerCase().contains(searchQuery) ||
-             worker.area.toString().toLowerCase().contains(searchQuery);
+             worker.areas.toString().toLowerCase().contains(searchQuery);
     }).toList();
 
     _updateState(_currentState.copyWith(

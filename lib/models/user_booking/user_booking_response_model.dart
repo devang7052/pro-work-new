@@ -20,13 +20,19 @@ class PaginationMetadata extends Equatable {
     required this.hasMore,
   });
 
-  factory PaginationMetadata.fromJson(Map<String, dynamic> json) => 
-    _$PaginationMetadataFromJson(json);
-  
+  factory PaginationMetadata.fromJson(Map<String, dynamic> json) =>
+      _$PaginationMetadataFromJson(json);
+
   Map<String, dynamic> toJson() => _$PaginationMetadataToJson(this);
 
   @override
-  List<Object?> get props => [totalCount, currentPage, totalPages, limit, hasMore];
+  List<Object?> get props => [
+    totalCount,
+    currentPage,
+    totalPages,
+    limit,
+    hasMore,
+  ];
 
   factory PaginationMetadata.create({
     required int totalCount,
@@ -35,7 +41,7 @@ class PaginationMetadata extends Equatable {
   }) {
     final totalPages = (totalCount / limit).ceil();
     final hasMore = currentPage < totalPages;
-    
+
     return PaginationMetadata(
       totalCount: totalCount,
       currentPage: currentPage,
@@ -62,8 +68,8 @@ class UserBookingData extends Equatable {
   final DateTime bookingDateTime;
   @JsonKey(name: 'ServiceAmount')
   final String serviceAmount;
-  @JsonKey(name: 'TravelAmount')
-  final String travelAmount;
+  @JsonKey(name: 'PlatformFees')
+  final String platformFees;
   @JsonKey(name: 'TotalAmount')
   final String totalAmount;
   @JsonKey(name: 'UserObjectID')
@@ -79,30 +85,30 @@ class UserBookingData extends Equatable {
     required this.shopName,
     required this.bookingDateTime,
     required this.serviceAmount,
-    required this.travelAmount,
+    required this.platformFees,
     required this.totalAmount,
     required this.userObjectId,
     required this.workerObjectId,
   });
 
-  factory UserBookingData.fromJson(Map<String, dynamic> json) => 
-    _$UserBookingDataFromJson(json);
-  
+  factory UserBookingData.fromJson(Map<String, dynamic> json) =>
+      _$UserBookingDataFromJson(json);
+
   Map<String, dynamic> toJson() => _$UserBookingDataToJson(this);
 
   @override
   List<Object?> get props => [
-    id, 
-    paymentStatus, 
-    bookingCategory, 
-    bookingService, 
-    shopName, 
-    bookingDateTime, 
-    serviceAmount, 
-    travelAmount, 
-    totalAmount, 
-    userObjectId, 
-    workerObjectId
+    id,
+    paymentStatus,
+    bookingCategory,
+    bookingService,
+    shopName,
+    bookingDateTime,
+    serviceAmount,
+    platformFees,
+    totalAmount,
+    userObjectId,
+    workerObjectId,
   ];
 
   // Helper method to determine booking status
@@ -118,10 +124,20 @@ class UserBookingData extends Equatable {
   // Helper method to format date and time
   String get formattedDateTime {
     final months = [
-      'jan', 'feb', 'mar', 'apr', 'may', 'jun',
-      'jul', 'aug', 'sep', 'oct', 'nov', 'dec'
+      'jan',
+      'feb',
+      'mar',
+      'apr',
+      'may',
+      'jun',
+      'jul',
+      'aug',
+      'sep',
+      'oct',
+      'nov',
+      'dec',
     ];
-    
+
     final day = bookingDateTime.day;
     final month = months[bookingDateTime.month - 1];
     final year = bookingDateTime.year;
@@ -130,7 +146,7 @@ class UserBookingData extends Equatable {
     final ampm = hour >= 12 ? 'pm' : 'am';
     final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
     final displayMinute = minute.toString().padLeft(2, '0');
-    
+
     return "$day $month $year - $displayHour:$displayMinute $ampm";
   }
 }
@@ -152,13 +168,17 @@ class UserBookingResponseModel extends Equatable {
   factory UserBookingResponseModel.fromJson(Map<String, dynamic> json) {
     return UserBookingResponseModel(
       success: json['success'] as bool? ?? false,
-      data: json['data'] != null 
-        ? (json['data'] as List).map((item) => UserBookingData.fromJson(item)).toList()
-        : null,
+      data:
+          json['data'] != null
+              ? (json['data'] as List)
+                  .map((item) => UserBookingData.fromJson(item))
+                  .toList()
+              : null,
       message: json['message'] as String?,
-      pagination: json['pagination'] != null 
-        ? PaginationMetadata.fromJson(json['pagination'])
-        : null,
+      pagination:
+          json['pagination'] != null
+              ? PaginationMetadata.fromJson(json['pagination'])
+              : null,
     );
   }
 
@@ -169,7 +189,7 @@ class UserBookingResponseModel extends Equatable {
 
   bool get hasData => data != null && data!.isNotEmpty;
   bool get hasMore => pagination?.hasMore ?? false;
-  
+
   UserBookingResponseModel copyWith({
     bool? success,
     List<UserBookingData>? data,
@@ -183,4 +203,4 @@ class UserBookingResponseModel extends Equatable {
       pagination: pagination ?? this.pagination,
     );
   }
-} 
+}

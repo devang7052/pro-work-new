@@ -96,7 +96,7 @@ class CategoryWorkerCardWidget extends StatelessWidget {
                                 description: worker.shopDescription,
                                 contactNumber: worker.shopPhoneNumber,
                                 email: worker.shopEmail,
-                                address: '${worker.shopAddress}, ${worker.area}, ${worker.city}',
+                                address: '${worker.shopAddress}, ${worker.areas}, ${worker.city}',
                               ),
                             ),
                           );

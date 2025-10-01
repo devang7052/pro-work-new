@@ -1,15 +1,9 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import '../../../models/location_model/location_model.dart';
-import '../../../services/location/location_service.dart';
 import '../../../utils/routes/app_routes.dart';
 import '../../../utils/checksharedprefrence.dart';
-import '../../../repository/user_address/user_address_repository_mock.dart';
 import '../controller/location_controller.dart';
 
 class LocationSelectionScreen extends StatefulWidget {
@@ -34,19 +28,20 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
 
   Future<void> _initializeLocation() async {
     await _locationController.initializeLocation();
-    setState(() {}); // Refresh UI after location is fetched
 
     // If location is found, automatically show "Delivering to" and save
-    if (_locationController.isLocationFound) {
+    if (mounted && _locationController.isLocationFound) {
       _showDeliveringToAndSave();
     }
   }
 
   Future<void> _showDeliveringToAndSave() async {
     // Show "Delivering to" message
-    setState(() {
-      _showDeliveringTo = true;
-    });
+    if (mounted) {
+      setState(() {
+        _showDeliveringTo = true;
+      });
+    }
 
     // Wait for 2 seconds
     await Future.delayed(const Duration(seconds: 2));
@@ -57,9 +52,11 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
 
   Future<void> _autoSaveLocation() async {
     if (_locationController.isLocationFound && !_isConfirming) {
-      setState(() {
-        _isConfirming = true;
-      });
+      if (mounted) {
+        setState(() {
+          _isConfirming = true;
+        });
+      }
 
       try {
         // Get user ID from shared preferences
@@ -81,31 +78,11 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         result.fold(
           // Left side - Error
           (error) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Failed to save address: ${error.message}'),
-                backgroundColor: Colors.red,
-              ),
-            );
-            setState(() {
-              _isConfirming = false;
-              _showDeliveringTo = false;
-            });
-          },
-          // Right side - Success
-          (stored) async {
-            if (stored) {
-              // Navigate to home screen directly
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                AppRoutes.home,
-                (route) => false,
-              );
-            } else {
+            if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Failed to store address locally'),
-                  backgroundColor: Colors.orange,
+                SnackBar(
+                  content: Text('Failed to save address: ${error.message}'),
+                  backgroundColor: Colors.red,
                 ),
               );
               setState(() {
@@ -114,27 +91,53 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               });
             }
           },
+          // Right side - Success
+          (stored) async {
+            if (stored) {
+              // Navigate to appropriate screen based on current mode
+              if (mounted) {
+                await _navigateToHomeBasedOnMode();
+              }
+            } else {
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Failed to store address locally'),
+                    backgroundColor: Colors.orange,
+                  ),
+                );
+                setState(() {
+                  _isConfirming = false;
+                  _showDeliveringTo = false;
+                });
+              }
+            }
+          },
         );
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: ${e.toString()}'),
-            backgroundColor: Colors.red,
-          ),
-        );
-        setState(() {
-          _isConfirming = false;
-          _showDeliveringTo = false;
-        });
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error: ${e.toString()}'),
+              backgroundColor: Colors.red,
+            ),
+          );
+          setState(() {
+            _isConfirming = false;
+            _showDeliveringTo = false;
+          });
+        }
       }
     }
   }
 
   Future<void> _confirmLocation() async {
     if (_locationController.isLocationFound && !_isConfirming) {
-      setState(() {
-        _isConfirming = true;
-      });
+      if (mounted) {
+        setState(() {
+          _isConfirming = true;
+        });
+      }
 
       try {
         // Get user ID from shared preferences (you might need to adjust this based on your auth implementation)
@@ -156,62 +159,72 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         result.fold(
           // Left side - Error
           (error) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Failed to save address: ${error.message}'),
-                backgroundColor: Colors.red,
-              ),
-            );
-          },
-          // Right side - Success
-          (stored) async {
-            if (stored) {
-              // Show success message
+            if (mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Address saved successfully!'),
-                  backgroundColor: Colors.green,
-                ),
-              );
-
-              // Navigate to home screen
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                AppRoutes.home,
-                (route) => false,
-              );
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Failed to store address locally'),
-                  backgroundColor: Colors.orange,
+                SnackBar(
+                  content: Text('Failed to save address: ${error.message}'),
+                  backgroundColor: Colors.red,
                 ),
               );
             }
           },
+          // Right side - Success
+          (stored) async {
+            if (stored) {
+              if (mounted) {
+                // Show success message
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Address saved successfully!'),
+                    backgroundColor: Colors.green,
+                  ),
+                );
+
+                // Navigate to appropriate screen based on current mode
+                await _navigateToHomeBasedOnMode();
+              }
+            } else {
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Failed to store address locally'),
+                    backgroundColor: Colors.orange,
+                  ),
+                );
+              }
+            }
+          },
         );
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: ${e.toString()}'),
-            backgroundColor: Colors.red,
-          ),
-        );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error: ${e.toString()}'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
       } finally {
-        setState(() {
-          _isConfirming = false;
-        });
+        if (mounted) {
+          setState(() {
+            _isConfirming = false;
+          });
+        }
       }
     }
   }
 
   Future<void> _retryLocation() async {
-    setState(() {
-      _showDeliveringTo = false; // Reset delivering state
-    });
+    if (mounted) {
+      setState(() {
+        _showDeliveringTo = false; // Reset delivering state
+      });
+    }
 
     await _locationController.retryLocation();
-    setState(() {}); // Refresh UI
+    if (mounted) {
+      setState(() {}); // Refresh UI
+    }
 
     // If location is found after retry, automatically show "Delivering to" and save
     if (_locationController.isLocationFound) {
@@ -231,9 +244,11 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
     );
 
     // Check if location was updated after coming back from map
-    setState(() {});
-    if (_locationController.isLocationFound) {
-      _showDeliveringToAndSave();
+    if (mounted) {
+      setState(() {});
+      if (_locationController.isLocationFound) {
+        _showDeliveringToAndSave();
+      }
     }
   }
 
@@ -558,6 +573,34 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         ),
       ),
     );
+  }
+
+  // Navigate to appropriate home screen based on current mode
+  Future<void> _navigateToHomeBasedOnMode() async {
+    final isWorker = await CheckSharedPreference.getIsWorker();
+    final currentMode = await CheckSharedPreference.getCurrentMode();
+
+    if (isWorker == true && currentMode == 'worker') {
+      // Navigate to worker home
+      final userId = await CheckSharedPreference.getUserId();
+      if (userId != null && mounted) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          AppRoutes.workerHome,
+          (route) => false,
+          arguments: {'userId': userId},
+        );
+      }
+    } else {
+      // Navigate to user home (default)
+      if (mounted) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          AppRoutes.home,
+          (route) => false,
+        );
+      }
+    }
   }
 
   @override

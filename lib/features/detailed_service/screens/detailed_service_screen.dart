@@ -55,14 +55,12 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       categoryName: widget.categoryName,
       workerName: widget.workerName,
     );
-    
-    _reviewController = WorkerReviewController(
-      workerId: widget.workerId,
-    );
-    
+
+    _reviewController = WorkerReviewController(workerId: widget.workerId);
+
     // Initialize the user booking repository
     _userBookingRepository = UserBookingRepositoryImpl(dio: Dio());
-    
+
     // Initialize the controllers
     _controller.initialize();
     _reviewController.initialize();
@@ -98,20 +96,21 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
         initialData: _controller.currentState,
         builder: (context, snapshot) {
           final state = snapshot.data!;
-          
+
           // Reset selected service index if services list changes and current index is invalid
-          if (state.services.isNotEmpty && _selectedServiceIndex >= state.services.length) {
+          if (state.services.isNotEmpty &&
+              _selectedServiceIndex >= state.services.length) {
             _selectedServiceIndex = 0;
           }
-          
+
           return Column(
             children: [
               // Yellow Header
               _buildHeader(),
-              
+
               // Tab Bar
               _buildTabBar(),
-              
+
               // Main Content
               Expanded(
                 child: RefreshIndicator(
@@ -144,36 +143,36 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
           // Back button
           Row(
             children: [
-                 GestureDetector(
-                  onTap: () => Navigator.pop(context),
-                  child: Row(
-                    children: [
-                      Transform.rotate(
-                        angle: 3.1416/2, // 180 degrees in radians (π)
-                        child: Image.asset(
-                          'assets/icons/downArrow.png',
-                          width: 24.w,
-                          height: 24.w,
-                          color: const Color(0xFF33816C),
-                        ),
+              GestureDetector(
+                onTap: () => Navigator.pop(context),
+                child: Row(
+                  children: [
+                    Transform.rotate(
+                      angle: 3.1416 / 2, // 180 degrees in radians (π)
+                      child: Image.asset(
+                        'assets/icons/downArrow.png',
+                        width: 24.w,
+                        height: 24.w,
+                        color: const Color(0xFF33816C),
                       ),
-                      SizedBox(width: 5.w),
-                      Text(
-                        'Back',
-                        style: GoogleFonts.inter(
-                          fontSize: 16.sp,
-                          color: const Color(0xFF33816C),
-                          fontWeight: FontWeight.w500,
-                        ),
+                    ),
+                    SizedBox(width: 5.w),
+                    Text(
+                      'Back',
+                      style: GoogleFonts.inter(
+                        fontSize: 16.sp,
+                        color: const Color(0xFF33816C),
+                        fontWeight: FontWeight.w500,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
+              ),
             ],
           ),
-          
+
           SizedBox(height: 20.h),
-          
+
           // Worker Name
           Text(
             widget.workerName,
@@ -218,7 +217,10 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
             color: isSelected ? const Color(0xFFFDD835) : Colors.transparent,
             borderRadius: BorderRadius.circular(10.r),
             border: Border.all(
-              color: isSelected ? const Color(0xFFFDD835) : const Color(0xFF323232),
+              color:
+                  isSelected
+                      ? const Color(0xFFFDD835)
+                      : const Color(0xFF323232),
               width: 1,
             ),
           ),
@@ -228,7 +230,10 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
               style: GoogleFonts.inter(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w400,
-                color: isSelected ? const Color(0xFF33816C) : const Color(0xFF323232),
+                color:
+                    isSelected
+                        ? const Color(0xFF33816C)
+                        : const Color(0xFF323232),
               ),
             ),
           ),
@@ -252,16 +257,13 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
     try {
       final userId = await CheckSharedPreference.getUserId();
       if (userId == null) return false;
-      
+
       final result = await _userBookingRepository.isUserBookedThisWorker(
         userId: userId,
         workerId: widget.workerId,
       );
-      
-      return result.fold(
-        (error) => false,
-        (hasBooked) => hasBooked,
-      );
+
+      return result.fold((error) => false, (hasBooked) => hasBooked);
     } catch (e) {
       return false;
     }
@@ -273,18 +275,20 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
     setState(() {
       _isCheckingBookingStatus = true;
     });
-    
+
     final hasBooked = await _hasUserBookedWorker();
-    
+
     setState(() {
       _isCheckingBookingStatus = false;
     });
-    
+
     if (!hasBooked) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('You need to book this worker\'s service first before you can leave a review.'),
+            content: Text(
+              'You need to book this worker\'s service first before you can leave a review.',
+            ),
             backgroundColor: Colors.orange,
             action: SnackBarAction(
               label: 'Book Now',
@@ -300,7 +304,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       }
       return;
     }
-    
+
     // Get actual user ID from shared preferences
     final userId = await CheckSharedPreference.getUserId();
     if (userId == null) {
@@ -314,13 +318,13 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       }
       return;
     }
-    
+
     final success = await _reviewController.submitReview(
       userId: userId,
       starRating: rating,
       textReview: review,
     );
-    
+
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -343,9 +347,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       child: Column(
         children: [
           SizedBox(height: 40.h),
-          const CircularProgressIndicator(
-            color: Color(0xFF33816C),
-          ),
+          const CircularProgressIndicator(color: Color(0xFF33816C)),
           SizedBox(height: 16.h),
           Text(
             'Loading reviews...',
@@ -367,11 +369,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
         padding: EdgeInsets.symmetric(vertical: 40.h),
         child: Column(
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 64.sp,
-              color: Colors.red.shade400,
-            ),
+            Icon(Icons.error_outline, size: 64.sp, color: Colors.red.shade400),
             SizedBox(height: 16.h),
             Text(
               'Unable to load reviews',
@@ -455,14 +453,19 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
     return Column(
       children: [
         // Reviews List
-        ...reviewState.reviews.map((review) => ReviewCardWidget(review: review)),
-        
+        ...reviewState.reviews.map(
+          (review) => ReviewCardWidget(review: review),
+        ),
+
         // Load More Button
         if (reviewState.canLoadMore) ...[
           SizedBox(height: 16.h),
           Center(
             child: ElevatedButton(
-              onPressed: reviewState.isLoading ? null : _reviewController.loadMoreReviews,
+              onPressed:
+                  reviewState.isLoading
+                      ? null
+                      : _reviewController.loadMoreReviews,
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,
                 foregroundColor: const Color(0xFF33816C),
@@ -472,26 +475,27 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                   borderRadius: BorderRadius.circular(25.r),
                 ),
               ),
-              child: reviewState.isLoading
-                  ? SizedBox(
-                      width: 20.w,
-                      height: 20.w,
-                      child: const CircularProgressIndicator(
-                        color: Color(0xFF33816C),
-                        strokeWidth: 2,
+              child:
+                  reviewState.isLoading
+                      ? SizedBox(
+                        width: 20.w,
+                        height: 20.w,
+                        child: const CircularProgressIndicator(
+                          color: Color(0xFF33816C),
+                          strokeWidth: 2,
+                        ),
+                      )
+                      : Text(
+                        'Load More Reviews',
+                        style: GoogleFonts.inter(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
-                    )
-                  : Text(
-                      'Load More Reviews',
-                      style: GoogleFonts.inter(
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
             ),
           ),
         ],
-        
+
         // End of reviews indicator
         if (!reviewState.hasMorePages && reviewState.reviews.isNotEmpty) ...[
           SizedBox(height: 16.h),
@@ -525,10 +529,11 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
             ),
           ),
           SizedBox(height: 12.h),
-          
+
           // Description
           Text(
-            widget.description ?? 'Professional ${widget.categoryName} services with years of experience. Quality service guaranteed.',
+            widget.description ??
+                'Professional ${widget.categoryName} services with years of experience. Quality service guaranteed.',
             style: GoogleFonts.inter(
               fontSize: 14.sp,
               fontWeight: FontWeight.w400,
@@ -536,9 +541,9 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
               height: 1.5,
             ),
           ),
-          
+
           SizedBox(height: 24.h),
-          
+
           // Contact Details Section
           Text(
             'Contact Details',
@@ -549,7 +554,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
             ),
           ),
           SizedBox(height: 12.h),
-          
+
           // // Contact Information Cards
           // if (widget.contactNumber != null) ...[
           //   _buildContactCard(
@@ -562,7 +567,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
           //   ),
           //   SizedBox(height: 8.h),
           // ],
-          
+
           // if (widget.email != null) ...[
           //   _buildContactCard(
           //     icon: Icons.email,
@@ -574,7 +579,6 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
           //   ),
           //   SizedBox(height: 8.h),
           // ],
-          
           if (widget.address != null) ...[
             _buildContactCard(
               icon: Icons.location_on,
@@ -586,9 +590,8 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
             ),
             SizedBox(height: 16.h),
           ],
-          
+
           // Service Statistics (if available)
-          
           SizedBox(height: 80.h), // Extra space for better scrolling
         ],
       ),
@@ -609,10 +612,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
         decoration: BoxDecoration(
           color: Colors.grey.shade50,
           borderRadius: BorderRadius.circular(12.r),
-          border: Border.all(
-            color: Colors.grey.shade200,
-            width: 1,
-          ),
+          border: Border.all(color: Colors.grey.shade200, width: 1),
         ),
         child: Row(
           children: [
@@ -622,11 +622,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                 color: const Color(0xFF33816C).withOpacity(0.1),
                 borderRadius: BorderRadius.circular(8.r),
               ),
-              child: Icon(
-                icon,
-                color: const Color(0xFF33816C),
-                size: 20.sp,
-              ),
+              child: Icon(icon, color: const Color(0xFF33816C), size: 20.sp),
             ),
             SizedBox(width: 12.w),
             Expanded(
@@ -666,9 +662,6 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
     );
   }
 
-
-
-
   Widget _buildBookServiceContent(DetailedServiceState state) {
     if (state.isLoading) {
       return _buildLoadingState();
@@ -697,9 +690,9 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
               color: const Color(0xFF33816C),
             ),
           ),
-          
+
           SizedBox(height: 16.h),
-          
+
           // Service Categories Container
           Container(
             width: double.infinity,
@@ -714,26 +707,35 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
               children: _buildServiceCategories(state),
             ),
           ),
-          
+
           SizedBox(height: 20.h),
-          
+
           // Services List
           if (state.services.isNotEmpty) ...[
             ServiceDetailCardWidget(
               serviceItem: state.services[_selectedServiceIndex],
               onBookNow: () {
                 final selectedService = state.services[_selectedServiceIndex];
-                _showBookingDialog(selectedService.serviceInfo.serviceName, selectedService.formattedTotalPrice);
+                _showBookingDialog(
+                  selectedService.serviceInfo.serviceName,
+                  selectedService.formattedTotalPrice,
+                );
               },
               onSubServiceSelected: (subServiceIndex) {
-                _controller.updateSelectedSubService(_selectedServiceIndex, subServiceIndex);
+                _controller.updateSelectedSubService(
+                  _selectedServiceIndex,
+                  subServiceIndex,
+                );
               },
               onDetailSelected: (detailIndex) {
-                _controller.updateSelectedDetail(_selectedServiceIndex, detailIndex);
+                _controller.updateSelectedDetail(
+                  _selectedServiceIndex,
+                  detailIndex,
+                );
               },
             ),
           ],
-          
+
           SizedBox(height: 80.h), // Extra space for better scrolling
         ],
       ),
@@ -742,13 +744,14 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
 
   List<Widget> _buildServiceCategories(DetailedServiceState state) {
     // Extract unique service names for chips
-    final serviceNames = state.services.map((s) => s.serviceInfo.serviceName).take(8).toList();
-    
+    final serviceNames =
+        state.services.map((s) => s.serviceInfo.serviceName).take(8).toList();
+
     return serviceNames.asMap().entries.map((entry) {
       final index = entry.key;
       final serviceName = entry.value;
       final isSelected = _selectedServiceIndex == index;
-      
+
       return GestureDetector(
         onTap: () {
           setState(() {
@@ -776,7 +779,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       initialData: _reviewController.currentState,
       builder: (context, snapshot) {
         final reviewState = snapshot.data!;
-        
+
         return RefreshIndicator(
           onRefresh: _reviewController.refreshReviews,
           color: const Color(0xFF33816C),
@@ -791,7 +794,8 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                   children: [
                     ReviewSubmitFormWidget(
                       onSubmit: _submitReview,
-                      isSubmitting: reviewState.isSubmitting || _isCheckingBookingStatus,
+                      isSubmitting:
+                          reviewState.isSubmitting || _isCheckingBookingStatus,
                     ),
                     if (_isCheckingBookingStatus)
                       Positioned.fill(
@@ -819,9 +823,9 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                       ),
                   ],
                 ),
-                
+
                 SizedBox(height: 24.h),
-                
+
                 // Reviews Header with Stats
                 Row(
                   children: [
@@ -836,7 +840,10 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                     const Spacer(),
                     if (reviewState.stats != null) ...[
                       Container(
-                        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 12.w,
+                          vertical: 6.h,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFF33816C).withOpacity(0.1),
                           borderRadius: BorderRadius.circular(20.r),
@@ -872,9 +879,9 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                     ],
                   ],
                 ),
-                
+
                 SizedBox(height: 16.h),
-                
+
                 // Reviews Content
                 if (reviewState.isLoading && reviewState.reviews.isEmpty)
                   _buildReviewsLoadingState()
@@ -884,7 +891,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
                   _buildNoReviewsState()
                 else
                   _buildReviewsList(reviewState),
-                  
+
                 SizedBox(height: 80.h), // Extra space for better scrolling
               ],
             ),
@@ -896,22 +903,25 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
 
   void _showBookingDialog(String serviceName, String price) {
     // Get the selected service item to extract pricing information
-    final selectedService = _controller.currentState.services[_selectedServiceIndex];
-    
+    final selectedService =
+        _controller.currentState.services[_selectedServiceIndex];
+
     // Get the current detail name for more specific service identification
-    final currentDetailName = selectedService.currentDetail?.detailsName ?? serviceName;
-    
+    final currentDetailName =
+        selectedService.currentDetail?.detailsName ?? serviceName;
+
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => BookingSummaryScreen(
-          workerId: widget.workerId,
-          workerName: widget.workerName,
-          categoryName: widget.categoryName,
-          serviceName: currentDetailName,
-          serviceCharge: selectedService.basePrice,
-          additionalCharges: selectedService.overtimeCharge,
-        ),
+        builder:
+            (context) => BookingSummaryScreen(
+              workerId: widget.workerId,
+              workerName: widget.workerName,
+              categoryName: widget.categoryName,
+              serviceName: currentDetailName,
+              serviceCharge: selectedService.basePrice,
+              additionalCharges: selectedService.platformFee,
+            ),
       ),
     );
   }
@@ -921,9 +931,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const CircularProgressIndicator(
-            color: Color(0xFF33816C),
-          ),
+          const CircularProgressIndicator(color: Color(0xFF33816C)),
           SizedBox(height: 16.h),
           Text(
             'Loading service details...',
@@ -945,11 +953,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.error_outline,
-              size: 64.sp,
-              color: Colors.red.shade400,
-            ),
+            Icon(Icons.error_outline, size: 64.sp, color: Colors.red.shade400),
             SizedBox(height: 16.h),
             Text(
               'Unable to load services',
@@ -1001,11 +1005,7 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.work_off,
-              size: 64.sp,
-              color: Colors.grey.shade400,
-            ),
+            Icon(Icons.work_off, size: 64.sp, color: Colors.grey.shade400),
             SizedBox(height: 16.h),
             Text(
               'No services available',
@@ -1029,4 +1029,4 @@ class _DetailedServiceScreenState extends State<DetailedServiceScreen> {
       ),
     );
   }
-} 
+}

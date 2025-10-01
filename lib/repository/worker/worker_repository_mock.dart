@@ -10,8 +10,8 @@ import 'worker_repository.dart';
 class WorkerRepositoryMock implements WorkerRepository {
   final Duration _networkDelay;
 
-  WorkerRepositoryMock({Duration? networkDelay}) 
-      : _networkDelay = networkDelay ?? const Duration(milliseconds: 150);
+  WorkerRepositoryMock({Duration? networkDelay})
+    : _networkDelay = networkDelay ?? const Duration(milliseconds: 150);
 
   @override
   Future<Either<ErrorResponseModel, WorkerSearchResponseModel>> searchWorkers({
@@ -22,11 +22,11 @@ class WorkerRepositoryMock implements WorkerRepository {
 
     // Generate mock workers based on query
     final mockWorkers = _generateMockWorkers(request);
-    
+
     // Calculate pagination
     final totalCount = _getTotalMockCount(request);
     final totalPages = (totalCount / request.limit).ceil();
-    
+
     return Right(
       WorkerSearchResponseModel(
         success: true,
@@ -45,11 +45,8 @@ class WorkerRepositoryMock implements WorkerRepository {
   }
 
   @override
-  Future<Either<ErrorResponseModel, WorkerSearchResponseModel>> searchWorkersByParams({
-    String? query,
-    int page = 1,
-    int limit = 5,
-  }) async {
+  Future<Either<ErrorResponseModel, WorkerSearchResponseModel>>
+  searchWorkersByParams({String? query, int page = 1, int limit = 5}) async {
     final request = WorkerSearchRequestModel(
       query: query,
       page: page,
@@ -98,24 +95,21 @@ class WorkerRepositoryMock implements WorkerRepository {
       WorkerCountResponseModel(
         status: 'success',
         message: 'Worker count retrieved successfully',
-        data: WorkerCountData(
-          category: request.category,
-          count: count,
-        ),
+        data: WorkerCountData(category: request.category, count: count),
       ),
     );
   }
 
   @override
-  Future<Either<ErrorResponseModel, WorkerCountResponseModel>> getWorkerCountByCategory({
-    required String category,
-  }) async {
+  Future<Either<ErrorResponseModel, WorkerCountResponseModel>>
+  getWorkerCountByCategory({required String category}) async {
     final request = WorkerCountRequestModel(category: category);
     return await getWorkerCount(request: request);
   }
 
   @override
-  Future<Either<ErrorResponseModel, WorkerSearchResponseModel>> getWorkersByCategory({
+  Future<Either<ErrorResponseModel, WorkerSearchResponseModel>>
+  getWorkersByCategory({
     required String serviceType,
     int page = 1,
     int limit = 10,
@@ -139,11 +133,11 @@ class WorkerRepositoryMock implements WorkerRepository {
 
     // Generate mock workers based on service type
     final workers = _generateMockWorkersByCategory(serviceType, page, limit);
-    
+
     // Calculate pagination
     final totalCount = _getTotalCountForCategory(serviceType);
     final totalPages = (totalCount / limit).ceil();
-    
+
     return Right(
       WorkerSearchResponseModel(
         success: true,
@@ -269,7 +263,8 @@ class WorkerRepositoryMock implements WorkerRepository {
 
     // Always return the same mock worker data regardless of userId
     // This simulates a real scenario where any valid userId returns worker data
-    final workerData = _getMockWorkerData().first; // Return first worker from mock data
+    final workerData =
+        _getMockWorkerData().first; // Return first worker from mock data
 
     // Simulate successful retrieval
     return Right(workerData);
@@ -277,50 +272,51 @@ class WorkerRepositoryMock implements WorkerRepository {
 
   List<WorkerModel> _generateMockWorkers(WorkerSearchRequestModel request) {
     final mockData = _getMockWorkerData();
-    
+
     // Filter based on request parameters
-    var filteredData = mockData.where((worker) {
-      bool matches = true;
-      
-      if (request.query != null && request.query!.isNotEmpty) {
-        final query = request.query!.toLowerCase();
-        matches = matches && (
-          worker.shopName.toLowerCase().contains(query) ||
-          worker.shopCategory.toLowerCase().contains(query) ||
-          worker.fullName.toLowerCase().contains(query)
-        );
-      }
-      
-      return matches;
-    }).toList();
-    
+    var filteredData =
+        mockData.where((worker) {
+          bool matches = true;
+
+          if (request.query != null && request.query!.isNotEmpty) {
+            final query = request.query!.toLowerCase();
+            matches =
+                matches &&
+                (worker.shopName.toLowerCase().contains(query) ||
+                    worker.shopCategory.toLowerCase().contains(query) ||
+                    worker.fullName.toLowerCase().contains(query));
+          }
+
+          return matches;
+        }).toList();
+
     // Apply pagination
     final startIndex = (request.page - 1) * request.limit;
     final endIndex = startIndex + request.limit;
-    
+
     if (startIndex >= filteredData.length) return [];
-    
+
     return filteredData.sublist(
-      startIndex, 
-      endIndex > filteredData.length ? filteredData.length : endIndex
+      startIndex,
+      endIndex > filteredData.length ? filteredData.length : endIndex,
     );
   }
 
   int _getTotalMockCount(WorkerSearchRequestModel request) {
     final mockData = _getMockWorkerData();
-    
+
     return mockData.where((worker) {
       bool matches = true;
-      
+
       if (request.query != null && request.query!.isNotEmpty) {
         final query = request.query!.toLowerCase();
-        matches = matches && (
-          worker.shopName.toLowerCase().contains(query) ||
-          worker.shopCategory.toLowerCase().contains(query) ||
-          worker.fullName.toLowerCase().contains(query)
-        );
+        matches =
+            matches &&
+            (worker.shopName.toLowerCase().contains(query) ||
+                worker.shopCategory.toLowerCase().contains(query) ||
+                worker.fullName.toLowerCase().contains(query));
       }
-      
+
       return matches;
     }).length;
   }
@@ -338,7 +334,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Professional electrical services for home and office',
         shopAddress: '123 Main Street, Civil Lines',
         shopCategory: 'Electrician',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Rajesh Sharma',
         shopEmail: 'rajesh@sharmaelectricals.com',
@@ -359,7 +355,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Expert plumbing solutions and repairs',
         shopAddress: '456 Park Avenue, Naini',
         shopCategory: 'Plumber',
-        area: Area.naini,
+        areas: [Area.naini],
         city: City.prayagraj,
         fullName: 'Suresh Kumar',
         shopEmail: 'suresh@kumarplumbing.com',
@@ -380,7 +376,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Custom furniture and woodwork',
         shopAddress: '789 Garden Road, Mama Bhanja',
         shopCategory: 'Carpenter',
-        area: Area.mamaBhanja,
+        areas: [Area.mamaBhanja],
         city: City.prayagraj,
         fullName: 'Amit Singh',
         shopEmail: 'amit@moderncarpentry.com',
@@ -401,7 +397,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Professional beauty and grooming services',
         shopAddress: '321 Mall Road, Civil Lines',
         shopCategory: 'Beautician',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Priya Verma',
         shopEmail: 'priya@beautyexpress.com',
@@ -422,7 +418,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Interior and exterior painting solutions',
         shopAddress: '654 Colony Road, Jhunsi',
         shopCategory: 'Painter',
-        area: Area.jhunsi,
+        areas: [Area.jhunsi],
         city: City.prayagraj,
         fullName: 'Vikash Gupta',
         shopEmail: 'vikash@homepainting.com',
@@ -443,7 +439,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Quality education and academic support',
         shopAddress: '987 School Street, Naini',
         shopCategory: 'Tutor',
-        area: Area.naini,
+        areas: [Area.naini],
         city: City.prayagraj,
         fullName: 'Dr. Sandeep Mishra',
         shopEmail: 'sandeep@elitetutoring.com',
@@ -456,19 +452,23 @@ class WorkerRepositoryMock implements WorkerRepository {
     ];
   }
 
-  List<WorkerModel> _generateMockWorkersByCategory(String serviceType, int page, int limit) {
+  List<WorkerModel> _generateMockWorkersByCategory(
+    String serviceType,
+    int page,
+    int limit,
+  ) {
     final workers = <WorkerModel>[];
     final startIndex = (page - 1) * limit;
-    
+
     final mockData = _getMockDataForCategory(serviceType);
     final endIndex = (startIndex + limit).clamp(0, mockData.length);
-    
+
     for (int i = startIndex; i < endIndex; i++) {
       if (i < mockData.length) {
         workers.add(mockData[i]);
       }
     }
-    
+
     return workers;
   }
 
@@ -509,10 +509,11 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopPhoto2: 'https://example.com/plumber1_2.jpg',
         shopPhoto3: 'https://example.com/plumber1_3.jpg',
         shopName: 'Quick Fix Plumbing',
-        shopDescription: 'Professional plumbing services for residential and commercial needs',
+        shopDescription:
+            'Professional plumbing services for residential and commercial needs',
         shopAddress: '123 Civil Lines, Prayagraj',
         shopCategory: 'Plumber',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Raj Kumar',
         shopEmail: 'raj@quickfixplumbing.com',
@@ -533,7 +534,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Specialized in pipe installations and repairs',
         shopAddress: '456 Naini, Prayagraj',
         shopCategory: 'Plumber',
-        area: Area.naini,
+        areas: [Area.naini],
         city: City.prayagraj,
         fullName: 'Amit Singh',
         shopEmail: 'amit@expertpipe.com',
@@ -554,7 +555,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Complete water solution services',
         shopAddress: '789 Mama Bhanja, Prayagraj',
         shopCategory: 'Plumber',
-        area: Area.mamaBhanja,
+        areas: [Area.mamaBhanja],
         city: City.prayagraj,
         fullName: 'Suresh Yadav',
         shopEmail: 'suresh@waterworks.com',
@@ -580,7 +581,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Electrical installations and repairs',
         shopAddress: '123 Civil Lines, Prayagraj',
         shopCategory: 'Electrician',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Vikram Sharma',
         shopEmail: 'vikram@voltagemasters.com',
@@ -601,7 +602,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Complete electrical services',
         shopAddress: '456 Jhunsi, Prayagraj',
         shopCategory: 'Electrician',
-        area: Area.jhunsi,
+        areas: [Area.jhunsi],
         city: City.prayagraj,
         fullName: 'Ravi Kumar',
         shopEmail: 'ravi@powersolutions.com',
@@ -627,7 +628,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Custom furniture and woodworking',
         shopAddress: '123 Civil Lines, Prayagraj',
         shopCategory: 'Carpenter',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Ramesh Gupta',
         shopEmail: 'ramesh@woodcraft.com',
@@ -653,7 +654,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Professional painting services',
         shopAddress: '123 Naini, Prayagraj',
         shopCategory: 'Painter',
-        area: Area.naini,
+        areas: [Area.naini],
         city: City.prayagraj,
         fullName: 'Sunil Kumar',
         shopEmail: 'sunil@colormagic.com',
@@ -672,14 +673,15 @@ class WorkerRepositoryMock implements WorkerRepository {
         id: 'beautician_1',
         ownerAadharCardFront: 'https://example.com/beauty_aadhar_front_1.jpg',
         ownerAadharCardBack: 'https://example.com/beauty_aadhar_back_1.jpg',
-        shopPhoto1: 'https://tse3.mm.bing.net/th/id/OIP.QAP2ZE2pzvPtK1DLFYxbmAAAAA?pid=Api&P=0&h=220',
+        shopPhoto1:
+            'https://tse3.mm.bing.net/th/id/OIP.QAP2ZE2pzvPtK1DLFYxbmAAAAA?pid=Api&P=0&h=220',
         shopPhoto2: 'https://example.com/beautician1_2.jpg',
         shopPhoto3: 'https://example.com/beautician1_3.jpg',
         shopName: 'Glamour Studio',
         shopDescription: 'Professional beauty services',
         shopAddress: '123 Civil Lines, Prayagraj',
         shopCategory: 'Beautician',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Priya Sharma',
         shopEmail: 'priya@glamourstudio.com',
@@ -705,7 +707,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Academic tutoring services',
         shopAddress: '123 Mama Bhanja, Prayagraj',
         shopCategory: 'Tutor',
-        area: Area.mamaBhanja,
+        areas: [Area.mamaBhanja],
         city: City.prayagraj,
         fullName: 'Dr. Anjali Singh',
         shopEmail: 'anjali@knowledgehub.com',
@@ -731,7 +733,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Reliable household assistance',
         shopAddress: '123 Jhunsi, Prayagraj',
         shopCategory: 'Househelp',
-        area: Area.jhunsi,
+        areas: [Area.jhunsi],
         city: City.prayagraj,
         fullName: 'Sunita Devi',
         shopEmail: 'sunita@homecare.com',
@@ -757,7 +759,7 @@ class WorkerRepositoryMock implements WorkerRepository {
         shopDescription: 'Religious ceremony services',
         shopAddress: '123 Civil Lines, Prayagraj',
         shopCategory: 'Priest',
-        area: Area.civilLines,
+        areas: [Area.civilLines],
         city: City.prayagraj,
         fullName: 'Pandit Rajesh Mishra',
         shopEmail: 'rajesh@divineservices.com',
@@ -795,5 +797,4 @@ class WorkerRepositoryMock implements WorkerRepository {
       },
     ];
   }
-} 
-
+}

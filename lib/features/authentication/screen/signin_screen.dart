@@ -16,21 +16,21 @@ class SignInScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Get arguments from route
-    final Map<String, dynamic>? arguments = 
+    final Map<String, dynamic>? arguments =
         ModalRoute.of(context)?.settings.arguments as Map<String, dynamic>?;
     final bool workerlogin = arguments?['workerlogin'] ?? false;
-    
+
     // Debug print to check if workerlogin is received correctly
     print('🔍 SignInScreen: workerlogin = $workerlogin');
     print('🔍 SignInScreen: arguments = $arguments');
-    
+
     return SignInView(workerlogin: workerlogin);
   }
 }
 
 class SignInView extends StatefulWidget {
   final bool workerlogin;
-  
+
   const SignInView({super.key, this.workerlogin = false});
 
   @override
@@ -54,18 +54,22 @@ class _SignInViewState extends State<SignInView> {
     final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
     final screenHeight = MediaQuery.of(context).size.height;
     final availableHeight = screenHeight - keyboardHeight;
-    
+
     // Debug print to check workerlogin in SignInView
     print('🔍 SignInView: workerlogin = ${widget.workerlogin}');
-    print('🔍 SignInView: Should show "Register as worker"? ${keyboardHeight == 0 && !widget.workerlogin}');
-    
+    print(
+      '🔍 SignInView: Should show "Register as worker"? ${keyboardHeight == 0 && !widget.workerlogin}',
+    );
+
     return Scaffold(
       backgroundColor: Colors.white,
       resizeToAvoidBottomInset: false,
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is OtpSent) {
-            print('🔍 SignInScreen OtpSent: Navigating to OTP verification with workerlogin = ${widget.workerlogin}');
+            print(
+              '🔍 SignInScreen OtpSent: Navigating to OTP verification with workerlogin = ${widget.workerlogin}',
+            );
             Navigator.pushNamed(
               context,
               AppRoutes.otpVerification,
@@ -85,9 +89,12 @@ class _SignInViewState extends State<SignInView> {
             Container(
               // duration: const Duration(milliseconds: 300),
               // curve: Curves.easeInOut,
-              height: keyboardHeight > 0 
-                  ? availableHeight * 0.45  // Reduce height when keyboard is open
-                  : availableHeight * 0.45,  // Normal height when keyboard is closed
+              height:
+                  keyboardHeight > 0
+                      ? availableHeight *
+                          0.45 // Reduce height when keyboard is open
+                      : availableHeight *
+                          0.45, // Normal height when keyboard is closed
               width: double.infinity,
               child: Stack(
                 children: [
@@ -102,51 +109,32 @@ class _SignInViewState extends State<SignInView> {
                       ),
                     ),
                   ),
-                  
-            
-                  
+
                   // ProWork Logo - Top Left
                   Positioned(
                     top: 30.h,
                     left: 10.w,
-                    child: Row(
-                      children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                          decoration: BoxDecoration(
-                            color: Color(0xFF008000),
-                            borderRadius: BorderRadius.circular(8.r),
-                          ),
-                          child: Text(
-                            'Pro',
-                            style: GoogleFonts.inter(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFFFFD700),
-                            ),
-                          ),
-                        ),
-                        SizedBox(width: 4.w),
-                        Text(
-                          'Work',
-                          style: GoogleFonts.montserrat(
-                            fontSize: 15.sp,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF008000),
-                          ),
-                        ),
-                      ],
+                    child: Image.asset(
+                      'assets/images/proworkicon.png',
+                      width: 80.w,
+                      height: 40.h,
+                      fit: BoxFit.contain,
                     ),
                   ),
-                  
+
                   // Skip Button - Top Right
                   Positioned(
                     top: 30.h,
                     right: 10.w,
                     child: GestureDetector(
-                      onTap: () async => await _controller.handleSkipNavigation(context),
+                      onTap:
+                          () async =>
+                              await _controller.handleSkipNavigation(context),
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 8.h,
+                        ),
                         decoration: BoxDecoration(
                           color: Colors.white.withOpacity(0.7),
                           borderRadius: BorderRadius.circular(10.r),
@@ -165,11 +153,16 @@ class _SignInViewState extends State<SignInView> {
                 ],
               ),
             ),
-            
+
             // Bottom Section - Form
             Expanded(
               child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(14.w, 15.h, 24.w, keyboardHeight > 0 ? keyboardHeight + 20.h : 24.h),
+                padding: EdgeInsets.fromLTRB(
+                  14.w,
+                  15.h,
+                  24.w,
+                  keyboardHeight > 0 ? keyboardHeight + 20.h : 24.h,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -183,9 +176,9 @@ class _SignInViewState extends State<SignInView> {
                         color: Colors.black87,
                       ),
                     ),
-                    
+
                     SizedBox(height: 8.h),
-                    
+
                     // Subtitle
                     Text(
                       'You will receive OTP via SMS',
@@ -195,86 +188,92 @@ class _SignInViewState extends State<SignInView> {
                         fontWeight: FontWeight.w400,
                       ),
                     ),
-                    
+
                     SizedBox(height: 5.h),
-                    
-             
-                    
+
                     // Phone Input Field
-                  Container(
-                    decoration: BoxDecoration(
-                      color: Colors.grey[50],
-                      borderRadius: BorderRadius.circular(12.r),
-                      border: Border.all(
-                        color: _phoneFocusNode.hasFocus 
-                            ? Colors.grey[400]! 
-                            : Colors.grey[300]!,
-                        width: 1.w,
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey[50],
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color:
+                              _phoneFocusNode.hasFocus
+                                  ? Colors.grey[400]!
+                                  : Colors.grey[300]!,
+                          width: 1.w,
+                        ),
+                      ),
+                      child: TextField(
+                        controller: _phoneController,
+                        focusNode: _phoneFocusNode,
+                        keyboardType: TextInputType.phone,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(10),
+                        ],
+                        style: TextStyle(
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black87,
+                        ),
+                        decoration: InputDecoration(
+                          labelText: 'Phone Number',
+                          labelStyle: TextStyle(
+                            fontSize: 16.sp,
+                            color: Colors.grey[400],
+                            fontWeight: FontWeight.w100,
+                          ),
+                          floatingLabelStyle: TextStyle(
+                            fontSize: 14.sp,
+                            color: Colors.grey[400],
+                            fontWeight: FontWeight.w500,
+                          ),
+                          floatingLabelBehavior:
+                              FloatingLabelBehavior
+                                  .always, // This keeps label always at top
+                          hintText: 'Enter Phone Number',
+                          hintStyle: TextStyle(
+                            fontSize: 16.sp,
+                            color: Colors.grey[400],
+                            fontWeight: FontWeight.w400,
+                          ),
+                          prefixText:
+                              '+91 ', // Changed from prefixIcon to prefixText
+                          prefixStyle: TextStyle(
+                            fontSize: 16.sp,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black87,
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 15.w,
+                            vertical: 10.h,
+                          ),
+                        ),
+                        onChanged: (value) {
+                          setState(() {});
+                        },
                       ),
                     ),
-                    child: TextField(
-                      controller: _phoneController,
-                      focusNode: _phoneFocusNode,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                        LengthLimitingTextInputFormatter(10),
-                      ],
-                      style: TextStyle(
-                        fontSize: 15.sp,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black87,
-                      ),
-                   decoration: InputDecoration(
-                      labelText: 'Phone Number',
-                      labelStyle: TextStyle(
-                        fontSize: 16.sp,
-                        color: Colors.grey[400],
-                        fontWeight: FontWeight.w100,
-                      ),
-                      floatingLabelStyle: TextStyle(
-                        fontSize: 14.sp,
-                        color: Colors.grey[400],
-                        fontWeight: FontWeight.w500,
-                      ),
-                      floatingLabelBehavior: FloatingLabelBehavior.always, // This keeps label always at top
-                      hintText: 'Enter Phone Number',
-                      hintStyle: TextStyle(
-                        fontSize: 16.sp,
-                        color: Colors.grey[400],
-                        fontWeight: FontWeight.w400,
-                      ),
-                      prefixText: '+91 ', // Changed from prefixIcon to prefixText
-                      prefixStyle: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black87,
-                      ),
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(
-                        horizontal: 15.w,
-                        vertical: 10.h,
-                      ),
-                    ),
-                      onChanged: (value) {
-                        setState(() {});
-                      },
-                    ),
-),
-                    
+
                     SizedBox(height: 32.h),
-                    
+
                     // Send OTP Button
                     BlocBuilder<AuthBloc, AuthState>(
                       builder: (context, state) {
                         final bool isLoading = state is AuthLoading;
-                        final bool isButtonEnabled = _phoneController.text.length == 10 && !isLoading;
+                        final bool isButtonEnabled =
+                            _phoneController.text.length == 10 && !isLoading;
 
                         return Container(
                           width: double.infinity,
                           height: 45.h,
                           decoration: BoxDecoration(
-                            color: isButtonEnabled ? Colors.black87 : Colors.grey[300],
+                            color:
+                                isButtonEnabled
+                                    ? Colors.black87
+                                    : Colors.grey[300],
                             borderRadius: BorderRadius.circular(12.r),
                           ),
                           child: Material(
@@ -283,32 +282,40 @@ class _SignInViewState extends State<SignInView> {
                               onTap: isButtonEnabled ? _sendOtp : null,
                               borderRadius: BorderRadius.circular(12.r),
                               child: Center(
-                                child: isLoading
-                                    ? SizedBox(
-                                        width: 20.w,
-                                        height: 20.h,
-                                        child: const CircularProgressIndicator(
-                                          valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                                          strokeWidth: 2,
+                                child:
+                                    isLoading
+                                        ? SizedBox(
+                                          width: 20.w,
+                                          height: 20.h,
+                                          child:
+                                              const CircularProgressIndicator(
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                      Color
+                                                    >(Colors.white),
+                                                strokeWidth: 2,
+                                              ),
+                                        )
+                                        : Text(
+                                          'Send OTP',
+                                          style: GoogleFonts.inter(
+                                            fontSize: 16.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color:
+                                                isButtonEnabled
+                                                    ? Colors.white
+                                                    : Colors.grey[600],
+                                          ),
                                         ),
-                                      )
-                                    : Text(
-                                        'Send OTP',
-                                        style: GoogleFonts.inter(
-                                          fontSize: 16.sp,
-                                          fontWeight: FontWeight.w600,
-                                          color: isButtonEnabled ? Colors.white : Colors.grey[600],
-                                        ),
-                                      ),
                               ),
                             ),
                           ),
                         );
                       },
                     ),
-                    
+
                     SizedBox(height: 20.h),
-                    
+
                     // Terms and Privacy Policy
                     Center(
                       child: RichText(
@@ -347,9 +354,9 @@ class _SignInViewState extends State<SignInView> {
                         ),
                       ),
                     ),
-                    
+
                     SizedBox(height: 16.h),
-                    
+
                     // Login or Signup with horizontal lines
                     Row(
                       children: [
@@ -382,9 +389,11 @@ class _SignInViewState extends State<SignInView> {
                 ),
               ),
             ),
-            
-            // Register as worker (conditional on keyboardHeight and workerlogin)  
-            if (keyboardHeight == 0 && !widget.workerlogin) // Only show when keyboard is not open and not in worker login mode
+
+            // Register as worker (conditional on keyboardHeight and workerlogin)
+            if (keyboardHeight == 0 &&
+                !widget
+                    .workerlogin) // Only show when keyboard is not open and not in worker login mode
               Padding(
                 padding: EdgeInsets.only(bottom: 16.h), // Add bottom padding
                 child: Center(

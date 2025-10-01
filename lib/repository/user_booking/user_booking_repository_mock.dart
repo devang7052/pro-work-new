@@ -9,8 +9,8 @@ import '../../models/user_booking/add_user_booking_request.dart';
 class UserBookingRepositoryMock implements UserBookingRepository {
   final Duration _networkDelay;
 
-  UserBookingRepositoryMock({Duration? networkDelay}) 
-      : _networkDelay = networkDelay ?? const Duration(milliseconds: 1500);
+  UserBookingRepositoryMock({Duration? networkDelay})
+    : _networkDelay = networkDelay ?? const Duration(milliseconds: 1500);
 
   @override
   Future<Either<ErrorResponseModel, UserBookingResponseModel>> getUserBookings({
@@ -35,16 +35,16 @@ class UserBookingRepositoryMock implements UserBookingRepository {
 
     // Generate all mock booking data (simulating a larger dataset)
     final allBookings = _generateAllMockBookings(request.userId);
-    
+
     // Calculate pagination
     final totalCount = allBookings.length;
     final startIndex = (request.page - 1) * request.limit;
     final endIndex = (startIndex + request.limit).clamp(0, totalCount);
-    
+
     // Get the current page of bookings
     final pageBookings = allBookings.sublist(
-      startIndex.clamp(0, totalCount), 
-      endIndex
+      startIndex.clamp(0, totalCount),
+      endIndex,
     );
 
     // Create pagination metadata
@@ -66,7 +66,8 @@ class UserBookingRepositoryMock implements UserBookingRepository {
   }
 
   @override
-  Future<Either<ErrorResponseModel, UserBookingResponseModel>> getUserBookingsById({
+  Future<Either<ErrorResponseModel, UserBookingResponseModel>>
+  getUserBookingsById({
     required String userId,
     int page = 1,
     int limit = 10,
@@ -123,18 +124,21 @@ class UserBookingRepositoryMock implements UserBookingRepository {
 
     // Generate mock booking data to check against
     final allBookings = _generateAllMockBookings(userId);
-    
+
     // Check if any booking exists for this worker
-    final hasBooked = allBookings.any((booking) => 
-      booking.workerObjectId == workerId && 
-      (booking.paymentStatus == 'Completed' || booking.paymentStatus == 'No Show')
+    final hasBooked = allBookings.any(
+      (booking) =>
+          booking.workerObjectId == workerId &&
+          (booking.paymentStatus == 'Completed' ||
+              booking.paymentStatus == 'No Show'),
     );
 
     return Right(hasBooked);
   }
 
   @override
-  Future<Either<ErrorResponseModel, WorkerBookingResponseModel>> getWorkerBookings({
+  Future<Either<ErrorResponseModel, WorkerBookingResponseModel>>
+  getWorkerBookings({
     required String workerId,
     int page = 1,
     int limit = 10,
@@ -191,27 +195,47 @@ class UserBookingRepositoryMock implements UserBookingRepository {
   // Generate a larger set of mock booking data for pagination testing
   List<UserBookingData> _generateAllMockBookings(String userId) {
     final services = [
-      {'category': 'Beauty', 'service': 'Beautician', 'shopName': 'Shreya Shah'},
+      {
+        'category': 'Beauty',
+        'service': 'Beautician',
+        'shopName': 'Shreya Shah',
+      },
       {'category': 'Plumbing', 'service': 'Plumber', 'shopName': 'Rajiv Mehta'},
-      {'category': 'Religious', 'service': 'Priest', 'shopName': 'Sanjiv Shukla'},
-      {'category': 'Carpentry', 'service': 'Carpenter', 'shopName': 'Ravi Kumar'},
-      {'category': 'Electrical', 'service': 'Electrician', 'shopName': 'Suresh Patel'},
-      {'category': 'Cleaning', 'service': 'House Help', 'shopName': 'Meera Devi'},
+      {
+        'category': 'Religious',
+        'service': 'Priest',
+        'shopName': 'Sanjiv Shukla',
+      },
+      {
+        'category': 'Carpentry',
+        'service': 'Carpenter',
+        'shopName': 'Ravi Kumar',
+      },
+      {
+        'category': 'Electrical',
+        'service': 'Electrician',
+        'shopName': 'Suresh Patel',
+      },
+      {
+        'category': 'Cleaning',
+        'service': 'House Help',
+        'shopName': 'Meera Devi',
+      },
       {'category': 'Painting', 'service': 'Painter', 'shopName': 'Ajay Singh'},
       {'category': 'Education', 'service': 'Tutor', 'shopName': 'Priya Sharma'},
     ];
-    
+
     final statuses = ['Completed', 'Cancelled', 'No Show', 'Completed'];
     final List<UserBookingData> bookings = [];
-    
+
     // Generate 25 mock bookings to test pagination
     for (int i = 0; i < 25; i++) {
       final service = services[i % services.length];
       final status = statuses[i % statuses.length];
       final baseAmount = 300 + (i * 50);
-      final travelAmount = 49;
-      final totalAmount = baseAmount + travelAmount;
-      
+      final platformFees = 49;
+      final totalAmount = baseAmount + platformFees;
+
       bookings.add(
         UserBookingData(
           id: 'booking_${i + 1}',
@@ -219,30 +243,56 @@ class UserBookingRepositoryMock implements UserBookingRepository {
           bookingCategory: service['category']!,
           bookingService: service['service']!,
           shopName: service['shopName']!,
-          bookingDateTime: DateTime(2025, 6 - (i ~/ 5), 15 - i, 9 + (i % 12), 0),
+          bookingDateTime: DateTime(
+            2025,
+            6 - (i ~/ 5),
+            15 - i,
+            9 + (i % 12),
+            0,
+          ),
           serviceAmount: baseAmount.toString(),
-          travelAmount: travelAmount.toString(),
+          platformFees: platformFees.toString(),
           totalAmount: totalAmount.toString(),
           userObjectId: userId,
           workerObjectId: 'worker_${i + 1}',
         ),
       );
     }
-    
+
     // Sort by date (most recent first)
     bookings.sort((a, b) => b.bookingDateTime.compareTo(a.bookingDateTime));
-    
+
     return bookings;
   }
 
   List<WorkerBookingData> _generateAllMockWorkerBookings(String workerId) {
     final services = [
-      {'category': 'Beauty', 'service': 'Beautician', 'shopName': 'Shreya Shah'},
+      {
+        'category': 'Beauty',
+        'service': 'Beautician',
+        'shopName': 'Shreya Shah',
+      },
       {'category': 'Plumbing', 'service': 'Plumber', 'shopName': 'Rajiv Mehta'},
-      {'category': 'Religious', 'service': 'Priest', 'shopName': 'Sanjiv Shukla'},
-      {'category': 'Carpentry', 'service': 'Carpenter', 'shopName': 'Ravi Kumar'},
-      {'category': 'Electrical', 'service': 'Electrician', 'shopName': 'Suresh Patel'},
-      {'category': 'Cleaning', 'service': 'House Help', 'shopName': 'Meera Devi'},
+      {
+        'category': 'Religious',
+        'service': 'Priest',
+        'shopName': 'Sanjiv Shukla',
+      },
+      {
+        'category': 'Carpentry',
+        'service': 'Carpenter',
+        'shopName': 'Ravi Kumar',
+      },
+      {
+        'category': 'Electrical',
+        'service': 'Electrician',
+        'shopName': 'Suresh Patel',
+      },
+      {
+        'category': 'Cleaning',
+        'service': 'House Help',
+        'shopName': 'Meera Devi',
+      },
       {'category': 'Painting', 'service': 'Painter', 'shopName': 'Ajay Singh'},
       {'category': 'Education', 'service': 'Tutor', 'shopName': 'Priya Sharma'},
     ];
@@ -250,14 +300,14 @@ class UserBookingRepositoryMock implements UserBookingRepository {
     final statuses = ['Completed', 'Cancelled', 'No Show', 'Completed'];
     final userAddresses = [
       '123 MG Road, Civil Lines, Prayagraj',
-      '45 Nehru Colony, Naini, Prayagraj', 
+      '45 Nehru Colony, Naini, Prayagraj',
       '67 Gandhi Nagar, Mama Bhanja, Prayagraj',
       '89 Shivaji Park, Jhunsi, Prayagraj',
       '12 Rajendra Nagar, Civil Lines, Prayagraj',
     ];
     final userPhones = [
       '+91 9876543210',
-      '+91 8765432109', 
+      '+91 8765432109',
       '+91 7654321098',
       '+91 6543210987',
       '+91 5432109876',
@@ -270,8 +320,8 @@ class UserBookingRepositoryMock implements UserBookingRepository {
       final service = services[i % services.length];
       final status = statuses[i % statuses.length];
       final baseAmount = 300 + (i * 50);
-      final travelAmount = 49;
-      final totalAmount = baseAmount + travelAmount;
+      final platformFees = 49;
+      final totalAmount = baseAmount + platformFees;
 
       // Create a mix of past and upcoming bookings
       DateTime bookingDateTime;
@@ -295,7 +345,7 @@ class UserBookingRepositoryMock implements UserBookingRepository {
           shopName: service['shopName']!,
           bookingDateTime: bookingDateTime,
           serviceAmount: baseAmount.toString(),
-          travelAmount: travelAmount.toString(),
+          platformFees: platformFees.toString(),
           totalAmount: totalAmount.toString(),
           userObjectId: 'user_${i + 1}',
           workerObjectId: workerId,
@@ -331,4 +381,4 @@ class UserBookingRepositoryMock implements UserBookingRepository {
       },
     ];
   }
-} 
+}

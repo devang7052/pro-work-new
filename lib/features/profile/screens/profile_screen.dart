@@ -8,8 +8,8 @@ import '../widget/component/profile_option_tile.dart';
 import '../widget/component/profile_logout_button.dart';
 import '../../../utils/checksharedprefrence.dart';
 import '../../../utils/responsive_helper.dart';
+import '../../../utils/routes/app_routes.dart';
 import '../../worker_register/screen/worker_registration_screen.dart';
-import '../../worker_register/screen/worker_service_screen.dart';
 import '../../worker_register/screen/worker_information_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -22,12 +22,14 @@ class ProfileScreen extends StatefulWidget {
 class _ProfileScreenState extends State<ProfileScreen> {
   late ProfileController _controller;
   bool? _isWorker;
+  String _currentMode = 'user'; // Track current mode
+  bool _hasWorkerData = false; // Track if user has worker registration data
 
   @override
   void initState() {
     super.initState();
     _controller = ProfileController();
-    _loadIsWorker();
+    _loadUserStatus();
   }
 
   @override
@@ -75,11 +77,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Future<void> _loadIsWorker() async {
-    final value = await CheckSharedPreference.getIsWorker();
+  Future<void> _loadUserStatus() async {
+    final isWorkerValue = await CheckSharedPreference.getIsWorker();
+    final currentMode = await CheckSharedPreference.getCurrentMode();
+
+    // Check if worker data exists for this user
+    bool hasWorkerData = false;
+    if (isWorkerValue == true) {
+      final userId = await CheckSharedPreference.getUserId();
+      if (userId != null) {
+        final workerData = await CheckSharedPreference.getWorkerData(userId);
+        hasWorkerData =
+            workerData['workerId'] != null &&
+            workerData['workerId']!.isNotEmpty;
+      }
+    }
+
     if (mounted) {
       setState(() {
-        _isWorker = value ?? false;
+        _isWorker = isWorkerValue ?? false;
+        _currentMode = currentMode;
+        _hasWorkerData = hasWorkerData;
       });
     }
   }
@@ -136,7 +154,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       child: Column(
         children: [
-          if ((_isWorker ?? false) == false) ...[
+          // Show mode switch for workers only
+          if ((_isWorker ?? false) == true) ...[
+            _buildModeSwitch(),
+            SizedBox(
+              height: ResponsiveHelper.getResponsiveSpacing(
+                context,
+                phoneSpacing: 20,
+                mediumTabletSpacing: 22,
+                largeTabletSpacing: 24,
+              ),
+            ),
+          ],
+
+          if (_currentMode == 'user') ...[
             // Previous Bookings
             ProfileOptionTile(
               icon: Icons.calendar_today_outlined,
@@ -166,21 +197,47 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 largeTabletSpacing: 20,
               ),
             ),
-            // Worker Registration
-            ProfileOptionTile(
-              icon: Icons.person_add_alt_1_outlined,
-              title: 'Register as Worker',
-              onTap: () => _navigateToWorkerRegistration(context),
-            ),
-            SizedBox(
-              height: ResponsiveHelper.getResponsiveSpacing(
-                context,
-                phoneSpacing: 16,
-                mediumTabletSpacing: 18,
-                largeTabletSpacing: 20,
+            // Worker Registration - Only show if user is not already registered as worker
+            if (!_hasWorkerData) ...[
+              ProfileOptionTile(
+                icon: Icons.person_add_alt_1_outlined,
+                title: 'Register as Worker',
+                onTap: () => _navigateToWorkerRegistration(context),
               ),
-            ),
-          ] else ...[
+              SizedBox(
+                height: ResponsiveHelper.getResponsiveSpacing(
+                  context,
+                  phoneSpacing: 16,
+                  mediumTabletSpacing: 18,
+                  largeTabletSpacing: 20,
+                ),
+              ),
+            ],
+            // Switch to Worker Mode option (only for users who are workers)
+            if ((_isWorker ?? false) == true) ...[
+              SizedBox(
+                height: ResponsiveHelper.getResponsiveSpacing(
+                  context,
+                  phoneSpacing: 16,
+                  mediumTabletSpacing: 18,
+                  largeTabletSpacing: 20,
+                ),
+              ),
+              ProfileOptionTile(
+                icon: Icons.work_outline,
+                title: 'Switch to Worker Mode',
+                onTap: () => _switchToWorkerMode(),
+              ),
+              SizedBox(
+                height: ResponsiveHelper.getResponsiveSpacing(
+                  context,
+                  phoneSpacing: 16,
+                  mediumTabletSpacing: 18,
+                  largeTabletSpacing: 20,
+                ),
+              ),
+            ],
+          ] else if (_currentMode == 'worker') ...[
             // Edit services (worker only)
             SizedBox(
               height: ResponsiveHelper.getResponsiveSpacing(
@@ -216,31 +273,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  Future<void> _navigateToEditServices() async {
-    final userId = await CheckSharedPreference.getUserId() ?? '';
-    final workerData = await CheckSharedPreference.getWorkerData(userId);
-    final workerId = workerData['workerId'] ?? '';
-    final shopName = workerData['shopName'] ?? '';
-
-    final registrationData = {
-      'isEditMode': true,
-      'workerId': workerId,
-      'userId': userId,
-      'shopName': shopName,
-      'userObjectId': userId,
-    };
-
-    if (!mounted) return;
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder:
-            (context) =>
-                WorkerServiceScreen(registrationData: registrationData),
-      ),
-    );
-  }
-
   Future<void> _navigateToEditRegistration() async {
     if (!mounted) return;
     Navigator.push(
@@ -256,5 +288,141 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context,
       MaterialPageRoute(builder: (context) => const WorkerInformationScreen()),
     );
+  }
+
+  // Build mode switch widget
+  Widget _buildModeSwitch() {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: ResponsiveHelper.getResponsiveSpacing(
+          context,
+          phoneSpacing: 20,
+          mediumTabletSpacing: 22,
+          largeTabletSpacing: 24,
+        ),
+        vertical: ResponsiveHelper.getResponsiveSpacing(
+          context,
+          phoneSpacing: 16,
+          mediumTabletSpacing: 18,
+          largeTabletSpacing: 20,
+        ),
+      ),
+      decoration: BoxDecoration(
+        color: const Color(0xFF33816C).withOpacity(0.1),
+        borderRadius: BorderRadius.circular(
+          ResponsiveHelper.getResponsiveBorderRadius(
+            context,
+            phoneRadius: 12,
+            mediumTabletRadius: 14,
+            largeTabletRadius: 16,
+          ),
+        ),
+        border: Border.all(
+          color: const Color(0xFF33816C).withOpacity(0.3),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            _currentMode == 'worker' ? Icons.work : Icons.person,
+            color: const Color(0xFF33816C),
+            size: ResponsiveHelper.getResponsiveImageSize(
+              context,
+              phoneSize: 24,
+              mediumTabletSize: 26,
+              largeTabletSize: 28,
+            ),
+          ),
+          SizedBox(
+            width: ResponsiveHelper.getResponsiveSpacing(
+              context,
+              phoneSpacing: 12,
+              mediumTabletSpacing: 14,
+              largeTabletSpacing: 16,
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _currentMode == 'worker' ? 'Worker Mode' : 'User Mode',
+                  style: GoogleFonts.inter(
+                    fontSize: ResponsiveHelper.getResponsiveFontSize(
+                      context,
+                      phoneSize: 16,
+                      mediumTabletSize: 17,
+                      largeTabletSize: 18,
+                    ),
+                    fontWeight: FontWeight.w600,
+                    color: const Color(0xFF33816C),
+                  ),
+                ),
+                SizedBox(height: 2),
+                Text(
+                  _currentMode == 'worker'
+                      ? 'Switch to use app as customer'
+                      : 'Switch to manage your worker profile',
+                  style: GoogleFonts.inter(
+                    fontSize: ResponsiveHelper.getResponsiveFontSize(
+                      context,
+                      phoneSize: 12,
+                      mediumTabletSize: 13,
+                      largeTabletSize: 14,
+                    ),
+                    color: Colors.grey[600],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Switch(
+            value: _currentMode == 'worker',
+            onChanged: (value) {
+              if (value) {
+                _switchToWorkerMode();
+              } else {
+                _switchToUserMode();
+              }
+            },
+            activeColor: const Color(0xFF33816C),
+            activeTrackColor: const Color(0xFF33816C).withOpacity(0.3),
+            inactiveThumbColor: Colors.grey[400],
+            inactiveTrackColor: Colors.grey[300],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // Switch to worker mode
+  Future<void> _switchToWorkerMode() async {
+    await CheckSharedPreference.setCurrentMode('worker');
+    if (mounted) {
+      // Navigate to worker home screen
+      final userId = await CheckSharedPreference.getUserId();
+      if (userId != null) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          AppRoutes.workerHome,
+          (route) => false,
+          arguments: {'userId': userId},
+        );
+      }
+    }
+  }
+
+  // Switch to user mode
+  Future<void> _switchToUserMode() async {
+    await CheckSharedPreference.setCurrentMode('user');
+    if (mounted) {
+      // Navigate to user home screen
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.home,
+        (route) => false,
+      );
+    }
   }
 }

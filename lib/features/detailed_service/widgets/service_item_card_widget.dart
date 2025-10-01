@@ -56,9 +56,9 @@ class ServiceItemCardWidget extends StatelessWidget {
                       ),
                     ),
                   ),
-                  
+
                   SizedBox(width: 12.w),
-                  
+
                   // Service Name
                   Expanded(
                     child: Column(
@@ -86,10 +86,13 @@ class ServiceItemCardWidget extends StatelessWidget {
                       ],
                     ),
                   ),
-                  
+
                   // Total Price Badge
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 8.w,
+                      vertical: 4.h,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFF33816C),
                       borderRadius: BorderRadius.circular(6.r),
@@ -105,9 +108,9 @@ class ServiceItemCardWidget extends StatelessWidget {
                   ),
                 ],
               ),
-              
+
               SizedBox(height: 12.h),
-              
+
               // Pricing Details
               Container(
                 padding: EdgeInsets.all(12.w),
@@ -144,9 +147,9 @@ class ServiceItemCardWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                    
+
                     SizedBox(height: 8.h),
-                    
+
                     Row(
                       children: [
                         Icon(
@@ -156,7 +159,7 @@ class ServiceItemCardWidget extends StatelessWidget {
                         ),
                         SizedBox(width: 4.w),
                         Text(
-                          'Overtime Charge:',
+                          'Platform Fee:',
                           style: GoogleFonts.inter(
                             fontSize: 12.sp,
                             fontWeight: FontWeight.w500,
@@ -165,7 +168,7 @@ class ServiceItemCardWidget extends StatelessWidget {
                         ),
                         const Spacer(),
                         Text(
-                          '₹${serviceItem.overtimeCharge.toStringAsFixed(0)}',
+                          '₹${serviceItem.platformFee.toStringAsFixed(0)}',
                           style: GoogleFonts.inter(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
@@ -174,16 +177,13 @@ class ServiceItemCardWidget extends StatelessWidget {
                         ),
                       ],
                     ),
-                    
+
                     SizedBox(height: 8.h),
-                    
-                    Divider(
-                      color: Colors.grey.shade300,
-                      thickness: 1,
-                    ),
-                    
+
+                    Divider(color: Colors.grey.shade300, thickness: 1),
+
                     SizedBox(height: 8.h),
-                    
+
                     Row(
                       children: [
                         Icon(
@@ -220,4 +220,4 @@ class ServiceItemCardWidget extends StatelessWidget {
       ),
     );
   }
-} 
+}

@@ -190,45 +190,154 @@ class CategoryHelper {
       'displayName': 'Beautician',
       'services': [
         {
-          'serviceName': 'Beauty Services',
+          'serviceName': 'Facial',
           'subServices': [
             {
-              'service': 'Beauty Services',
+              'service': 'Bridal Facial',
               'details': [
                 {
-                  'detailsName': 'Haircut',
-                  'detailsImage1': 'assets/images/services/haircut.png',
-                  'detailsImage2': 'assets/images/beautician.jpg',
+                  'detailsName': 'Gold Facial',
+                  'detailsImage1': 'assets/images/services/gold_facial.png',
+                  'detailsImage2': 'assets/images/beautician/facial1.jpg',
                   'detailsDescription':
-                      'A good haircut enhances a persons features, complementing their face shape and personality. For girls, it can add style, volume, and elegance, while for boys, it creates a sharp, confident look.',
+                      'Luxurious gold facial for radiant, glowing skin, ideal for brides seeking a luminous look on their special day.',
                 },
                 {
-                  'detailsName': 'Facial',
-                  'detailsImage1': 'assets/images/services/facial.png',
-                  'detailsImage2': 'assets/images/beautician.jpg',
+                  'detailsName': 'Diamond Facial',
+                  'detailsImage1': 'assets/images/services/diamond_facial.png',
+                  'detailsImage2': 'assets/images/beautician/facial2.jpg',
                   'detailsDescription':
-                      'A good facial enhances natural beauty, promoting clear, glowing skin. For girls, it creates a youthful, radiant appearance, while for boys, it helps maintain healthy, refreshed skin with a smooth finish.',
+                      'Premium diamond facial that rejuvenates and brightens the skin, providing a luxurious experience for brides.',
+                },
+              ],
+            },
+            {
+              'service': 'Normal Facial',
+              'details': [
+                {
+                  'detailsName': 'Normal Facial',
+                  'detailsImage1': 'assets/images/services/normal_facial.png',
+                  'detailsImage2': 'assets/images/beautician/facial3.jpg',
+                  'detailsDescription':
+                      'A basic cleansing and rejuvenating facial to maintain healthy skin, improve texture, and restore natural radiance. Ideal for regular skincare maintenance.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Makeup',
+          'subServices': [
+            {
+              'service': 'Bridal Makeup',
+              'details': [
+                {
+                  'detailsName': 'HD Bridal',
+                  'detailsImage1': 'assets/images/services/hd_bridal.png',
+                  'detailsImage2': 'assets/images/beautician/makeup1.png',
+                  'detailsDescription':
+                      'High-definition bridal makeup for a flawless and camera-ready look that lasts all day and night.',
                 },
                 {
-                  'detailsName': 'Waxing',
-                  'detailsImage1': 'assets/images/services/waxing.png',
-                  'detailsImage2': 'assets/images/beautician.jpg',
+                  'detailsName': 'Airbrush Bridal',
+                  'detailsImage1': 'assets/images/services/airbrush_bridal.png',
+                  'detailsImage2': 'assets/images/beautician/makeup2.png',
                   'detailsDescription':
-                      'Waxing removes hair from the root, providing smoother skin, longer-lasting results, and less regrowth, while exfoliating dead skin cells.',
+                      'Lightweight, long-lasting airbrush makeup perfect for brides seeking a smooth and natural finish.',
+                },
+              ],
+            },
+            {
+              'service': 'Party Makeup',
+              'details': [
+                {
+                  'detailsName': 'Light Party',
+                  'detailsImage1': 'assets/images/services/light_party.png',
+                  'detailsImage2': 'assets/images/beautician/makeup3.png',
+                  'detailsDescription':
+                      'Subtle and elegant makeup for casual parties or daytime events, enhancing your natural features.',
                 },
                 {
-                  'detailsName': 'Face Makeup',
-                  'detailsImage1': 'assets/images/services/makeup.png',
-                  'detailsImage2': 'assets/images/beautician.jpg',
+                  'detailsName': 'Heavy Party',
+                  'detailsImage1': 'assets/images/services/heavy_party.png',
+                  'detailsImage2': 'assets/images/beautician/makeup4.jpg',
                   'detailsDescription':
-                      'Good makeup enhances natural features, boosts confidence, and creates a polished look. It helps even out skin tone, hides imperfections, and allows self-expression, making you feel more put-together and radiant.',
+                      'Bold and glamorous makeup suitable for weddings, evening events, or festive occasions.',
                 },
+              ],
+            },
+            {
+              'service': 'Normal Makeup',
+              'details': [
                 {
-                  'detailsName': 'Manicure and Pedicure',
-                  'detailsImage1': 'assets/images/services/manicure.png',
-                  'detailsImage2': 'assets/images/beautician.jpg',
+                  'detailsName': 'Normal Makeup',
+                  'detailsImage1': 'assets/images/services/normal_makeup.png',
+                  'detailsImage2': 'assets/images/beautician/makeup5.png',
                   'detailsDescription':
-                      'Manicure and pedicure are beauty treatments for hands and feet, involving nail care, skin exfoliation, and moisturizing, promoting relaxation, hygiene, and a polished appearance.',
+                      'Everyday makeup look focused on enhancing natural features using lightweight products. Perfect for work, casual outings, or day-to-day wear.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Waxing',
+          'subServices': [
+            {
+              'service': 'Full Body Waxing',
+              'details': [
+                {
+                  'detailsName': 'Full Body Waxing',
+                  'detailsImage1': 'assets/images/services/full_waxing.png',
+                  'detailsImage2': 'assets/images/beautician/waxing1.png',
+                  'detailsDescription':
+                      'Complete hair removal from head to toe (hands, legs and underarms only), ensuring smooth and soft skin for an extended period.',
+                },
+              ],
+            },
+            {
+              'service': 'Half Body Waxing',
+              'details': [
+                {
+                  'detailsName': 'Half Body Waxing',
+                  'detailsImage1': 'assets/images/services/half_waxing.png',
+                  'detailsImage2': 'assets/images/beautician/waxing2.png',
+                  'detailsDescription':
+                      'Hair removal from either the upper half (Hands and underarms only) or lower half (legs only) of the body, providing a quick and effective solution for smooth skin.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Manicure',
+          'subServices': [
+            {
+              'service': 'Basic Manicure',
+              'details': [
+                {
+                  'detailsName': 'Basic Manicure',
+                  'detailsImage1': 'assets/images/services/basic_manicure.png',
+                  'detailsImage2': 'assets/images/beautician/manicure.jpg',
+                  'detailsDescription':
+                      'A simple manicure that includes nail shaping, cuticle care, and a basic polish application for a neat and tidy appearance.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Pedicure',
+          'subServices': [
+            {
+              'service': 'Basic Pedicure',
+              'details': [
+                {
+                  'detailsName': 'Basic Pedicure',
+                  'detailsImage1': 'assets/images/services/basic_pedicure.png',
+                  'detailsImage2': 'assets/images/beautician/pedicure.jpg',
+                  'detailsDescription':
+                      'A simple pedicure that includes nail shaping, cuticle care, and a basic polish application for clean and well-groomed feet.',
                 },
               ],
             },
@@ -240,45 +349,81 @@ class CategoryHelper {
       'displayName': 'Carpenter',
       'services': [
         {
-          'serviceName': 'Furniture Services',
+          'serviceName': 'Furniture Repairs',
           'subServices': [
             {
-              'service': 'Furniture Services',
+              'service': 'Door & Window Repairs',
               'details': [
                 {
-                  'detailsName': 'Sofa',
-                  'detailsImage1': 'assets/images/services/sofa.png',
-                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsName': 'Door/Window Alignment & Lock Repair',
+                  'detailsImage1': 'assets/images/services/door_alignment.png',
+                  'detailsImage2': 'assets/images/carpenter/doors.jpg',
                   'detailsDescription':
-                      'Homemade sofas offer personalized design, cost-effectiveness, and unique comfort. They allow customization in size, fabric, and style, creating a cozy, tailored addition to any home.',
+                      'Adjusting door hinges, locks, handles, or fixing jammed windows. Suitable for minor fixes. Labor charge per fitting or per day depending on number of jobs.',
                 },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Custom Furniture Making',
+          'subServices': [
+            {
+              'service': 'Wardrobe / Bed / Table Making',
+              'details': [
                 {
-                  'detailsName': 'Doors',
-                  'detailsImage1': 'assets/images/services/doors.png',
-                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsName': 'Custom Wardrobe/Bed/Cabinet Work',
+                  'detailsImage1': 'assets/images/services/custom_wardrobe.png',
+                  'detailsImage2': 'assets/images/carpenter/wardrobe.png',
                   'detailsDescription':
-                      'Homemade doors offer custom design, durability, and cost savings. They provide a unique, personalized touch to your home, allowing flexibility in materials, style, and size.',
+                      'Furniture crafted as per client\'s design and dimensions. Cost calculated per sq. ft. — ₹900–₹1500 for wardrobes, ₹800–₹1400 for beds and tables. Material can be client-supplied or procured by the carpenter.',
                 },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Installation & Fittings',
+          'subServices': [
+            {
+              'service': 'Door/Window Installation',
+              'details': [
                 {
-                  'detailsName': 'Windows',
-                  'detailsImage1': 'assets/images/services/window.png',
-                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsName': 'New Door/Window Fitting',
+                  'detailsImage1':
+                      'assets/images/services/door_installation.png',
+                  'detailsImage2': 'assets/images/carpenter/doors.jpg',
                   'detailsDescription':
-                      'Homemade windows provide better insulation, energy efficiency, and customization. They offer unique designs, ensuring improved natural light, ventilation, and a personalized aesthetic for your home',
+                      'Installation of wooden doors or windows with hinges, stoppers, and handles. Charged per unit or as part of a day-based package for multiple fittings.',
                 },
+              ],
+            },
+            {
+              'service': 'Shelf/Furniture Fittings',
+              'details': [
                 {
-                  'detailsName': 'Wardrobes',
-                  'detailsImage1': 'assets/images/services/wardrobe.png',
-                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsName': 'Wall Shelf & Wooden Fittings',
+                  'detailsImage1': 'assets/images/services/shelf_fitting.png',
+                  'detailsImage2': 'assets/images/carpenter/wardrobe.png',
                   'detailsDescription':
-                      'Homemade wardrobes offer custom storage solutions, maximizing space and organization. They allow personalized designs, fit perfectly in any room, and are often more affordable and durable than store-bought options.',
+                      'Mounting shelves, wall hooks, curtain rods, etc. Pricing typically ranges ₹100–₹500 per fitting, or bundled into day labor charges for bulk jobs.',
                 },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Day-Based Carpenter',
+          'subServices': [
+            {
+              'service': 'Hire for a Day',
+              'details': [
                 {
-                  'detailsName': 'Table and Chairs',
-                  'detailsImage1': 'assets/images/services/chair.png',
-                  'detailsImage2': 'assets/images/carpenter.jpg',
+                  'detailsName': 'Skilled Carpenter (8 Hours)',
+                  'detailsImage1': 'assets/images/services/carpenter_day.png',
+                  'detailsImage2': 'assets/images/carpenter/sofa.png',
                   'detailsDescription':
-                      'Homemade dining tables offer personalized design, ensuring a perfect fit for your space. They are cost-effective, customizable in size and material, and provide a unique, durable, and stylish addition to your home.',
+                      'Skilled carpenter available for general tasks like repair, fittings, assembly, or measurements. Day labor rate ranges ₹600 – ₹1200 depending on skill and job type. Tools typically brought by the carpenter.',
                 },
               ],
             },
@@ -290,80 +435,277 @@ class CategoryHelper {
       'displayName': 'Electrician',
       'services': [
         {
-          'serviceName': 'Electrical Services',
+          'serviceName': 'AC Services',
           'subServices': [
             {
-              'service': 'Electrical Services',
+              'service': 'AC Installation',
               'details': [
                 {
-                  'detailsName': 'AC Repairing/Installation',
-                  'detailsImage1': 'assets/images/services/ac.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Window AC',
+                  'detailsImage1': 'assets/images/services/window_ac.png',
+                  'detailsImage2': 'assets/images/electrician/ac_window.png',
                   'detailsDescription':
-                      'AC repairing involves diagnosing and fixing issues such as low cooling, leaks, or electrical problems. It ensures efficient performance, improves energy efficiency, and extends the lifespan of the unit',
+                      'Installation of a window AC unit, including securing the unit in the window frame, sealing gaps, and connecting power safely.',
                 },
                 {
-                  'detailsName': 'Fans Repairing/Installation',
-                  'detailsImage1': 'assets/images/services/fan.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Split AC',
+                  'detailsImage1': 'assets/images/services/split_ac.png',
+                  'detailsImage2': 'assets/images/electrician/ac_split.png',
                   'detailsDescription':
-                      'Fans repairing involves diagnosing and fixing issues like motor failure, wiring problems, or blade damage. Technicians clean, lubricate, and replace parts to restore functionality.',
+                      'Professional installation of indoor and outdoor split AC units, ensuring proper mounting, refrigerant line connection, and power setup.',
+                },
+              ],
+            },
+            {
+              'service': 'AC Maintenance',
+              'details': [
+                {
+                  'detailsName': 'General Service (Cleaning, Filters)',
+                  'detailsImage1': 'assets/images/services/ac_service.png',
+                  'detailsImage2': 'assets/images/electrician/ac_service.png',
+                  'detailsDescription':
+                      'Routine cleaning of filters, condenser coils, and blower to maintain optimal airflow and prevent dust buildup.',
                 },
                 {
-                  'detailsName': 'Switch Board Repairing/Installation',
-                  'detailsImage1': 'assets/images/services/switch_board.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Cooling Efficiency Check',
+                  'detailsImage1': 'assets/images/services/ac_cooling.png',
+                  'detailsImage2': 'assets/images/electrician/ac_cooling.png',
                   'detailsDescription':
-                      'Switchboard installation involves setting up electrical panels that distribute power to various circuits in a building. Technicians wire, secure, and test the system to ensure safe and efficient operation.',
+                      'Performance evaluation to ensure the AC is cooling effectively and efficiently, identifying potential issues affecting performance.',
                 },
                 {
-                  'detailsName': 'House Wiring',
-                  'detailsImage1': 'assets/images/services/house_wire.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Electrical Component Check',
+                  'detailsImage1': 'assets/images/services/ac_component.png',
+                  'detailsImage2': 'assets/images/electrician/ac_component.png',
                   'detailsDescription':
-                      'Calling a professional for house wiring ensures safety, compliance with regulations, and expert troubleshooting. Professionals deliver quality work, preventing electrical hazards, reducing risks, and ensuring long-term reliability of your electrical system.',
+                      'Inspection of electrical parts like capacitors, contactors, and wiring to ensure safety and prevent malfunction.',
                 },
                 {
-                  'detailsName': 'Washing Machine Repairing',
-                  'detailsImage1': 'assets/images/services/washing_machine.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'AC Gas Filling',
+                  'detailsImage1': 'assets/images/services/ac_gas.png',
+                  'detailsImage2': 'assets/images/electrician/ac_gas.png',
                   'detailsDescription':
-                      'Washing machine repairing involves diagnosing and fixing issues like motor failure, drain problems, or malfunctioning controls. Technicians clean, replace faulty parts, and ensure the appliance runs efficiently and safely.',
+                      'Recharging the refrigerant gas to restore cooling performance and compensate for any leakage or depletion.',
+                },
+              ],
+            },
+            {
+              'service': 'AC Repair',
+              'details': [
+                {
+                  'detailsName': 'Compressor Repair/Replacement',
+                  'detailsImage1': 'assets/images/services/ac_compressor.png',
+                  'detailsImage2':
+                      'assets/images/electrician/ac_compressor.png',
+                  'detailsDescription':
+                      'Diagnosing and repairing or replacing faulty AC compressors to restore cooling function and system reliability.',
                 },
                 {
-                  'detailsName': 'Cooler Repairing',
-                  'detailsImage1': 'assets/images/services/cooler.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Fan Repair',
+                  'detailsImage1': 'assets/images/services/ac_fan.png',
+                  'detailsImage2': 'assets/images/electrician/ac_fan.png',
                   'detailsDescription':
-                      'Cooler repairing involves diagnosing and fixing issues like low cooling, water leaks, or motor problems. Technicians clean, replace parts, and ensure the cooler operates efficiently, providing effective cooling.',
+                      'Repair or replacement of malfunctioning AC fan motors or blades to ensure proper air circulation and unit performance.',
                 },
                 {
-                  'detailsName': 'Table Fan Repairing',
-                  'detailsImage1': 'assets/images/services/table_fan.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Leak Repair',
+                  'detailsImage1': 'assets/images/services/ac_leak.png',
+                  'detailsImage2': 'assets/images/electrician/ac_leak.png',
                   'detailsDescription':
-                      'Table fan repairing involves diagnosing and fixing issues like motor failure, blade imbalance, or electrical problems. Technicians clean, lubricate, and replace parts to restore functionality and ensure safe operation.',
+                      'Detection and sealing of refrigerant leaks in coils or pipelines to prevent cooling loss and maintain efficiency.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Washing Machine Services',
+          'subServices': [
+            {
+              'service': 'Washing Machine Installation',
+              'details': [
+                {
+                  'detailsName': 'Front Load Washing Machine',
+                  'detailsImage1': 'assets/images/services/front_load_wm.png',
+                  'detailsImage2': 'assets/images/electrician/wm_front.jpg',
+                  'detailsDescription':
+                      'Installation of front load washing machines with proper alignment, water inlet connection, drainage setup, and safety checks.',
                 },
                 {
-                  'detailsName': 'Inverter Repairing',
-                  'detailsImage1': 'assets/images/services/invertor.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Top Load Washing Machine',
+                  'detailsImage1': 'assets/images/services/top_load_wm.png',
+                  'detailsImage2': 'assets/images/electrician/wm_top.png',
                   'detailsDescription':
-                      'Inverter repairing involves diagnosing and fixing issues like battery failure, circuit problems, or inverter faults. Technicians clean, replace components, and ensure the system operates efficiently, providing reliable backup power.',
+                      'Top load washing machine installation including hose connections, levelling, and checking power and drainage systems.',
+                },
+              ],
+            },
+            {
+              'service': 'Washing Machine Maintenance',
+              'details': [
+                {
+                  'detailsName': 'Cleaning & Descaling',
+                  'detailsImage1': 'assets/images/services/wm_cleaning.png',
+                  'detailsImage2': 'assets/images/electrician/wm_cleaning.png',
+                  'detailsDescription':
+                      'Internal cleaning of drum, gasket, and dispenser areas along with descaling to remove lime and detergent buildup.',
+                },
+              ],
+            },
+            {
+              'service': 'Washing Machine Repair',
+              'details': [
+                {
+                  'detailsName': 'Drum Repair',
+                  'detailsImage1': 'assets/images/services/wm_drum.png',
+                  'detailsImage2': 'assets/images/electrician/wm_drum.png',
+                  'detailsDescription':
+                      'Fixing issues related to noisy, unbalanced, or non-rotating drums caused by wear and tear or faulty components.',
                 },
                 {
-                  'detailsName': 'Fridge Repairing',
-                  'detailsImage1': 'assets/images/services/fridge.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Motor Repair',
+                  'detailsImage1': 'assets/images/services/wm_motor.png',
+                  'detailsImage2': 'assets/images/electrician/wm_motor.png',
                   'detailsDescription':
-                      'Fridge repairing involves diagnosing and fixing issues like cooling problems, leaks, or electrical faults. Technicians clean, replace parts, and ensure the refrigerator operates efficiently, preserving food quality.',
+                      'Diagnosis and repair of motor-related problems, including burnt-out motors, belt issues, or reduced spinning power.',
                 },
                 {
-                  'detailsName': 'TV Repairing/Installation',
-                  'detailsImage1': 'assets/images/services/tv.png',
-                  'detailsImage2': 'assets/images/electrician.jpg',
+                  'detailsName': 'Water Leakage Issue',
+                  'detailsImage1': 'assets/images/services/wm_leak.png',
+                  'detailsImage2': 'assets/images/electrician/wm_leak.png',
                   'detailsDescription':
-                      'TV repairing involves diagnosing and fixing issues like screen damage, sound problems, or connectivity issues. Technicians clean, replace parts, and ensure the TV operates efficiently, restoring viewing quality.',
+                      'Identifying and fixing leaks from hoses, drum seals, or internal pipes to prevent water damage and restore function.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Fridge Services',
+          'subServices': [
+            {
+              'service': 'Fridge Repair',
+              'details': [
+                {
+                  'detailsName': 'Cooling Issue Repair',
+                  'detailsImage1': 'assets/images/services/fridge_cooling.png',
+                  'detailsImage2':
+                      'assets/images/electrician/fridge_cooling.png',
+                  'detailsDescription':
+                      'Diagnosis and repair of poor or uneven cooling problems due to faulty compressors, fans, or thermostats.',
+                },
+                {
+                  'detailsName': 'Electrical Circuit Repair',
+                  'detailsImage1':
+                      'assets/images/services/fridge_electrical.png',
+                  'detailsImage2':
+                      'assets/images/electrician/fridge_electrical.png',
+                  'detailsDescription':
+                      'Fixing electrical faults such as damaged wiring, relay issues, or PCB malfunctions affecting fridge performance.',
+                },
+                {
+                  'detailsName': 'Door Seal Replacement',
+                  'detailsImage1': 'assets/images/services/fridge_seal.png',
+                  'detailsImage2': 'assets/images/electrician/fridge_seal.png',
+                  'detailsDescription':
+                      'Replacement of worn-out or loose door gaskets to ensure proper sealing and energy-efficient cooling.',
+                },
+              ],
+            },
+            {
+              'service': 'Fridge Maintenance',
+              'details': [
+                {
+                  'detailsName': 'Cleaning (Evaporator, Condenser Coils, etc.)',
+                  'detailsImage1': 'assets/images/services/fridge_cleaning.png',
+                  'detailsImage2':
+                      'assets/images/electrician/fridge_cleaning.png',
+                  'detailsDescription':
+                      'Cleaning of evaporator and condenser coils, vents, and compartments to improve cooling performance and hygiene.',
+                },
+                {
+                  'detailsName': 'Defrosting Issues',
+                  'detailsImage1': 'assets/images/services/fridge_defrost.png',
+                  'detailsImage2':
+                      'assets/images/electrician/fridge_defrost.png',
+                  'detailsDescription':
+                      'Resolving defrosting system problems including faulty timers, heaters, or sensors that cause ice buildup.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Fan Services',
+          'subServices': [
+            {
+              'service': 'Fan Installation',
+              'details': [
+                {
+                  'detailsName': 'Ceiling Fan',
+                  'detailsImage1': 'assets/images/services/ceiling_fan.png',
+                  'detailsImage2': 'assets/images/electrician/fan.png',
+                  'detailsDescription':
+                      'Installation of ceiling fans including mounting, wiring, and balancing for optimal airflow.',
+                },
+              ],
+            },
+            {
+              'service': 'Fan Repair',
+              'details': [
+                {
+                  'detailsName': 'Motor Repair',
+                  'detailsImage1': 'assets/images/services/fan_motor.png',
+                  'detailsImage2': 'assets/images/electrician/fan_motors.png',
+                  'detailsDescription':
+                      'Repairing or replacing faulty fan motors to restore functionality and performance.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Switch Board Services',
+          'subServices': [
+            {
+              'service': 'Switch Board Installation',
+              'details': [
+                {
+                  'detailsName': 'Switch Board Installation/Replacement',
+                  'detailsImage1':
+                      'assets/images/services/switch_board_install.png',
+                  'detailsImage2': 'assets/images/electrician/switch_board.png',
+                  'detailsDescription':
+                      'Installation of new switch boards with proper wiring, grounding, and safety measures.',
+                },
+              ],
+            },
+            {
+              'service': 'Switch Board Repair',
+              'details': [
+                {
+                  'detailsName': 'Faulty Switch Repair',
+                  'detailsImage1': 'assets/images/services/switch_repair.png',
+                  'detailsImage2': 'assets/images/electrician/switch.png',
+                  'detailsDescription':
+                      'Repairing faulty switches or connections within the switch board to restore electrical flow.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Book a Visit',
+          'subServices': [
+            {
+              'service': 'Book a Visit',
+              'details': [
+                {
+                  'detailsName': 'Book a Visit',
+                  'detailsImage1': 'assets/images/services/book_visit.png',
+                  'detailsImage2': 'assets/images/electrician/electrician.png',
+                  'detailsDescription':
+                      'Schedule a visit from a qualified electrician for any electrical work, including installations, repairs, or maintenance tasks. The electrician will assess the situation and provide solutions based on your needs.',
                 },
               ],
             },
@@ -375,45 +717,100 @@ class CategoryHelper {
       'displayName': 'House Help',
       'services': [
         {
-          'serviceName': 'House Help Services',
+          'serviceName': 'House Cleaning',
           'subServices': [
             {
-              'service': 'House Help Services',
+              'service': 'House Cleaning',
               'details': [
                 {
-                  'detailsName': 'House Cleaning',
-                  'detailsImage1': 'assets/images/services/house_cleaning.png',
-                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsName': 'One-Time Cleaning',
+                  'detailsImage1':
+                      'assets/images/services/one_time_cleaning.png',
+                  'detailsImage2': 'assets/images/househelp/house_cleaning.png',
                   'detailsDescription':
-                      'A good maid ensures thorough cleaning, maintaining a tidy and hygienic home environment, reducing allergens, and creating a comfortable, organized living space.',
+                      'Use case: Customer needs househelp for a day (like post-party cleaning, heavy work). Pricing is for single task like house cleaning, dish washing etc.',
                 },
                 {
-                  'detailsName': 'Dish Washing',
-                  'detailsImage1': 'assets/images/services/dish_washing.png',
-                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsName': 'Cleaning Trial - 7 Days',
+                  'detailsImage1': 'assets/images/services/cleaning_trial.png',
+                  'detailsImage2': 'assets/images/househelp/house_cleaning.png',
                   'detailsDescription':
-                      'A good maid efficiently handles dishwashing, ensuring dishes are thoroughly cleaned and sanitized. This helps maintain kitchen hygiene, prevents the buildup of bacteria, and contributes to a neat, organized home environment.',
+                      'Use case: Customer wants to try before committing to a full month. Trial period may be slightly higher than daily rate',
                 },
                 {
-                  'detailsName': 'Cooking',
-                  'detailsImage1': 'assets/images/services/cooking.png',
-                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsName': 'Monthly Booking - 1 Month',
+                  'detailsImage1':
+                      'assets/images/services/monthly_cleaning.png',
+                  'detailsImage2': 'assets/images/househelp/house_cleaning.png',
                   'detailsDescription':
-                      'A good maid ensures hygienic food preparation, proper cooking techniques, and timely meals, contributing to healthy, delicious dishes and a well-maintained kitchen.',
+                      'Use case: Regular cleaning with the flexibility of a monthly commitment. Offers better value than daily or weekly bookings, with consistent scheduling and service quality.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Dish Washing',
+          'subServices': [
+            {
+              'service': 'Dish Washing',
+              'details': [
+                {
+                  'detailsName': 'One-Time Dish Washing',
+                  'detailsImage1': 'assets/images/services/one_time_dish.png',
+                  'detailsImage2': 'assets/images/househelp/dish_washing.jpg',
+                  'detailsDescription':
+                      'Use case: Customer needs help with dishwashing for a specific occasion or single task. Ensures dishes are thoroughly cleaned and sanitized to maintain kitchen hygiene.',
                 },
                 {
-                  'detailsName': 'Bathroom Cleaning',
-                  'detailsImage1': 'assets/images/services/bathroom.png',
-                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsName': 'Monthly Dish Washing - 1 Month',
+                  'detailsImage1': 'assets/images/services/monthly_dish.png',
+                  'detailsImage2': 'assets/images/househelp/dish_washing.jpg',
                   'detailsDescription':
-                      'A good maid ensures bathroom cleaning is thorough, preventing mold and bacteria buildup. This promotes hygiene, freshens the space, and maintains a pleasant, safe environment for daily use.',
+                      'Use case: Regular dishwashing service on a monthly commitment. Offers better value and consistency in kitchen cleanliness and hygiene.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Cooking',
+          'subServices': [
+            {
+              'service': 'Cooking',
+              'details': [
+                {
+                  'detailsName': 'One-Time Cooking',
+                  'detailsImage1':
+                      'assets/images/services/one_time_cooking.png',
+                  'detailsImage2': 'assets/images/househelp/cooking.jpg',
+                  'detailsDescription':
+                      'Use case: Customer needs hygienic meal preparation for a specific day or event. Ideal for busy days or special occasions.',
                 },
                 {
-                  'detailsName': 'Laundry',
-                  'detailsImage1': 'assets/images/services/laundry.png',
-                  'detailsImage2': 'assets/images/househelp.png',
+                  'detailsName': 'Monthly Cooking - 1 Month',
+                  'detailsImage1': 'assets/images/services/monthly_cooking.png',
+                  'detailsImage2': 'assets/images/househelp/cooking.jpg',
                   'detailsDescription':
-                      'A good maid ensures laundry is handled with care, sorting clothes, using appropriate detergents, and maintaining fabric quality. This extends garment life, prevents damage, and keeps clothes fresh and neatly organized.',
+                      'Use case: Daily meal preparation with monthly commitment. Ensures hygienic, timely meals and well-maintained kitchen space.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Bathroom Cleaning',
+          'subServices': [
+            {
+              'service': 'Bathroom Cleaning',
+              'details': [
+                {
+                  'detailsName': 'One-Time Bathroom Cleaning',
+                  'detailsImage1':
+                      'assets/images/services/one_time_bathroom.png',
+                  'detailsImage2': 'assets/images/househelp/bathroom.jpg',
+                  'detailsDescription':
+                      'Use case: Customer needs a deep clean of bathroom for one-time need such as guest arrival or post-event cleaning.',
                 },
               ],
             },
@@ -425,45 +822,41 @@ class CategoryHelper {
       'displayName': 'Painter',
       'services': [
         {
-          'serviceName': 'Painting Services',
+          'serviceName': 'Painting & Flooring',
           'subServices': [
             {
-              'service': 'Painting Services',
+              'service': 'Wall Painting',
               'details': [
                 {
-                  'detailsName': 'Painting House',
-                  'detailsImage1': 'assets/images/services/house_painting.png',
-                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsName': 'Wall Painting',
+                  'detailsImage1': 'assets/images/services/wall_painting.png',
+                  'detailsImage2': 'assets/images/painter/room_painting.png',
                   'detailsDescription':
-                      'A skilled house painter ensures a smooth, even finish, uses high-quality paints, and provides long-lasting results, enhancing your homes appearance and protecting surfaces from wear and weather damage.',
+                      'Use case: Ideal for customers looking to repaint their entire home. A skilled house painter ensures a smooth, even finish, uses high-quality paints, and delivers long-lasting results that protect surfaces from wear and weather damage.',
                 },
+              ],
+            },
+            {
+              'service': 'Tiling Work',
+              'details': [
                 {
-                  'detailsName': 'Painting Small Rooms',
-                  'detailsImage1': 'assets/images/services/room_painting.png',
-                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsName': 'Wall/Floor Tile Installation',
+                  'detailsImage1': 'assets/images/services/tiling.png',
+                  'detailsImage2': 'assets/images/painter/tile.png',
                   'detailsDescription':
-                      'Painting a small room involves prepping surfaces, applying primer, and using precise strokes to ensure smooth, even coverage for a refreshed, vibrant look.',
+                      'Installation of tiles on bathroom walls, kitchen backsplashes, or floors. Includes surface preparation, alignment, cutting, and grouting for a clean and durable finish. Pricing will be taken for Tiling a 15x15 ft room (labor only).',
                 },
+              ],
+            },
+            {
+              'service': 'Marble Flooring',
+              'details': [
                 {
-                  'detailsName': 'Painting Windows/Gates',
-                  'detailsImage1': 'assets/images/services/gate_painting.png',
-                  'detailsImage2': 'assets/images/painter.jpg',
+                  'detailsName': 'Marble Floor Installation',
+                  'detailsImage1': 'assets/images/services/marble_flooring.png',
+                  'detailsImage2': 'assets/images/painter/marble.png',
                   'detailsDescription':
-                      'Painting a metal gate or window involves cleaning, priming, and applying rust-resistant paint to ensure durability, smooth finish, and protection from weather damage.',
-                },
-                {
-                  'detailsName': 'Labourer',
-                  'detailsImage1': 'assets/images/services/labour.png',
-                  'detailsImage2': 'assets/images/painter.jpg',
-                  'detailsDescription':
-                      'Hiring skilled labor for your house construction ensures precise workmanship, reduces the risk of errors, and contributes to the overall structural integrity and longevity of your home.',
-                },
-                {
-                  'detailsName': 'Mistri',
-                  'detailsImage1': 'assets/images/services/mistri.png',
-                  'detailsImage2': 'assets/images/painter.jpg',
-                  'detailsDescription':
-                      'Booking a skilled mistri for house construction ensures quality craftsmanship, timely completion, and adherence to safety standards, preventing costly mistakes and ensuring a durable, well-built home.',
+                      'Installation of marble slabs on floors in residential or commercial spaces. Includes surface preparation, precise leveling, cutting, and polishing for a smooth, luxurious finish. Pricing will be taken for laying marble in a 15x15 ft room (labor only).',
                 },
               ],
             },
@@ -475,46 +868,117 @@ class CategoryHelper {
       'displayName': 'Plumber',
       'services': [
         {
-          'serviceName': 'Plumbing Services',
+          'serviceName': 'Tap Services',
           'subServices': [
             {
-              'service': 'Plumbing Services',
+              'service': 'Tap Installation/Repair',
               'details': [
                 {
-                  'detailsName': 'Tap Repairing/Installation',
-                  'detailsImage1': 'assets/images/services/tap_fitting.png',
-                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsName': 'New Tap Fitting',
+                  'detailsImage1': 'assets/images/services/new_tap.png',
+                  'detailsImage2': 'assets/images/plumber/tap_fitting.png',
                   'detailsDescription':
-                      'Tap repairing involves fixing damaged taps by applying new fittings or replacing sections. It restores functionality, ensuring secure water flow for various household tasks.',
+                      'Installation of new taps in kitchen, bathroom, or utility areas. Includes connection to existing water lines and sealing. Charged per fitting or part of day-based work.',
                 },
                 {
-                  'detailsName': 'Pipe Leakage Repairing',
-                  'detailsImage1': 'assets/images/services/pipe_fitting.png',
-                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsName': 'Leaking Tap Repair',
+                  'detailsImage1': 'assets/images/services/leaking_tap.png',
+                  'detailsImage2': 'assets/images/plumber/leak_tap.png',
                   'detailsDescription':
-                      'Pipe leakage repairing involves locating and fixing leaks by sealing, replacing damaged sections, or using specialized compounds to prevent further water damage.',
+                      'Fixing dripping or loose taps due to washer damage, corrosion, or faulty installation. Pricing ₹100–₹300 per repair or bundled under day labor.',
                 },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Pipe & Leakage Work',
+          'subServices': [
+            {
+              'service': 'Pipe Leakage Repair',
+              'details': [
                 {
-                  'detailsName': 'Water Tank Fitting',
-                  'detailsImage1': 'assets/images/services/water_tank.png',
-                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsName': 'Leak Detection & Sealing',
+                  'detailsImage1': 'assets/images/services/leak_detection.png',
+                  'detailsImage2': 'assets/images/plumber/pipe_fitting.png',
                   'detailsDescription':
-                      'Booking a professional to install your house water tank ensures proper setup, safety, and efficiency. Experts guarantee leak-proof fittings, correct placement, and adherence to local regulations, preventing future issues and damage.',
+                      'Identifying and repairing leaks in PVC, GI, or CPVC pipelines using sealant or part replacements. Charged per leak point or by hour/day if multiple leaks exist.',
                 },
+              ],
+            },
+            {
+              'service': 'New Pipe Installation',
+              'details': [
                 {
-                  'detailsName': 'House Plumbing',
-                  'detailsImage1': 'assets/images/services/house_plumbing.png',
-                  'detailsImage2': 'assets/images/plumber.jpg',
+                  'detailsName': 'Water Line Setup / Extension',
+                  'detailsImage1': 'assets/images/services/new_pipe.png',
+                  'detailsImage2': 'assets/images/plumber/house_plumbing.png',
                   'detailsDescription':
-                      'Professional house plumbing ensures proper installation, leak prevention, and efficient water flow. Experts guarantee safe, durable systems, complying with regulations and avoiding costly repairs or water damage in the future.',
+                      'Laying new water pipelines or extending connections in kitchen/bathroom. Pricing based on pipe length, fittings used, and labor time.',
                 },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Bathroom Plumbing',
+          'subServices': [
+            {
+              'service': 'Western/Indian Toilet Flush Installation',
+              'details': [
                 {
-                  'detailsName': 'Bathroom Fitting',
+                  'detailsName': 'Western/Indian Toilet Setup',
+                  'detailsImage1': 'assets/images/services/toilet_setup.png',
+                  'detailsImage2': 'assets/images/plumber/west_toilet.png',
+                  'detailsDescription':
+                      'Installation of toilet units, flush tanks (manual/automatic), and pipe connections. Charged per unit ₹500–₹1200 depending on model and fittings.',
+                },
+              ],
+            },
+            {
+              'service': 'Shower, Jet, and Mixer Fitting',
+              'details': [
+                {
+                  'detailsName': 'Bath Fittings Installation',
+                  'detailsImage1': 'assets/images/services/shower_fitting.png',
+                  'detailsImage2': 'assets/images/plumber/shower.png',
+                  'detailsDescription':
+                      'Installation of showers, health faucets, hand sprays, and mixer taps. Charges based on per item or included in day-based rate.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Water Tank Services',
+          'subServices': [
+            {
+              'service': 'Water Tank Installation',
+              'details': [
+                {
+                  'detailsName': 'Overhead Water Tank Setup',
                   'detailsImage1':
-                      'assets/images/services/bathroom_fitting.png',
-                  'detailsImage2': 'assets/images/plumber.jpg',
+                      'assets/images/services/water_tank_setup.png',
+                  'detailsImage2': 'assets/images/plumber/water_tank.png',
                   'detailsDescription':
-                      'Bathroom plumbing involves installing and maintaining pipes, faucets, and fixtures, ensuring proper water flow, drainage, and preventing leaks or blockages for efficient functionality.',
+                      'Installation of plastic or cement water tanks with inlet/outlet pipe fitting and float valve setup. Per tank charge based on size and pipe complexity.',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          'serviceName': 'Day-Based Plumber',
+          'subServices': [
+            {
+              'service': 'Hire Plumber for a Day',
+              'details': [
+                {
+                  'detailsName': 'Skilled Plumber (8 Hours)',
+                  'detailsImage1': 'assets/images/services/day_plumber.png',
+                  'detailsImage2': 'assets/images/plumber/bathroom_fitting.png',
+                  'detailsDescription':
+                      'Hire a plumber for a full day (8 hours) for multiple tasks including fittings, repairs, or installations. Charges range from ₹600 to ₹1000 per day depending on job type and experience.',
                 },
               ],
             },
@@ -529,43 +993,74 @@ class CategoryHelper {
           'serviceName': 'Religious Services',
           'subServices': [
             {
-              'service': 'Religious Services',
+              'service': 'Katha Pooja',
               'details': [
                 {
                   'detailsName': 'Katha Pooja',
                   'detailsImage1': 'assets/images/services/katha_pooja.png',
-                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsImage2': 'assets/images/priest/katha_pooja.png',
                   'detailsDescription':
-                      'Katha Pooja is a devotional ritual where sacred stories from scriptures are narrated, accompanied by prayers and offerings, to invoke divine blessings, peace, and spiritual growth.',
+                      'Use case: Katha Pooja is a devotional ritual involving the narration of sacred scriptures, prayers, and offerings. It is performed to invoke divine blessings, spiritual well-being, and inner peace in homes and gatherings.',
                 },
+              ],
+            },
+            {
+              'service': 'Rudrabhishek Pooja',
+              'details': [
                 {
                   'detailsName': 'Rudrabhishek Pooja',
-                  'detailsImage1': 'assets/images/services/rudra_pooja.png',
-                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsImage1': 'assets/images/services/rudrabhishek.png',
+                  'detailsImage2': 'assets/images/priest/rudra_pooja.png',
                   'detailsDescription':
-                      'Rudra Abhishek Pooja is a powerful Vedic ritual dedicated to Lord Shiva, involving sacred offerings, chants, and mantras to invoke divine blessings, protection, and prosperity.',
+                      'Use case: Rudrabhishek is a powerful Vedic pooja dedicated to Lord Shiva. It involves offerings and mantra chanting to seek protection, good health, prosperity, and removal of negative energies.',
                 },
+              ],
+            },
+            {
+              'service': 'Shanti Paath',
+              'details': [
                 {
                   'detailsName': 'Shanti Paath',
                   'detailsImage1': 'assets/images/services/shanti_paath.png',
-                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsImage2': 'assets/images/priest/shanti_paath.png',
                   'detailsDescription':
-                      'Shanti Paath Puja is a Hindu ritual that involves chanting the Shanti Paath mantra, a Sanskrit prayer for peace. The Shanti Paath mantra is said to calm the mind, overcome ego, and bring about spiritual energies and positive vibes.',
+                      'Use case: Shanti Paath is a peace invocation ritual involving recitation of the Shanti mantra. It helps calm the environment, brings mental clarity, and promotes positive spiritual vibrations in the space.',
                 },
+              ],
+            },
+            {
+              'service': 'Shaadi Pooja',
+              'details': [
                 {
-                  'detailsName': 'Festive Pooja',
-                  'detailsImage1': 'assets/images/services/festive_pooja.png',
-                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsName': 'Wedding Rituals & Pooja',
+                  'detailsImage1': 'assets/images/services/shaadi_pooja.png',
+                  'detailsImage2': 'assets/images/priest/shaadi.png',
                   'detailsDescription':
-                      'Diwali Puja is a Hindu religious ritual to honor Goddess Lakshmi, symbolizing prosperity, happiness, and the triumph of light over darkness.',
+                      'Traditional Hindu wedding rituals including Ganesh Sthapana, Mandap Pooja, Kanyadaan, Havan, and Mangal Pheras performed by a qualified priest to ensure sacredness and divine blessings for the couple.',
                 },
+              ],
+            },
+            {
+              'service': 'Sundar Kand Paath',
+              'details': [
                 {
-                  'detailsName': 'Grihpravesh Pooja',
-                  'detailsImage1':
-                      'assets/images/services/grihpravesh_pooja.png',
-                  'detailsImage2': 'assets/images/priest.jpg',
+                  'detailsName': 'Sundar Kand Recitation',
+                  'detailsImage1': 'assets/images/services/sundar_kand.png',
+                  'detailsImage2': 'assets/images/priest/sundar_kaand.png',
                   'detailsDescription':
-                      'Grihpravesh Puja is a traditional Hindu ceremony performed when entering a new home, seeking blessings for prosperity, health, and happiness in the new abode.',
+                      'A spiritual recitation of the Sundar Kand chapter from the Ramayana, invoking Lord Hanuman\'s blessings for strength, protection, and the removal of obstacles and negativity from life and home.',
+                },
+              ],
+            },
+            {
+              'service': 'Grihpravesh Pooja',
+              'details': [
+                {
+                  'detailsName': 'New Home Ceremony',
+                  'detailsImage1': 'assets/images/services/grihpravesh.png',
+                  'detailsImage2': 'assets/images/priest/grihpravesh_pooja.png',
+                  'detailsDescription':
+                      'Use case: Grihpravesh is performed when entering a new home to purify the space and invite blessings. Ensures a positive start in the new house, with prosperity, happiness, and divine protection.',
                 },
               ],
             },
@@ -585,28 +1080,28 @@ class CategoryHelper {
                 {
                   'detailsName': 'Class 1',
                   'detailsImage1': 'assets/images/services/class1.png',
-                  'detailsImage2': 'assets/images/services/first_class.png',
+                  'detailsImage2': 'assets/images/tutor/first_class.png',
                   'detailsDescription':
                       'Education in classes 1 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
                 {
                   'detailsName': 'Class 2',
                   'detailsImage1': 'assets/images/services/class2.png',
-                  'detailsImage2': 'assets/images/services/first_class.png',
+                  'detailsImage2': 'assets/images/tutor/first_class.png',
                   'detailsDescription':
                       'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
                 {
                   'detailsName': 'Class 3',
                   'detailsImage1': 'assets/images/services/class3.png',
-                  'detailsImage2': 'assets/images/services/first_class.png',
+                  'detailsImage2': 'assets/images/tutor/first_class.png',
                   'detailsDescription':
                       'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
                 {
                   'detailsName': 'Class 4',
                   'detailsImage1': 'assets/images/services/class4.png',
-                  'detailsImage2': 'assets/images/services/first_class.png',
+                  'detailsImage2': 'assets/images/tutor/first_class.png',
                   'detailsDescription':
                       'Education in classes 1 to 2 builds foundational skills in language, math, and motor development. It fosters curiosity, confidence, and sets the stage for lifelong learning.',
                 },
@@ -623,28 +1118,28 @@ class CategoryHelper {
                 {
                   'detailsName': 'Class 5',
                   'detailsImage1': 'assets/images/services/class5.png',
-                  'detailsImage2': 'assets/images/services/third_class.png',
+                  'detailsImage2': 'assets/images/tutor/third_class.jpg',
                   'detailsDescription':
                       'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
                 {
                   'detailsName': 'Class 6',
                   'detailsImage1': 'assets/images/services/class6.png',
-                  'detailsImage2': 'assets/images/services/third_class.png',
+                  'detailsImage2': 'assets/images/tutor/third_class.jpg',
                   'detailsDescription':
                       'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
                 {
                   'detailsName': 'Class 7',
                   'detailsImage1': 'assets/images/services/class7.png',
-                  'detailsImage2': 'assets/images/services/third_class.png',
+                  'detailsImage2': 'assets/images/tutor/third_class.jpg',
                   'detailsDescription':
                       'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
                 {
                   'detailsName': 'Class 8',
                   'detailsImage1': 'assets/images/services/class8.png',
-                  'detailsImage2': 'assets/images/services/third_class.png',
+                  'detailsImage2': 'assets/images/tutor/third_class.jpg',
                   'detailsDescription':
                       'Focuses on reading, writing, and mathematics. Strengthens core academic skills, boosts cognitive development, and prepares students for upper primary education.',
                 },
@@ -660,29 +1155,29 @@ class CategoryHelper {
               'details': [
                 {
                   'detailsName': 'Class 9 (Science)',
-                  'detailsImage1': 'assets/images/services/class9s.png',
-                  'detailsImage2': 'assets/images/services/tenth_class_s.png',
+                  'detailsImage1': 'assets/images/services/class9_science.png',
+                  'detailsImage2': 'assets/images/tutor/tenth_class_s.png',
                   'detailsDescription':
                       'Focuses on physics, chemistry, biology, and environmental science. Builds strong conceptual clarity, supports exam preparation, and lays the groundwork for higher studies in science.',
                 },
                 {
                   'detailsName': 'Class 9 (Maths)',
-                  'detailsImage1': 'assets/images/services/class9m.png',
-                  'detailsImage2': 'assets/images/services/tenth_class_m.png',
+                  'detailsImage1': 'assets/images/services/class9_maths.png',
+                  'detailsImage2': 'assets/images/tutor/tenth_class_m.png',
                   'detailsDescription':
                       'Focuses on algebra, geometry, and basic calculus. Builds strong mathematical foundation, enhances problem-solving skills, and prepares for advanced mathematics.',
                 },
                 {
                   'detailsName': 'Class 10 (Science)',
-                  'detailsImage1': 'assets/images/services/class10s.png',
-                  'detailsImage2': 'assets/images/services/tenth_class_s.png',
+                  'detailsImage1': 'assets/images/services/class10_science.png',
+                  'detailsImage2': 'assets/images/tutor/tenth_class_s.png',
                   'detailsDescription':
                       'Focuses on physics, chemistry, biology, and environmental science. Builds strong conceptual clarity, supports exam preparation, and lays the groundwork for higher studies in science.',
                 },
                 {
                   'detailsName': 'Class 10 (Maths)',
-                  'detailsImage1': 'assets/images/services/class10m.png',
-                  'detailsImage2': 'assets/images/services/tenth_class_m.png',
+                  'detailsImage1': 'assets/images/services/class10_maths.png',
+                  'detailsImage2': 'assets/images/tutor/tenth_class_m.png',
                   'detailsDescription':
                       'Class 10 math is crucial for building foundational skills in algebra, geometry, and statistics. It strengthens problem-solving abilities, supports future studies in science and engineering, and helps in everyday life applications.',
                 },

@@ -6,13 +6,12 @@ import 'worker_service_repository.dart';
 class WorkerServiceRepositoryMock implements WorkerServiceRepository {
   final Duration _networkDelay;
 
-  WorkerServiceRepositoryMock({Duration? networkDelay}) 
-      : _networkDelay = networkDelay ?? const Duration(milliseconds: 1500);
+  WorkerServiceRepositoryMock({Duration? networkDelay})
+    : _networkDelay = networkDelay ?? const Duration(milliseconds: 1500);
 
   @override
-  Future<Either<ErrorResponseModel, WorkerServiceResponseModel>> getWorkerServices({
-    required String workerId,
-  }) async {
+  Future<Either<ErrorResponseModel, WorkerServiceResponseModel>>
+  getWorkerServices({required String workerId}) async {
     // Simulate network delay
     await Future.delayed(_networkDelay);
 
@@ -30,45 +29,101 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
       );
     }
 
-    // Return mock success response with new hierarchical format
+    // Return mock success response with detailed services matching category_helper structure
     return Right(
       WorkerServiceResponseModel(
         success: true,
         message: 'Worker services retrieved successfully',
         data: WorkerServiceData(
-          category: 'Beautician',
+          category: 'beautician',
           services: [
+            // Facial Services
             WorkerService(
-              serviceName: 'Beauty Services',
+              serviceName: 'Facial',
               subServices: [
                 SubService(
-                  service: 'Beauty Services',
+                  service: 'Bridal Facial',
                   details: [
-                    ServiceDetail(
-                      detail: 'Haircut',
-                      charge: 500.0,
-                      overCharge: 100.0,
-                    ),
-                    ServiceDetail(
-                      detail: 'Facial',
-                      charge: 800.0,
-                      overCharge: 150.0,
-                    ),
-                    ServiceDetail(
-                      detail: 'Waxing',
-                      charge: 600.0,
-                      overCharge: 120.0,
-                    ),
-                    ServiceDetail(
-                      detail: 'Face Makeup',
-                      charge: 1200.0,
-                      overCharge: 200.0,
-                    ),
-                    ServiceDetail(
-                      detail: 'Manicure and Pedicure',
-                      charge: 2000.0,
-                      overCharge: 500.0,
-                    ),
+                    ServiceDetail(detail: 'Gold Facial', charge: 1200.0),
+                    ServiceDetail(detail: 'Diamond Facial', charge: 1500.0),
+                  ],
+                ),
+                SubService(
+                  service: 'Normal Facial',
+                  details: [
+                    ServiceDetail(detail: 'Normal Facial', charge: 800.0),
+                  ],
+                ),
+              ],
+            ),
+
+            // Makeup Services
+            WorkerService(
+              serviceName: 'Makeup',
+              subServices: [
+                SubService(
+                  service: 'Bridal Makeup',
+                  details: [
+                    ServiceDetail(detail: 'HD Bridal', charge: 2500.0),
+                    ServiceDetail(detail: 'Airbrush Bridal', charge: 2200.0),
+                  ],
+                ),
+                SubService(
+                  service: 'Party Makeup',
+                  details: [
+                    ServiceDetail(detail: 'Light Party', charge: 1200.0),
+                    ServiceDetail(detail: 'Heavy Party', charge: 1800.0),
+                  ],
+                ),
+                SubService(
+                  service: 'Normal Makeup',
+                  details: [
+                    ServiceDetail(detail: 'Normal Makeup', charge: 1000.0),
+                  ],
+                ),
+              ],
+            ),
+
+            // Waxing Services
+            WorkerService(
+              serviceName: 'Waxing',
+              subServices: [
+                SubService(
+                  service: 'Full Body Waxing',
+                  details: [
+                    ServiceDetail(detail: 'Full Body Waxing', charge: 1500.0),
+                  ],
+                ),
+                SubService(
+                  service: 'Half Body Waxing',
+                  details: [
+                    ServiceDetail(detail: 'Half Body Waxing', charge: 900.0),
+                  ],
+                ),
+              ],
+            ),
+
+            // Manicure Services
+            WorkerService(
+              serviceName: 'Manicure',
+              subServices: [
+                SubService(
+                  service: 'Basic Manicure',
+                  details: [
+                    ServiceDetail(detail: 'Basic Manicure', charge: 400.0),
+                  ],
+                ),
+              ],
+            ),
+
+            // Pedicure Services
+            WorkerService(
+              serviceName: 'Pedicure',
+              subServices: [
+                SubService(
+                  service: 'Basic Pedicure',
+                  details: [
+                    ServiceDetail(detail: 'Basic Pedicure', charge: 500.0),
                   ],
                 ),
               ],
@@ -83,9 +138,8 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
   }
 
   @override
-  Future<Either<ErrorResponseModel, WorkerServiceResponseModel>> getWorkerServicesByWorkerId({
-    required String workerId,
-  }) async {
+  Future<Either<ErrorResponseModel, WorkerServiceResponseModel>>
+  getWorkerServicesByWorkerId({required String workerId}) async {
     return await getWorkerServices(workerId: workerId);
   }
 
@@ -97,7 +151,8 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
     await Future.delayed(_networkDelay);
 
     // Validation checks
-    if (workerService.workerObjectId == null || workerService.workerObjectId!.isEmpty) {
+    if (workerService.workerObjectId == null ||
+        workerService.workerObjectId!.isEmpty) {
       return Left(
         const ErrorResponseModel(
           success: false,
@@ -172,7 +227,7 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
           ),
         );
       }
-      
+
       for (final subService in service.subServices) {
         if (subService.service.isEmpty) {
           return Left(
@@ -186,7 +241,7 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
             ),
           );
         }
-        
+
         for (final detail in subService.details) {
           if (detail.detail.isEmpty) {
             return Left(
@@ -244,9 +299,10 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
   static List<Map<String, dynamic>> getMockScenarios() {
     return [
       {
-        'description': 'Success scenario',
+        'description': 'Success scenario - Beautician services',
         'input': {'workerId': 'worker_123'},
-        'expected': 'success: true, 5 services with charges',
+        'expected':
+            'success: true, 5 main services (Facial, Makeup, Waxing, Manicure, Pedicure) with detailed sub-services and pricing',
       },
       {
         'description': 'Validation error for empty workerId',
@@ -258,6 +314,18 @@ class WorkerServiceRepositoryMock implements WorkerServiceRepository {
         'input': {'workerId': 'non_existent_worker'},
         'expected': 'Error: NOT_FOUND',
       },
+      {
+        'description': 'Facial service details',
+        'input': {'workerId': 'worker_123', 'service': 'Facial'},
+        'expected':
+            'Bridal Facial (Gold Facial: ₹1200, Diamond Facial: ₹1500), Normal Facial (₹800)',
+      },
+      {
+        'description': 'Makeup service details',
+        'input': {'workerId': 'worker_123', 'service': 'Makeup'},
+        'expected':
+            'Bridal Makeup (HD: ₹2500, Airbrush: ₹2200), Party Makeup (Light: ₹1200, Heavy: ₹1800), Normal Makeup (₹1000)',
+      },
     ];
   }
-} 
+}

@@ -5,14 +5,26 @@ import 'package:equatable/equatable.dart';
 part 'worker_model.g.dart';
 
 enum Area {
+  @JsonValue('Allapur')
+  allapur,
+  @JsonValue('Bairahna')
+  bairahna,
   @JsonValue('Civil Lines')
   civilLines,
+  @JsonValue('Daraganj')
+  daraganj,
+  @JsonValue('George Town')
+  georgeTown,
+  @JsonValue('Jhunsi')
+  jhunsi,
+  @JsonValue('Katra')
+  katra,
   @JsonValue('Mama Bhanja')
   mamaBhanja,
   @JsonValue('Naini')
   naini,
-  @JsonValue('Jhunsi')
-  jhunsi,
+  @JsonValue('Tagore Town')
+  tagoreTown,
 }
 
 enum City {
@@ -24,54 +36,54 @@ enum City {
 class WorkerModel extends Equatable {
   @JsonKey(name: '_id')
   final String id;
-  
+
   @JsonKey(name: 'OwnerAadharCardFront')
   final String ownerAadharCardFront;
-  
+
   @JsonKey(name: 'OwnerAadharCardBack')
   final String ownerAadharCardBack;
-  
+
   @JsonKey(name: 'ShopPhoto1')
   final String shopPhoto1;
-  
+
   @JsonKey(name: 'ShopPhoto2')
   final String shopPhoto2;
-  
+
   @JsonKey(name: 'ShopPhoto3')
   final String shopPhoto3;
-  
+
   @JsonKey(name: 'ShopName')
   final String shopName;
-  
+
   @JsonKey(name: 'ShopDescription')
   final String shopDescription;
-  
+
   @JsonKey(name: 'ShopAddress')
   final String shopAddress;
-  
+
   @JsonKey(name: 'ShopCategory')
   final String shopCategory;
-  
-  @JsonKey(name: 'Area')
-  final Area area;
-  
+
+  @JsonKey(name: 'Areas')
+  final List<Area> areas;
+
   @JsonKey(name: 'City')
   final City city;
-  
+
   @JsonKey(name: 'FullName')
   final String fullName;
-  
+
   @JsonKey(name: 'ShopEmail')
   final String shopEmail;
-  
+
   @JsonKey(name: 'ShopPhoneNumber')
   final String shopPhoneNumber;
-  
+
   final bool isWorker;
   final bool isService;
-  
+
   final DateTime createdAt;
-  
+
   @JsonKey(name: 'UserObjectID')
   final String userObjectId;
 
@@ -86,7 +98,7 @@ class WorkerModel extends Equatable {
     required this.shopDescription,
     required this.shopAddress,
     required this.shopCategory,
-    required this.area,
+    required this.areas,
     required this.city,
     required this.fullName,
     required this.shopEmail,
@@ -97,15 +109,31 @@ class WorkerModel extends Equatable {
     required this.userObjectId,
   });
 
-  factory WorkerModel.fromJson(Map<String, dynamic> json) => _$WorkerModelFromJson(json);
+  factory WorkerModel.fromJson(Map<String, dynamic> json) =>
+      _$WorkerModelFromJson(json);
   Map<String, dynamic> toJson() => _$WorkerModelToJson(this);
 
   @override
   List<Object?> get props => [
-    id, ownerAadharCardFront, ownerAadharCardBack, shopPhoto1, shopPhoto2, 
-    shopPhoto3, shopName, shopDescription, shopAddress, shopCategory, area, 
-    city, fullName, shopEmail, shopPhoneNumber, isWorker, isService, 
-    createdAt, userObjectId
+    id,
+    ownerAadharCardFront,
+    ownerAadharCardBack,
+    shopPhoto1,
+    shopPhoto2,
+    shopPhoto3,
+    shopName,
+    shopDescription,
+    shopAddress,
+    shopCategory,
+    areas,
+    city,
+    fullName,
+    shopEmail,
+    shopPhoneNumber,
+    isWorker,
+    isService,
+    createdAt,
+    userObjectId,
   ];
 
   WorkerModel copyWith({
@@ -119,7 +147,7 @@ class WorkerModel extends Equatable {
     String? shopDescription,
     String? shopAddress,
     String? shopCategory,
-    Area? area,
+    List<Area>? areas,
     City? city,
     String? fullName,
     String? shopEmail,
@@ -140,7 +168,7 @@ class WorkerModel extends Equatable {
       shopDescription: shopDescription ?? this.shopDescription,
       shopAddress: shopAddress ?? this.shopAddress,
       shopCategory: shopCategory ?? this.shopCategory,
-      area: area ?? this.area,
+      areas: areas ?? this.areas,
       city: city ?? this.city,
       fullName: fullName ?? this.fullName,
       shopEmail: shopEmail ?? this.shopEmail,

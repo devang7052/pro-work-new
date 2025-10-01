@@ -1,6 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:proworkandroidapp/features/authentication/screen/signin_screen.dart';
-import 'package:proworkandroidapp/features/home/screens/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../models/location_model/location_model.dart';
@@ -37,7 +34,7 @@ class CheckSharedPreference {
   }
 
   // Load OTP data
-  static Future<Map<String, dynamic?>> loadOtpData() async {
+  static Future<Map<String, dynamic>> loadOtpData() async {
     final prefs = await SharedPreferences.getInstance();
     final storedOtp = prefs.getString('stored_otp');
     final otpPhoneNumber = prefs.getInt('otp_phone_number');
@@ -270,7 +267,7 @@ class CheckSharedPreference {
   }
 
   // Get cached profile data
-  static Future<Map<String, dynamic?>> getCachedProfileData() async {
+  static Future<Map<String, dynamic>> getCachedProfileData() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       return {
@@ -381,5 +378,23 @@ class CheckSharedPreference {
       print('Error clearing worker data: $e');
       return false;
     }
+  }
+
+  // Set current app mode (worker/user) for temporary switching
+  static Future<void> setCurrentMode(String mode) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('current_mode', mode);
+  }
+
+  // Get current app mode (worker/user) - defaults to 'user'
+  static Future<String> getCurrentMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('current_mode') ?? 'user';
+  }
+
+  // Clear current mode (resets to user mode)
+  static Future<void> clearCurrentMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('current_mode');
   }
 }

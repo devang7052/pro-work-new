@@ -37,11 +37,13 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
   final _shopNameController = TextEditingController();
   final _shopDescriptionController = TextEditingController();
   final _shopAddressController = TextEditingController();
-  final _areaController = TextEditingController();
   final _cityController = TextEditingController();
   final _fullNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
+
+  // Selected areas for multi-select
+  List<Area> _selectedAreas = [];
 
   // Selected category
   String? _selectedCategory;
@@ -73,7 +75,6 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
     _shopNameController.dispose();
     _shopDescriptionController.dispose();
     _shopAddressController.dispose();
-    _areaController.dispose();
     _cityController.dispose();
     _fullNameController.dispose();
     _emailController.dispose();
@@ -218,38 +219,23 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
 
                     SizedBox(height: 20.h),
 
-                    // City and State Row
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildTextField(
-                            label: 'City',
-                            controller: _areaController,
-                            hintText: 'City',
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter city';
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                        SizedBox(width: 16.w),
-                        Expanded(
-                          child: _buildTextField(
-                            label: 'State',
-                            controller: _cityController,
-                            hintText: 'State',
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Please enter state';
-                              }
-                              return null;
-                            },
-                          ),
-                        ),
-                      ],
+                    // City Field
+                    _buildTextField(
+                      label: 'City',
+                      controller: _cityController,
+                      hintText: 'City',
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return 'Please enter city';
+                        }
+                        return null;
+                      },
                     ),
+
+                    SizedBox(height: 20.h),
+
+                    // Area Multi-Select Dropdown
+                    _buildAreaMultiSelectField(),
 
                     SizedBox(height: 30.h),
 
@@ -310,30 +296,30 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
                     SizedBox(height: 30.h),
 
                     // Owner's Aadhar Card Section
-                    // _buildSectionHeader('Owner\'s Aadhar Card'),
-                    // SizedBox(height: 16.h),
-                    // _buildImageUpload(
-                    //   label: 'Upload front side of Aadhar',
-                    //   onTap: () => _pickAadharFrontImage(),
-                    //   image: _aadharFrontImage,
-                    // ),
+                    _buildSectionHeader('Owner\'s Aadhar Card'),
+                    SizedBox(height: 16.h),
+                    _buildImageUpload(
+                      label: 'Upload front side of Aadhar',
+                      onTap: () => _pickAadharFrontImage(),
+                      image: _aadharFrontImage,
+                    ),
 
-                    // SizedBox(height: 20.h),
+                    SizedBox(height: 20.h),
 
-                    // _buildImageUpload(
-                    //   label: 'Upload back side of Aadhar',
-                    //   onTap: () => _pickAadharBackImage(),
-                    //   image: _aadharBackImage,
-                    // ),
+                    _buildImageUpload(
+                      label: 'Upload back side of Aadhar',
+                      onTap: () => _pickAadharBackImage(),
+                      image: _aadharBackImage,
+                    ),
 
-                    // SizedBox(height: 20.h),
+                    SizedBox(height: 20.h),
 
-                    // // Shop photos Section
-                    // _buildSectionHeader('Shop photos'),
-                    // SizedBox(height: 16.h),
-                    // _buildMultipleImageUpload(),
+                    // Shop photos Section
+                    _buildSectionHeader('Shop photos'),
+                    SizedBox(height: 16.h),
+                    _buildMultipleImageUpload(),
 
-                    // SizedBox(height: 40.h),
+                    SizedBox(height: 40.h),
 
                     // Next / Update Button
                     _buildPrimaryButton(),
@@ -380,7 +366,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
           _shopNameController.text = worker.shopName;
           _shopDescriptionController.text = worker.shopDescription;
           _shopAddressController.text = worker.shopAddress;
-          _areaController.text = _areaToString(worker.area);
+          _selectedAreas = worker.areas;
           _cityController.text = _cityToString(worker.city);
           _fullNameController.text = worker.fullName;
           _emailController.text = worker.shopEmail;
@@ -523,6 +509,149 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         ),
       ],
     );
+  }
+
+  Widget _buildAreaMultiSelectField() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Service Areas',
+          style: GoogleFonts.inter(
+            fontSize: 18.sp,
+            fontWeight: FontWeight.w600,
+            color: const Color(0xFF323232),
+          ),
+        ),
+        SizedBox(height: 4.h),
+        Text(
+          'Select one or more areas where you provide services',
+          style: GoogleFonts.inter(fontSize: 12.sp, color: Colors.grey[600]),
+        ),
+        SizedBox(height: 8.h),
+
+        // Display selected areas as chips
+        if (_selectedAreas.isNotEmpty) ...[
+          Wrap(
+            spacing: 6.w,
+            runSpacing: 6.h,
+            children:
+                _selectedAreas.map((area) {
+                  return Chip(
+                    label: Text(
+                      _getAreaDisplayName(area),
+                      style: GoogleFonts.inter(
+                        fontSize: 12.sp,
+                        color: const Color(0xFF33816C),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    backgroundColor: const Color(0xFF33816C).withOpacity(0.1),
+                    deleteIcon: Icon(
+                      Icons.close,
+                      size: 16.sp,
+                      color: const Color(0xFF33816C),
+                    ),
+                    onDeleted: () {
+                      setState(() {
+                        _selectedAreas.remove(area);
+                      });
+                    },
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                  );
+                }).toList(),
+          ),
+          SizedBox(height: 12.h),
+        ],
+
+        // Dropdown with checkboxes inside
+        Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: Colors.grey[300]!, width: 1.w),
+          ),
+          child: ExpansionTile(
+            title: Text(
+              _selectedAreas.isEmpty
+                  ? 'Select areas'
+                  : '${_selectedAreas.length} area${_selectedAreas.length > 1 ? 's' : ''} selected',
+              style: GoogleFonts.inter(
+                fontSize: 14.sp,
+                color:
+                    _selectedAreas.isEmpty ? Colors.grey[500] : Colors.black87,
+              ),
+            ),
+            trailing: Icon(Icons.keyboard_arrow_down, color: Colors.grey[600]),
+            children:
+                Area.values.map((area) {
+                  final isSelected = _selectedAreas.contains(area);
+                  return CheckboxListTile(
+                    value: isSelected,
+                    onChanged: (bool? value) {
+                      setState(() {
+                        if (value == true) {
+                          _selectedAreas.add(area);
+                        } else {
+                          _selectedAreas.remove(area);
+                        }
+                      });
+                    },
+                    title: Text(
+                      _getAreaDisplayName(area),
+                      style: GoogleFonts.inter(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black87,
+                      ),
+                    ),
+                    controlAffinity: ListTileControlAffinity.leading,
+                    contentPadding: EdgeInsets.symmetric(horizontal: 16.w),
+                    activeColor: const Color(0xFF33816C),
+                    checkColor: Colors.white,
+                    dense: true,
+                  );
+                }).toList(),
+          ),
+        ),
+
+        // Validation error
+        if (_selectedAreas.isEmpty)
+          Padding(
+            padding: EdgeInsets.only(top: 8.h),
+            child: Text(
+              'Please select at least one area',
+              style: GoogleFonts.inter(fontSize: 12.sp, color: Colors.red),
+            ),
+          ),
+      ],
+    );
+  }
+
+  String _getAreaDisplayName(Area area) {
+    switch (area) {
+      case Area.allapur:
+        return 'Allapur';
+      case Area.bairahna:
+        return 'Bairahna';
+      case Area.civilLines:
+        return 'Civil Lines';
+      case Area.daraganj:
+        return 'Daraganj';
+      case Area.georgeTown:
+        return 'George Town';
+      case Area.jhunsi:
+        return 'Jhunsi';
+      case Area.katra:
+        return 'Katra';
+      case Area.mamaBhanja:
+        return 'Mama Bhanja';
+      case Area.naini:
+        return 'Naini';
+      case Area.tagoreTown:
+        return 'Tagore Town';
+    }
   }
 
   Widget _buildSectionHeader(String title) {
@@ -847,10 +976,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         List<String> addressParts = fullAddress.split(', ');
 
         if (addressParts.length >= 2) {
-          // Set area (second to last part)
-          String area = addressParts[addressParts.length - 2].trim();
-          _areaController.text = area;
-
+          // Note: Area is now handled by multi-select dropdown, user must manually select areas
           // Set city (last part)
           String city = addressParts[addressParts.length - 1].trim();
           _cityController.text = city;
@@ -903,37 +1029,48 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
     if (_formKey.currentState!.validate()) {
       // Check for category selection - this is now handled by DropdownButtonFormField validator
 
+      // Check for selected areas
+      if (_selectedAreas.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please select at least one service area'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
+
       // Check for Aadhar images
-      // if (_aadharFrontImage == null) {
-      //   ScaffoldMessenger.of(context).showSnackBar(
-      //     const SnackBar(
-      //       content: Text('Please upload front side of Aadhar card'),
-      //       backgroundColor: Colors.red,
-      //     ),
-      //   );
-      //   return;
-      // }
+      if (_aadharFrontImage == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please upload front side of Aadhar card'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
 
-      // if (_aadharBackImage == null) {
-      //   ScaffoldMessenger.of(context).showSnackBar(
-      //     const SnackBar(
-      //       content: Text('Please upload back side of Aadhar card'),
-      //       backgroundColor: Colors.red,
-      //     ),
-      //   );
-      //   return;
-      // }
+      if (_aadharBackImage == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please upload back side of Aadhar card'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
 
-      // // Check for shop photos
-      // if (_shopPhotos.isEmpty) {
-      //   ScaffoldMessenger.of(context).showSnackBar(
-      //     const SnackBar(
-      //       content: Text('Please upload at least one shop photo'),
-      //       backgroundColor: Colors.red,
-      //     ),
-      //   );
-      //   return;
-      // }
+      // Check for shop photos
+      if (_shopPhotos.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Please upload at least one shop photo'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
 
       // All validations passed, proceed to next screen
       // Collect all registration data
@@ -942,9 +1079,8 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         'shopName': _shopNameController.text,
         'shopAddress': _shopAddressController.text,
         'category': _selectedCategory,
-        'city': _areaController.text,
-        'area': _areaController.text,
-        'state': _cityController.text,
+        'city': _cityController.text,
+        'areas': _selectedAreas,
         'ownerFullName': _fullNameController.text,
         'ownerEmail': _emailController.text,
         'ownerPhone': _phoneController.text,
@@ -968,6 +1104,17 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
 
   Future<void> _handleUpdate() async {
     if (!_formKey.currentState!.validate()) return;
+
+    // Check for selected areas
+    if (_selectedAreas.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Please select at least one service area'),
+          backgroundColor: Colors.red,
+        ),
+      );
+      return;
+    }
     setState(() {
       _isLoading = true;
     });
@@ -986,7 +1133,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
         shopDescription: _shopDescriptionController.text,
         shopAddress: _shopAddressController.text,
         shopCategory: _selectedCategory ?? '',
-        area: _getAreaFromString(_areaController.text),
+        areas: _selectedAreas,
         city: _getCityFromString(_cityController.text),
         fullName: _fullNameController.text,
         shopEmail: _emailController.text,
@@ -1058,18 +1205,7 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
     }
   }
 
-  // Helpers to map strings to enums and back
-  Area _getAreaFromString(String? areaString) {
-    if (areaString == null || areaString.isEmpty) {
-      return Area.civilLines;
-    }
-    final normalizedString = areaString.replaceAll(' ', '').toLowerCase();
-    return Area.values.firstWhere(
-      (e) => e.toString().split('.').last == normalizedString,
-      orElse: () => Area.civilLines,
-    );
-  }
-
+  // Helper to map strings to enums and back
   City _getCityFromString(String? cityString) {
     if (cityString == null || cityString.isEmpty) {
       return City.prayagraj;
@@ -1079,10 +1215,6 @@ class _WorkerRegistrationViewState extends State<WorkerRegistrationView> {
       (e) => e.toString().split('.').last == normalizedString,
       orElse: () => City.prayagraj,
     );
-  }
-
-  String _areaToString(Area area) {
-    return area.toString().split('.').last;
   }
 
   String _cityToString(City city) {

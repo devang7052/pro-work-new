@@ -10,15 +10,10 @@ ServiceDetail _$ServiceDetailFromJson(Map<String, dynamic> json) =>
     ServiceDetail(
       detail: json['Detail'] as String,
       charge: (json['Charge'] as num).toDouble(),
-      overCharge: (json['OverCharge'] as num?)?.toDouble(),
     );
 
 Map<String, dynamic> _$ServiceDetailToJson(ServiceDetail instance) =>
-    <String, dynamic>{
-      'Detail': instance.detail,
-      'Charge': instance.charge,
-      'OverCharge': instance.overCharge,
-    };
+    <String, dynamic>{'Detail': instance.detail, 'Charge': instance.charge};
 
 SubService _$SubServiceFromJson(Map<String, dynamic> json) => SubService(
   service: json['Service'] as String,

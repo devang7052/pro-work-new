@@ -34,17 +34,14 @@ class WorkerServiceView extends StatefulWidget {
 class WorkerServiceDetailData {
   final String detailName;
   final TextEditingController chargeController;
-  final TextEditingController overChargeController;
 
   WorkerServiceDetailData({
     required this.detailName,
     required this.chargeController,
-    required this.overChargeController,
   });
 
   void dispose() {
     chargeController.dispose();
-    overChargeController.dispose();
   }
 }
 
@@ -167,7 +164,6 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                   return WorkerServiceDetailData(
                     detailName: detailInfo.detailsName,
                     chargeController: TextEditingController(),
-                    overChargeController: TextEditingController(),
                   );
                 }).toList();
 
@@ -276,8 +272,6 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                     availableSubService.details[detailIndex];
                 availableDetail.chargeController.text =
                     workerDetail.charge.toString();
-                availableDetail.overChargeController.text =
-                    (workerDetail.overCharge ?? 0.0).toString();
               }
             }
           }
@@ -293,23 +287,6 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
       serviceData.dispose();
     }
     super.dispose();
-  }
-
-  // Helper to convert string to Area enum
-  Area _getAreaFromString(String? areaString) {
-    if (areaString == null || areaString.isEmpty) {
-      return Area.civilLines; // Default value or handle error
-    }
-    try {
-      final normalizedString = areaString.replaceAll(' ', '').toLowerCase();
-      return Area.values.firstWhere(
-        (e) => e.toString().split('.').last == normalizedString,
-        orElse: () => Area.civilLines, // Provide a default if not found
-      );
-    } catch (e) {
-      print('Error parsing Area: $e');
-      return Area.civilLines; // Fallback in case of any error
-    }
   }
 
   // Helper to convert string to City enum
@@ -583,66 +560,32 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
 
           SizedBox(height: 8.h),
 
-          // Charge and Over Charge Fields
-          Row(
+          // Service Charge Field
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Base Charge
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Base Charge (₹)',
-                      style: GoogleFonts.inter(
-                        fontSize: 12.sp,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                    SizedBox(height: 4.h),
-                    TextFormField(
-                      controller: detailData.chargeController,
-                      keyboardType: TextInputType.number,
-                      style: GoogleFonts.inter(fontSize: 14.sp),
-                      decoration: _buildInputDecoration('Enter amount'),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) {
-                          return 'Required';
-                        }
-                        if (double.tryParse(value) == null) {
-                          return 'Invalid number';
-                        }
-                        return null;
-                      },
-                    ),
-                  ],
+              Text(
+                'Service Charge (₹)',
+                style: GoogleFonts.inter(
+                  fontSize: 12.sp,
+                  color: Colors.grey.shade600,
                 ),
               ),
-
-              SizedBox(width: 12.w),
-
-              // Over Charge
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Over Charge (₹)',
-                      style: GoogleFonts.inter(
-                        fontSize: 12.sp,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                    SizedBox(height: 4.h),
-                    TextFormField(
-                      controller: detailData.overChargeController,
-                      keyboardType: TextInputType.number,
-                      style: GoogleFonts.inter(fontSize: 14.sp),
-                      decoration: _buildInputDecoration(
-                        'Enter amount (optional)',
-                      ),
-                    ),
-                  ],
-                ),
+              SizedBox(height: 4.h),
+              TextFormField(
+                controller: detailData.chargeController,
+                keyboardType: TextInputType.number,
+                style: GoogleFonts.inter(fontSize: 14.sp),
+                decoration: _buildInputDecoration('Enter amount'),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Required';
+                  }
+                  if (double.tryParse(value) == null) {
+                    return 'Invalid number';
+                  }
+                  return null;
+                },
               ),
             ],
           ),
@@ -773,7 +716,7 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
           shopDescription: workerData['shopDescription']?.toString() ?? '',
           shopAddress: workerData['shopAddress']?.toString() ?? '',
           shopCategory: category,
-          area: _getAreaFromString(workerData['area']?.toString()),
+          areas: workerData['areas'] as List<Area>? ?? [],
           city: _getCityFromString(workerData['city']?.toString()),
           fullName: workerData['fullName']?.toString() ?? '',
           shopEmail: workerData['shopEmail']?.toString() ?? '',
@@ -887,9 +830,6 @@ class _WorkerServiceViewState extends State<WorkerServiceView> {
                                       detail.chargeController.text,
                                     ) ??
                                     0.0,
-                                overCharge: double.tryParse(
-                                  detail.overChargeController.text,
-                                ),
                               );
                             })
                             .toList();

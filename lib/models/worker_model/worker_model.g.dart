@@ -17,7 +17,10 @@ WorkerModel _$WorkerModelFromJson(Map<String, dynamic> json) => WorkerModel(
   shopDescription: json['ShopDescription'] as String,
   shopAddress: json['ShopAddress'] as String,
   shopCategory: json['ShopCategory'] as String,
-  area: $enumDecode(_$AreaEnumMap, json['Area']),
+  areas:
+      (json['Areas'] as List<dynamic>)
+          .map((e) => $enumDecode(_$AreaEnumMap, e))
+          .toList(),
   city: $enumDecode(_$CityEnumMap, json['City']),
   fullName: json['FullName'] as String,
   shopEmail: json['ShopEmail'] as String,
@@ -40,7 +43,7 @@ Map<String, dynamic> _$WorkerModelToJson(WorkerModel instance) =>
       'ShopDescription': instance.shopDescription,
       'ShopAddress': instance.shopAddress,
       'ShopCategory': instance.shopCategory,
-      'Area': _$AreaEnumMap[instance.area]!,
+      'Areas': instance.areas.map((e) => _$AreaEnumMap[e]!).toList(),
       'City': _$CityEnumMap[instance.city]!,
       'FullName': instance.fullName,
       'ShopEmail': instance.shopEmail,
@@ -52,10 +55,16 @@ Map<String, dynamic> _$WorkerModelToJson(WorkerModel instance) =>
     };
 
 const _$AreaEnumMap = {
+  Area.allapur: 'Allapur',
+  Area.bairahna: 'Bairahna',
   Area.civilLines: 'Civil Lines',
+  Area.daraganj: 'Daraganj',
+  Area.georgeTown: 'George Town',
+  Area.jhunsi: 'Jhunsi',
+  Area.katra: 'Katra',
   Area.mamaBhanja: 'Mama Bhanja',
   Area.naini: 'Naini',
-  Area.jhunsi: 'Jhunsi',
+  Area.tagoreTown: 'Tagore Town',
 };
 
 const _$CityEnumMap = {City.prayagraj: 'Prayagraj'};

@@ -22,28 +22,39 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 2));
     bool? isSignedIn = await CheckSharedPreference.getInitialScreen();
     bool? isWorker = await CheckSharedPreference.getIsWorker();
+    String currentMode = await CheckSharedPreference.getCurrentMode();
 
     if (!mounted) return;
 
     if (isSignedIn == true) {
       if (isWorker == true) {
-        // Fetch user ID from shared preferences
-        String? userId = await CheckSharedPreference.getUserId();
-        if (userId != null) {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (context) => WorkerHomeScreen(userId: userId),
-            ),
-          );
+        // Check current mode for workers
+        if (currentMode == 'worker') {
+          // Worker mode - go to worker home
+          String? userId = await CheckSharedPreference.getUserId();
+          if (userId != null) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => WorkerHomeScreen(userId: userId),
+              ),
+            );
+          } else {
+            // If user ID is not found, redirect to sign in
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const SignInScreen()),
+            );
+          }
         } else {
-          // If user ID is not found, redirect to sign in
+          // User mode - go to regular home
           Navigator.pushReplacement(
             context,
-            MaterialPageRoute(builder: (context) => const SignInScreen()),
+            MaterialPageRoute(builder: (context) => const HomeScreen()),
           );
         }
       } else {
+        // Regular user - always go to home screen
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const HomeScreen()),

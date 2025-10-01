@@ -7,39 +7,27 @@ part 'worker_service_response_model.g.dart';
 class ServiceDetail extends Equatable {
   @JsonKey(name: 'Detail')
   final String detail;
-  
+
   @JsonKey(name: 'Charge')
   final double charge;
-  
-  @JsonKey(name: 'OverCharge')
-  final double? overCharge;
 
-  const ServiceDetail({
-    required this.detail,
-    required this.charge,
-    this.overCharge,
-  });
+  const ServiceDetail({required this.detail, required this.charge});
 
-  factory ServiceDetail.fromJson(Map<String, dynamic> json) => 
-    _$ServiceDetailFromJson(json);
-  
+  factory ServiceDetail.fromJson(Map<String, dynamic> json) =>
+      _$ServiceDetailFromJson(json);
+
   Map<String, dynamic> toJson() => _$ServiceDetailToJson(this);
 
   @override
-  List<Object?> get props => [detail, charge, overCharge];
+  List<Object?> get props => [detail, charge];
 
-  /// Get total charge (base + over charge)
-  double get totalCharge => charge + (overCharge ?? 0);
+  /// Get total charge (just the base charge)
+  double get totalCharge => charge;
 
-  ServiceDetail copyWith({
-    String? detail,
-    double? charge,
-    double? overCharge,
-  }) {
+  ServiceDetail copyWith({String? detail, double? charge}) {
     return ServiceDetail(
       detail: detail ?? this.detail,
       charge: charge ?? this.charge,
-      overCharge: overCharge ?? this.overCharge,
     );
   }
 }
@@ -48,27 +36,21 @@ class ServiceDetail extends Equatable {
 class SubService extends Equatable {
   @JsonKey(name: 'Service')
   final String service;
-  
+
   @JsonKey(name: 'Details')
   final List<ServiceDetail> details;
 
-  const SubService({
-    required this.service,
-    required this.details,
-  });
+  const SubService({required this.service, required this.details});
 
-  factory SubService.fromJson(Map<String, dynamic> json) => 
-    _$SubServiceFromJson(json);
-  
+  factory SubService.fromJson(Map<String, dynamic> json) =>
+      _$SubServiceFromJson(json);
+
   Map<String, dynamic> toJson() => _$SubServiceToJson(this);
 
   @override
   List<Object?> get props => [service, details];
 
-  SubService copyWith({
-    String? service,
-    List<ServiceDetail>? details,
-  }) {
+  SubService copyWith({String? service, List<ServiceDetail>? details}) {
     return SubService(
       service: service ?? this.service,
       details: details ?? this.details,
@@ -80,27 +62,21 @@ class SubService extends Equatable {
 class WorkerService extends Equatable {
   @JsonKey(name: 'ServiceName')
   final String serviceName;
-  
+
   @JsonKey(name: 'SubServices')
   final List<SubService> subServices;
 
-  const WorkerService({
-    required this.serviceName,
-    required this.subServices,
-  });
+  const WorkerService({required this.serviceName, required this.subServices});
 
-  factory WorkerService.fromJson(Map<String, dynamic> json) => 
-    _$WorkerServiceFromJson(json);
-  
+  factory WorkerService.fromJson(Map<String, dynamic> json) =>
+      _$WorkerServiceFromJson(json);
+
   Map<String, dynamic> toJson() => _$WorkerServiceToJson(this);
 
   @override
   List<Object?> get props => [serviceName, subServices];
 
-  WorkerService copyWith({
-    String? serviceName,
-    List<SubService>? subServices,
-  }) {
+  WorkerService copyWith({String? serviceName, List<SubService>? subServices}) {
     return WorkerService(
       serviceName: serviceName ?? this.serviceName,
       subServices: subServices ?? this.subServices,
@@ -117,16 +93,16 @@ class WorkerService extends Equatable {
 class WorkerServiceData extends Equatable {
   @JsonKey(name: 'Category')
   final String category;
-  
+
   @JsonKey(name: 'Services')
   final List<WorkerService> services;
-  
+
   @JsonKey(name: 'isService')
   final bool isService;
-  
+
   @JsonKey(name: 'UserObjectID')
   final String? userObjectId;
-  
+
   @JsonKey(name: 'WorkerObjectID')
   final String? workerObjectId;
 
@@ -138,9 +114,9 @@ class WorkerServiceData extends Equatable {
     this.workerObjectId,
   });
 
-  factory WorkerServiceData.fromJson(Map<String, dynamic> json) => 
-    _$WorkerServiceDataFromJson(json);
-  
+  factory WorkerServiceData.fromJson(Map<String, dynamic> json) =>
+      _$WorkerServiceDataFromJson(json);
+
   Map<String, dynamic> toJson() => _$WorkerServiceDataToJson(this);
 
   @override
@@ -178,7 +154,8 @@ class WorkerServiceData extends Equatable {
   WorkerService? getServiceByName(String serviceName) {
     try {
       return services.firstWhere(
-        (service) => service.serviceName.toLowerCase() == serviceName.toLowerCase(),
+        (service) =>
+            service.serviceName.toLowerCase() == serviceName.toLowerCase(),
       );
     } catch (e) {
       return null;
@@ -201,9 +178,9 @@ class ServiceItem extends Equatable {
     required this.index,
   });
 
-  factory ServiceItem.fromJson(Map<String, dynamic> json) => 
-    _$ServiceItemFromJson(json);
-  
+  factory ServiceItem.fromJson(Map<String, dynamic> json) =>
+      _$ServiceItemFromJson(json);
+
   Map<String, dynamic> toJson() => _$ServiceItemToJson(this);
 
   @override
@@ -228,9 +205,10 @@ class WorkerServiceResponseModel extends Equatable {
   factory WorkerServiceResponseModel.fromJson(Map<String, dynamic> json) {
     return WorkerServiceResponseModel(
       success: json['success'] as bool,
-      data: json['data'] != null 
-        ? WorkerServiceData.fromJson(json['data'] as Map<String, dynamic>)
-        : null,
+      data:
+          json['data'] != null
+              ? WorkerServiceData.fromJson(json['data'] as Map<String, dynamic>)
+              : null,
       message: json['message'] as String?,
     );
   }
@@ -243,7 +221,7 @@ class WorkerServiceResponseModel extends Equatable {
   // Helper getters
   bool get hasData => data != null;
   bool get hasServices => data?.isService ?? false;
-  
+
   WorkerServiceResponseModel copyWith({
     bool? success,
     WorkerServiceData? data,
@@ -255,4 +233,4 @@ class WorkerServiceResponseModel extends Equatable {
       message: message ?? this.message,
     );
   }
-} 
+}

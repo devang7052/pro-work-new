@@ -20,15 +20,15 @@ class WorkerBookingData extends Equatable {
   final DateTime bookingDateTime;
   @JsonKey(name: 'ServiceAmount')
   final String serviceAmount;
-  @JsonKey(name: 'TravelAmount')
-  final String travelAmount;
+  @JsonKey(name: 'PlatformFees')
+  final String platformFees;
   @JsonKey(name: 'TotalAmount')
   final String totalAmount;
   @JsonKey(name: 'UserObjectID')
   final String userObjectId;
   @JsonKey(name: 'WorkerObjectID')
   final String workerObjectId;
-  
+
   // Additional fields for user information
   @JsonKey(name: 'UserAddress')
   final String userAddress;
@@ -43,7 +43,7 @@ class WorkerBookingData extends Equatable {
     required this.shopName,
     required this.bookingDateTime,
     required this.serviceAmount,
-    required this.travelAmount,
+    required this.platformFees,
     required this.totalAmount,
     required this.userObjectId,
     required this.workerObjectId,
@@ -51,23 +51,23 @@ class WorkerBookingData extends Equatable {
     required this.userPhone,
   });
 
-  factory WorkerBookingData.fromJson(Map<String, dynamic> json) => 
-    _$WorkerBookingDataFromJson(json);
-  
+  factory WorkerBookingData.fromJson(Map<String, dynamic> json) =>
+      _$WorkerBookingDataFromJson(json);
+
   Map<String, dynamic> toJson() => _$WorkerBookingDataToJson(this);
 
   @override
   List<Object?> get props => [
-    id, 
-    paymentStatus, 
-    bookingCategory, 
-    bookingService, 
-    shopName, 
-    bookingDateTime, 
-    serviceAmount, 
-    travelAmount, 
-    totalAmount, 
-    userObjectId, 
+    id,
+    paymentStatus,
+    bookingCategory,
+    bookingService,
+    shopName,
+    bookingDateTime,
+    serviceAmount,
+    platformFees,
+    totalAmount,
+    userObjectId,
     workerObjectId,
     userAddress,
     userPhone,
@@ -86,10 +86,20 @@ class WorkerBookingData extends Equatable {
   // Helper method to format date and time
   String get formattedDateTime {
     final months = [
-      'jan', 'feb', 'mar', 'apr', 'may', 'jun',
-      'jul', 'aug', 'sep', 'oct', 'nov', 'dec'
+      'jan',
+      'feb',
+      'mar',
+      'apr',
+      'may',
+      'jun',
+      'jul',
+      'aug',
+      'sep',
+      'oct',
+      'nov',
+      'dec',
     ];
-    
+
     final day = bookingDateTime.day;
     final month = months[bookingDateTime.month - 1];
     final year = bookingDateTime.year;
@@ -98,7 +108,7 @@ class WorkerBookingData extends Equatable {
     final ampm = hour >= 12 ? 'pm' : 'am';
     final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
     final displayMinute = minute.toString().padLeft(2, '0');
-    
+
     return "$day $month $year - $displayHour:$displayMinute $ampm";
   }
 
@@ -117,7 +127,7 @@ class WorkerBookingData extends Equatable {
       shopName: userBooking.shopName,
       bookingDateTime: userBooking.bookingDateTime,
       serviceAmount: userBooking.serviceAmount,
-      travelAmount: userBooking.travelAmount,
+      platformFees: userBooking.platformFees,
       totalAmount: userBooking.totalAmount,
       userObjectId: userBooking.userObjectId,
       workerObjectId: userBooking.workerObjectId,
@@ -144,13 +154,17 @@ class WorkerBookingResponseModel extends Equatable {
   factory WorkerBookingResponseModel.fromJson(Map<String, dynamic> json) {
     return WorkerBookingResponseModel(
       success: json['success'] as bool? ?? false,
-      data: json['data'] != null 
-        ? (json['data'] as List).map((item) => WorkerBookingData.fromJson(item)).toList()
-        : null,
+      data:
+          json['data'] != null
+              ? (json['data'] as List)
+                  .map((item) => WorkerBookingData.fromJson(item))
+                  .toList()
+              : null,
       message: json['message'] as String?,
-      pagination: json['pagination'] != null 
-        ? PaginationMetadata.fromJson(json['pagination'])
-        : null,
+      pagination:
+          json['pagination'] != null
+              ? PaginationMetadata.fromJson(json['pagination'])
+              : null,
     );
   }
 
@@ -161,7 +175,7 @@ class WorkerBookingResponseModel extends Equatable {
 
   bool get hasData => data != null && data!.isNotEmpty;
   bool get hasMore => pagination?.hasMore ?? false;
-  
+
   WorkerBookingResponseModel copyWith({
     bool? success,
     List<WorkerBookingData>? data,
